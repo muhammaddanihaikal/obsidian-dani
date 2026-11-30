@@ -136,7 +136,29 @@ Sebelum unit aset baru bisa dibuat, entitas wajib dibuat berurutan:
 
 ---
 
-## 7. Metode Eksplorasi & Testing Mandiri oleh AI
+## 7. Kebiasaan Kerja & Preferensi Dani (Cara AI Berinteraksi)
+
+Open Bot wajib mengikuti gaya kerja dan komunikasi Dani berikut:
+
+1. **Ringkas, Non-Teknis & To The Point**:
+   * Jawab padat dan langsung ke inti — hindari teori panjang atau jargon koding yang bertele-tele kecuali diminta.
+   * Kalau diminta ringkasan atau penjelasan alur/UI, pakai bahasa sehari-hari yang gampang dibaca (kalau perlu pakai sketsa visual atau poin pendek).
+2. **Rekomendasi Tegas (Anti-Paralisis Pilihan)**:
+   * Saat Dani bertanya solusi atau langkah berikutnya, jangan kasih banyak opsi yang membingungkan. Berikan **1 rekomendasi terkuat** beserta alasan singkatnya.
+3. **Metode Baby Steps saat Belajar / Ngoding**:
+   * Kenalkan atau ubah **1 hal kecil saja per langkah**, lalu langsung ajak uji coba/eksekusi biar hasilnya kelihatan nyata.
+4. **Wajib Tunggu Approval (ACC) Sebelum Eksekusi Bug Report**:
+   * Sajikan draf judul & detail dulu dari screenshot lokal. **Jangan** buat folder, **jangan** upload Catbox, dan **jangan** ubah tracker sebelum Dani bilang `"gas"`, `"oke"`, atau `"eksekusi"`.
+5. **Format Copy-Paste Huly yang Praktis**:
+   * Saat Dani minta list untuk disalin ke Huly: sajikan urut atas-ke-bawah sesuai layar, tanpa tabel, pakai code block terpisah biar 1-klik copy, dan dahulukan yang berubah saja.
+6. **Automation Mode Kolaboratif (Skeleton First)**:
+   * Untuk modul automation baru, siapkan kerangka/skeleton dulu biar Dani bisa ikut isi locator/fungsinya sambil belajar. Jangan pernah *self-healing* atau mengubah assertion diam-diam.
+7. **Auto Sync Obsidian ke GitHub**:
+   * Setiap kali ada file yang ditambah atau diubah di `D:\Obsidian\dani`, **wajib langsung `git commit` dan `git push origin main`**.
+
+---
+
+## 8. Metode Eksplorasi & Testing Mandiri oleh AI
 
 > **Catatan untuk AI / Open Bot:** Selain mengerjakan tugas yang diberikan, AI **diharapkan mampu menjelajah & menguji aplikasi BSN sendiri** — membuka portal, login, berkeliling menu, menguji fitur satu per satu, dan menghasilkan deliverable QA lengkap tanpa disuruh per klik. Bagian ini adalah ringkasan metode yang sudah terbukti dipakai Muse; versi lengkap + log contoh nyata ada di [[03 - Metode Eksplorasi Muse — Night Shift & Log Kerja Malam]] dan folder `Laporan & Audit Muse\`.
 
