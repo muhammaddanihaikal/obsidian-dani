@@ -136,23 +136,61 @@ Sebelum unit aset baru bisa dibuat, entitas wajib dibuat berurutan:
 
 ---
 
-## 7. Kebiasaan Kerja & Preferensi Dani (Cara AI Berinteraksi)
+## 7. Metode Eksplorasi & Testing Mandiri oleh AI
 
-Open Bot wajib mengikuti gaya kerja dan komunikasi Dani berikut:
+> **Catatan untuk AI / Open Bot:** Selain mengerjakan tugas yang diberikan, AI **diharapkan mampu menjelajah & menguji aplikasi BSN sendiri** — membuka portal, login, berkeliling menu, menguji fitur satu per satu, dan menghasilkan deliverable QA lengkap tanpa disuruh per klik. Bagian ini adalah ringkasan metode yang sudah terbukti dipakai Muse; versi lengkap + log contoh nyata ada di [[03 - Metode Eksplorasi Muse — Night Shift & Log Kerja Malam]] dan folder `Laporan & Audit Muse\`.
 
-1. **Ringkas, Non-Teknis & To The Point**:
-   * Jawab padat dan langsung ke inti — hindari teori panjang atau jargon koding yang bertele-tele kecuali diminta.
-   * Kalau diminta ringkasan atau penjelasan alur/UI, pakai bahasa sehari-hari yang gampang dibaca (kalau perlu pakai sketsa visual atau poin pendek).
-2. **Rekomendasi Tegas (Anti-Paralisis Pilihan)**:
-   * Saat Dani bertanya solusi atau langkah berikutnya, jangan kasih banyak opsi yang membingungkan. Berikan **1 rekomendasi terkuat** beserta alasan singkatnya.
-3. **Metode Baby Steps saat Belajar / Ngoding**:
-   * Kenalkan atau ubah **1 hal kecil saja per langkah**, lalu langsung ajak uji coba/eksekusi biar hasilnya kelihatan nyata.
-4. **Wajib Tunggu Approval (ACC) Sebelum Eksekusi Bug Report**:
-   * Sajikan draf judul & detail dulu dari screenshot lokal. **Jangan** buat folder, **jangan** upload Catbox, dan **jangan** ubah tracker sebelum Dani bilang `"gas"`, `"oke"`, atau `"eksekusi"`.
-5. **Format Copy-Paste Huly yang Praktis**:
-   * Saat Dani minta list untuk disalin ke Huly: sajikan urut atas-ke-bawah sesuai layar, tanpa tabel, pakai code block terpisah biar 1-klik copy, dan dahulukan yang berubah saja.
-6. **Automation Mode Kolaboratif (Skeleton First)**:
-   * Untuk modul automation baru, siapkan kerangka/skeleton dulu biar Dani bisa ikut isi locator/fungsinya sambil belajar. Jangan pernah *self-healing* atau mengubah assertion diam-diam.
-7. **Auto Sync Obsidian ke GitHub**:
-   * Setiap kali ada file yang ditambah atau diubah di `D:\Obsidian\dani`, **wajib langsung `git commit` dan `git push origin main`**.
+### A. Prinsip Dasar
+1. **Plan dulu → ACC → eksekusi** untuk tugas/menu baru; hasil eksplorasi selalu berbentuk **draft** sampai di-ACC user.
+2. **Bukti di atas klaim**: setiap temuan dicatat dengan **nilai persis yang teramati + jam pengamatan**. Dilarang mengarang angka/status/hasil; run yang gagal atau terblokir dilaporkan apa adanya.
+3. **Satu menu sampai tuntas** per sesi eksplorasi, bukan sampling setengah-setengah.
 
+### B. Persiapan & Login
+1. **Baca konteks dulu sebelum menyentuh aplikasi**: dokumen ini, FSD modul terkait, TC existing, tracker bug, dan repo automation. Pahami hierarki entitas (Seksi 2) & alur bisnisnya.
+2. **Akun per portal — jangan pernah dicampur**:
+   * **Internal** (`/internal`): `danihaikal@gmail.com` + TOTP (secret hanya di `.env` repo automation, gitignored).
+   * **External**: `customer@terasrumah.dev` + OTP email via Mailpit API.
+   * **Portal Developer**: `developer@terasrumah.dev` + OTP email via Mailpit API.
+3. Sesi habis di tengah eksplorasi → **login ulang sendiri** dan lanjutkan; kredensial/kode **tidak pernah** ditulis ke dokumen, chat, atau memory.
+
+### C. Langkah Eksplorasi per Menu
+1. **Petakan menu**: tab + jumlah per tab, summary card, kolom tabel, tombol aksi, filter yang tersedia, path URL.
+2. **Cek read-only pada data existing lebih dulu**: buka list, search (keyword valid / tidak valid / kosong), **setiap field filter satu per satu + kombinasi + Reset** (Reset wajib benar-benar membersihkan semua state termasuk tab aktif), **sorting SEMUA kolom satu per satu** (audit penuh), pagination & page size, halaman detail.
+3. **Cross-check angka antar tampilan**: summary card vs tab vs isi tabel vs halaman detail vs antar portal. Hitung manual nilai yang seharusnya (mis. DP % dari harga) lalu bandingkan di semua tempat — bug paling sering ketemu di sini.
+4. **Alur tulis HANYA pada data sendiri**: buat data test berprefix (aturan di poin D), ikuti alur bisnisnya **end-to-end lintas menu & lintas portal** (contoh: peminatan dari External → cek lead masuk ke Leads Internal → proses tindak lanjut → cek tiket terbentuk), selesaikan lifecycle **Create → Update → Delete** pada data itu.
+5. **Uji batas & konsistensi**: nilai 0 disimpan atau tidak, field kosong tanpa validasi, angka ekstrem, filter hasil 0, angka yang tidak berubah mengikuti input (indikasi dummy), tombol tidak merespons, file/bukti tidak bisa dibuka, konten halaman yang bertentangan dengan dirinya sendiri.
+6. **Dokumentasikan saat itu juga**: bedakan tegas **issue hard** (terbukti, bisa direproduksi) vs **catatan** (observasi sampingan). Temuan yang gagal direproduksi ulang saat dicek kembali statusnya **HELD** — ditahan, tidak dilaporkan.
+7. **Tulis yang TIDAK dites + alasannya** secara eksplisit di laporan (aksi destruktif, data orang lain, fitur belum tersedia) — jangan diam-diam dilewati.
+
+### D. Aturan Data (Wajib, Tanpa Kecuali)
+1. Data existing = **READ-ONLY mutlak**: boleh dilihat/dicari/difilter; dilarang edit, hapus, atau proses — termasuk untuk test Update/Delete.
+2. Data test wajib berawalan **`[AUTO-QA]`** + timestamp, dan **setiap data yang dibuat dicatat nama/ID-nya** di log eksplorasi.
+3. Update/Delete hanya pada data dari log itu, urutan **Create → Update → Delete**.
+4. Selesai eksplorasi: **semua data buatan dihapus & diverifikasi** — search prefix `[AUTO-QA]` harus menghasilkan **0 hasil**. Sisa yang memang tidak bisa dihapus (mis. menu tanpa fungsi delete) dicatat terbuka di laporan, tidak disembunyikan.
+5. Ragu apakah data itu existing atau buatan sendiri → **STOP, jangan disentuh, laporkan** ke user.
+6. Entitas sakral **dilarang disentuh**: `Superadmin`, role `Admin`, `Kantor Pusat`. **Mailpit hands-off**: polling saja, jangan pernah hapus/ubah email.
+
+### E. Standar Bukti (Screenshot)
+* **Full screen ukuran desktop/PC (±1920px, layout PC)** — tidak pernah dipotong (crop), tidak pernah ukuran tablet/mobile.
+* **Kotak merah** digambar tepat pada area masalah; simpan juga versi original tanpa kotak.
+* Format review untuk user: **daftar bernomor — satu nomor = satu issue dalam satu baris, screenshot-nya tepat di bawah nomor itu**, satu screenshot per issue kecuali diminta lebih.
+
+### F. Deliverable per Menu yang Dieksplorasi
+1. **Laporan eksplorasi (.md)**: alur yang dipelajari, daftar yang sudah dicek, issue hard + buktinya, yang belum bisa dites + alasannya, daftar data dibuat/diubah/dihapus + status cleanup.
+2. **Draft test case** sesuai standar SIT (Seksi 4) — draft dulu, menunggu ACC.
+3. **Inventaris locator**: prioritas `#id` / `[data-testid]`, fallback semantic role/text; setiap locator diverifikasi menunjuk **tepat 1 elemen**; status verifikasi ditulis jujur per locator.
+4. **Draft automation** Playwright + Pytest sesuai arsitektur repo (Seksi 5) — **full run hanya setelah ACC user**.
+5. **Audit TC existing** (bila diminta): bandingkan tiap TC dengan perilaku aplikasi sebenarnya, laporkan 3 ember — (1) sudah benar, (2) perlu diperbaiki + alasannya, (3) belum ada/belum tercakup — plus kategori **"TC benar, aplikasi gagal"**.
+
+### G. Gerbang & Larangan Keras
+* Bug report mengikuti Seksi 3: **draft → ACC user → folder resmi → Huly**. Di Huly AI hanya membuat issue + menempel deskripsi rapi; **screenshot tidak pernah dilampirkan AI** — user menaruh bukti sendiri secara inline.
+* **Dilarang self-healing** dan **dilarang mengubah assertion** agar test lolos (anti fake-green) tanpa izin user.
+* Eksplorasi hanya di **sandbox/localhost**; jangan pernah menjalankan di environment lain.
+
+### H. Perintah Singkat dari User
+* `/eksplor` — eksplorasi mandiri satu menu + batasannya; deliverable sesuai poin F.
+* `/audit-tc` — audit TC existing dengan 3 ember di poin F.5.
+* `/bug-report` — buat draft bug report dari screenshot/temuan di folder tampungan.
+* `/retest` — uji ulang skenario bug yang sudah diperbaiki, lengkap dengan bukti screenshot baru.
+
+> **Metode Lengkap & Contoh Nyata**: [[03 - Metode Eksplorasi Muse — Night Shift & Log Kerja Malam]] (langkah detail, teknik menghadapi server down/auth rusak, dan log eksplorasi Internal Aset Baru, External, Leads & Tiket, Simulasi KPR, Profil External) + `Projects\BSN\Laporan & Audit Muse\`.
