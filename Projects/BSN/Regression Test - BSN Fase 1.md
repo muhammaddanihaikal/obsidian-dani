@@ -59,8 +59,8 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 11 | **Simulasi Pembiayaan (External)** | 1 | ⏳ Pending (0/1) | Form Simulasi (1) |
 | 12 | **Daftar Developer (External)** | 1 | ⏳ Pending (0/1) | Card Developer (1) |
 | 13 | **Leads & Tiket Aset Baru** | 6 | ✅ Reported (2/6) | Tiket Aset Baru (3) — ketiganya dihapus dari Huly 25 Nov (BSN_I-182, BSN_I-183, BSN_I-184), Leads Aset Baru (3) — BSN_I-185, BSN_I-186 (BSN_I-187 dihapus dari Huly 25 Nov) |
-| 14 | **Aset Saya (Developer)** | 10 | 🔄 Reported (1/10) | Pengajuan Aset Baru (8 — HULY-144 sudah diinput ke Huly), List Aset Saya (1), Detail Aset (1) |
-| **Total** | | **83** | **14 Reported / 69 Pending** | |
+| 14 | **Aset Saya (Developer)** | 10 | 🔄 Reported (3/10) | Pengajuan Aset Baru (8 — HULY-144 sudah diinput ke Huly), List Aset Saya (1 — HULY-146 sudah diinput ke Huly), Detail Aset (1 — HULY-147 sudah diinput ke Huly) |
+| **Total** | | **83** | **16 Reported / 67 Pending** | |
 
 ---
 
@@ -1357,6 +1357,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 
 > * **Menu**: Aset Saya (Developer) → List Aset Saya
 > * **Status**: Open
+> * **Huly**: HULY-146 (sudah diinput ke Huly — parent HULY-28)
 > * **Overview**: Pada tabel daftar aset milik developer, kolom Harga awal, Diskon, jumlah kamar (KT dan KM), serta badge segmen masih menampilkan tanda "-" meskipun user sudah mengisi seluruh field tersebut saat pengajuan. Harusnya seluruh ringkasan harga, kamar, dan segmen pada tabel tampil sesuai nilai yang tersimpan di halaman detail.
 > * **Expected**: Kolom tabel menampilkan Harga awal, persentase Diskon, jumlah KT & KM, serta kategori segmen (Subsidi / Non Subsidi) sesuai data yang tersimpan
 > * **Actual**: Tabel menampilkan "Harga awal: - · Diskon: -", "KT - · KM -", dan badge "-" padahal data tersebut tampil lengkap di halaman Detail Aset
@@ -1372,6 +1373,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 
 > * **Menu**: Aset Saya (Developer) → Detail Aset
 > * **Status**: Open
+> * **Huly**: HULY-147 (sudah diinput ke Huly — parent HULY-28)
 > * **Overview**: Setelah aset baru diajukan dengan mengisi field Jalan Depan pada Step 6, halaman Detail Aset masih menampilkan status "Belum tersedia" pada bagian ROW JALAN DEPAN. Harusnya nilai lebar jalan depan yang diinput saat pengajuan tersimpan dan tampil sesuai ukuran meternya.
 > * **Expected**: Field ROW JALAN DEPAN menampilkan nilai lebar jalan yang sudah diinput (misalnya "6 m")
 > * **Actual**: Field ROW JALAN DEPAN menampilkan teks "Belum tersedia"
