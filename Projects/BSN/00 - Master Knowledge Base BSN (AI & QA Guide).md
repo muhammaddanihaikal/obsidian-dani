@@ -216,3 +216,22 @@ Open Bot wajib mengikuti gaya kerja dan komunikasi Dani berikut:
 * `/retest` — uji ulang skenario bug yang sudah diperbaiki, lengkap dengan bukti screenshot baru.
 
 > **Metode Lengkap & Contoh Nyata**: [[03 - Metode Eksplorasi Muse — Night Shift & Log Kerja Malam]] (langkah detail, teknik menghadapi server down/auth rusak, dan log eksplorasi Internal Aset Baru, External, Leads & Tiket, Simulasi KPR, Profil External) + `Projects\BSN\Laporan & Audit Muse\`.
+
+---
+
+## 9. Riwayat Diskusi & Daftar Skill di Obsidian (Untuk Open Bot)
+
+### A. Riwayat Diskusi & Audit Sebelumnya
+* **Ringkasan Keputusan & Diskusi Terbaru**: [[04 - Riwayat Diskusi & Keputusan BSN]] (alur Leads → Ticket → Investor, usulan filter Katalog Aset Baru, dll.).
+* **Arsip Laporan & Audit Eksplorasi**: folder `Projects\BSN\Laporan & Audit Muse\` (`Aset Baru & Approval`, `Leads & Tiket`, `External Aset Baru`, `External Profil`, `Simulasi KPR`, `Retest`, `Draft Bug Report`).
+
+### B. Skill QA & Teknis yang Tersedia (`D:\Obsidian\dani\skill\`)
+Open Bot dapat membaca panduan lengkap (`SKILL.md`) di folder `skill\` sesuai kebutuhan tugas:
+* **`qa-bug-reporting`** (`skill\qa-bug-reporting\SKILL.md`) — SOP pelaporan bug, format Huly bebas kuning, manajemen folder `+1`, dan update tracker Obsidian.
+* **`playwright-best-practices`** (`skill\playwright-best-practices\SKILL.md`) — Best practice Playwright (locator, waiting, POM, API/auth testing, debugging).
+* **`webapp-testing`** (`skill\webapp-testing\SKILL.md`) — Toolkit interaksi & verifikasi web lokal dengan Playwright.
+* **`xlsx`** (`skill\xlsx\SKILL.md`) — Pengolahan file Excel (termasuk aturan aman edit `Script Test BSN .xlsx`).
+* **`docx`** (`skill\docx\SKILL.md`) — Pembuatan/ekstraksi dokumen Word (`.docx` untuk FSD/SIT).
+* **`ponytail`** (`skill\ponytail\SKILL.md`) — Gaya coding minimalis/ringkas (*smallest change*, anti over-engineering).
+* **`graphify`** (`skill\graphify\SKILL.md`) — Eksplorasi knowledge graph codebase (tersedia `graphify-out\` di repo automation).
+
