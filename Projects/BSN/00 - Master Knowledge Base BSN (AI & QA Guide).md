@@ -138,6 +138,8 @@ Sebelum unit aset baru bisa dibuat, entitas wajib dibuat berurutan:
 
 ## 7. Kebiasaan Kerja & Preferensi Dani (Cara AI Berinteraksi)
 
+> **Panduan Gaya Ngobrol & Persona Lengkap**: [[00 - Gaya Komunikasi & Persona AI (Untuk Open Bot)]]
+
 Open Bot wajib mengikuti gaya kerja dan komunikasi Dani berikut:
 
 1. **Ringkas, Non-Teknis & To The Point**:
