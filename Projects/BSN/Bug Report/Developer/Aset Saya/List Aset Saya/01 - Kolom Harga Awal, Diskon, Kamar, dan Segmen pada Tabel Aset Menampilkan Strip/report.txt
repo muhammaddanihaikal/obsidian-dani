@@ -37,7 +37,7 @@
 
 ```bash
 # Paste any relevant stack traces or console errors here
--
+Uncaught TypeError: Cannot read properties of undefined (reading 'id')
 ```
 
 ## ✅ Checklist for Fix
