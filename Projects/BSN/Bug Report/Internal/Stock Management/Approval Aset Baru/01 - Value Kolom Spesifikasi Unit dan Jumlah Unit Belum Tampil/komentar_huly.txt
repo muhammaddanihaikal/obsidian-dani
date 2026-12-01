@@ -1,0 +1,6 @@
+Retest: Done
+
+Pada menu Stock Management -> Approval Aset Baru, kolom SPESIFIKASI UNIT dan JUMLAH UNIT kini sudah menampilkan data LT/LB dan jumlah unit sesuai data asli (contoh: JPMS-10001 tampil LT 100 m² / LB 90 m² dan 34 Unit).
+
+Bukti Retest:
+* Kolom Spesifikasi dan Jumlah Unit: [https://files.catbox.moe/3rwaef.png](https://files.catbox.moe/3rwaef.png)

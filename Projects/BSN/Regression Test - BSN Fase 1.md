@@ -68,8 +68,8 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 
 | Status | Total | Rincian Issue |
 |--------|:-----:|---------------|
-| 🟢 **Done** | 1 | `Internal/User Management/User/01`: Dropdown Kantor pada Form Tambah User Kosong |
-| 🔴 **Open** | 77 | 42 Issue Internal, 25 Issue External, 10 Issue Developer |
+| 🟢 **Done** | 3 | • `Internal/User Management/User/01`: Dropdown Kantor pada Form Tambah User Kosong<br>• `Internal/Stock Management/Approval Aset Baru/01`: Value pada Kolom Spesifikasi Unit dan Jumlah Unit Belum Tampil (`BSN_I-171`)<br>• `Internal/Stock Management/Approval Aset Baru/03`: File Bukti pada Approval Pengurangan Unit Tidak Bisa Dibuka (`BSN_I-174`) |
+| 🔴 **Open** | 75 | 40 Issue Internal, 25 Issue External, 10 Issue Developer |
 | 🟡 **Catatan / Klarifikasi** | 2 | • `External/Authentication/Register Nasabah/03`: Validasi Kata Sandi Breached Muncul di Akhir<br>• `External/Authentication/Login/05`: Label Banner Login External Tertulis Sistem Portal Internal |
 | 🔄 **Re-Open** | 3 | • `External/Aset Baru/Card Aset/01`: Informasi Developer & Harga Coret Belum Sesuai<br>• `External/Aset Baru/Filter Pencarian/01`: Filter Jenis Properti Belum Berfungsi<br>• `External/Daftar Developer/Card Developer/01`: Logo, Segmen, dan Jumlah Aset Belum Sesuai |
 
@@ -220,17 +220,17 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 ### 🐞 [BUG] | Value pada Kolom Spesifikasi Unit dan Jumlah Unit di Menu Approval Aset Baru Belum Tampil
 
 > * **Menu**: Stock Management → Approval Aset Baru (Tab Pengajuan Masuk)
-> * **Status**: Open
-> * **Huly**: BSN_I-171 (sudah diinput ke Huly)
+> * **Status**: Done
+> * **Huly**: BSN_I-171 (sudah diinput ke Huly & Done)
 > * **Overview**: Di daftar Approval Aset Baru, kolom SPESIFIKASI UNIT dan JUMLAH UNIT isinya hanya tanda strip di semua baris. Padahal data aslinya ada, misalnya luas tanah/bangunan dan jumlah unit tampil normal di halaman Aset Baru dan di halaman detail.
 > * **Expected**: Kolom SPESIFIKASI UNIT menampilkan LT/LB dan kolom JUMLAH UNIT menampilkan jumlah unit sesuai data aset
 > * **Actual**: Kedua kolom tampil tanda strip di seluruh 16 baris antrean
 > * **Evidence Awal**:
 >   * Kolom Approval Strip: evidence_01_approval_kolom_kosong.png (file lokal di folder issue `Internal/Stock Management/Approval Aset Baru/01`, drag & drop ke Huly)
 > * **Bukti Retest (Done)**:
->   * -
+>   * Kolom Spesifikasi & Jumlah Unit (1 Des 2026): [https://files.catbox.moe/3rwaef.png](https://files.catbox.moe/3rwaef.png)
 > * **Catatan Retest**:
->   * -
+>   * Kolom `SPESIFIKASI UNIT` dan `JUMLAH UNIT` sudah menampilkan nilai LT/LB dan jumlah unit sesuai data asli (contoh `JPMS-10001`: `LT 100 m² / LB 90 m²`, `34 Unit`).
 <br>
 
 ### 🐞 [BUG] | Filter pada Menu Approval Aset Baru Menampilkan Hasil Kosong
@@ -254,17 +254,17 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 ### 🐞 [BUG] | File Bukti pada Approval Pengurangan Unit Tidak Bisa Dibuka
 
 > * **Menu**: Stock Management → Approval Aset Baru (Tab Pengurangan Unit)
-> * **Status**: Open
-> * **Huly**: BSN_I-174 (sudah diinput ke Huly)
+> * **Status**: Done
+> * **Huly**: BSN_I-174 (sudah diinput ke Huly & Done)
 > * **Overview**: Di tab Approval Pengurangan Unit, file bukti penjualan (SPR/kuitansi) hanya tampil sebagai nama file biasa yang tidak bisa diklik, dan tidak ada tombol untuk melihat detailnya. Jadi reviewer tidak bisa membuka bukti sama sekali, tapi tetap harus memilih Setujui atau Tolak.
 > * **Expected**: Nama file bukti dapat diklik untuk dibuka/diunduh, atau tersedia tombol Detail untuk memeriksa bukti sebelum memutuskan
 > * **Actual**: Nama file hanya teks mati dan tidak ada tombol Detail; satu-satunya aksi pada baris adalah Setujui dan Tolak
 > * **Evidence Awal**:
 >   * Bukti Pengurangan Teks Mati: evidence_01_bukti_pengurangan.png (file lokal di folder issue `Internal/Stock Management/Approval Aset Baru/03`, drag & drop ke Huly)
 > * **Bukti Retest (Done)**:
->   * -
+>   * Preview File Bukti PDF (1 Des 2026): [https://files.catbox.moe/mkrmhg.png](https://files.catbox.moe/mkrmhg.png)
 > * **Catatan Retest**:
->   * -
+>   * Nama file bukti pada tab `Approval Pengurangan Unit` sudah bisa diklik dan membuka modal pratinjau PDF (`Bukti Pengesahan`) beserta tombol `Buka di Tab Baru`.
 <br>
 
 ### 🐞 [BUG] | Tiket Tidak Terbentuk setelah Lead Ditindaklanjuti

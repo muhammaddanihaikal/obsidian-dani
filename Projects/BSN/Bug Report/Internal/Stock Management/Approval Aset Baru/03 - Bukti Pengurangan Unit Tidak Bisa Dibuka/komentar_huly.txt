@@ -1,0 +1,6 @@
+Retest: Done
+
+Pada tab Approval Pengurangan Unit di menu Approval Aset Baru, nama file bukti (SPR/kuitansi) kini dapat diklik dan langsung membuka modal pratinjau dokumen PDF beserta tombol Buka di Tab Baru.
+
+Bukti Retest:
+* Preview File Bukti PDF: [https://files.catbox.moe/mkrmhg.png](https://files.catbox.moe/mkrmhg.png)
