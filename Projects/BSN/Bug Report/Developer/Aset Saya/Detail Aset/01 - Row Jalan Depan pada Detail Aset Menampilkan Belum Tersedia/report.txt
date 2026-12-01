@@ -1,0 +1,48 @@
+🐞 [BUG] | Row Jalan Depan pada Detail Aset Menampilkan Belum Tersedia
+
+**Priority:** Normal 🟡
+
+**Label:** `bug` `triage-needed` `Aset Saya`
+
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+
+> Setelah aset baru diajukan dengan mengisi field Jalan Depan pada Step 6, halaman Detail Aset masih menampilkan status "Belum tersedia" pada bagian ROW JALAN DEPAN. Harusnya nilai lebar jalan depan yang diinput saat pengajuan tersimpan dan tampil sesuai ukuran meternya.
+
+* **Impact:** Informasi lebar jalan depan properti hilang pada halaman detail sehingga developer maupun pihak verifikator tidak dapat meninjau spesifikasinya.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+
+1. Login ke workspace Portal Developer.
+2. Ajukan aset baru melalui **Input Aset Baru** dan isi field **Jalan Depan** pada Step 6 (misalnya "6" meter) hingga pengajuan tersimpan.
+3. Buka kembali menu **Aset Saya**, lalu klik button **Lihat Detail** pada aset tersebut.
+4. Amati bagian **Spesifikasi Unit** pada field **ROW JALAN DEPAN**.
+
+## 🔍 Technical Context
+
+| Field | Detail |
+|---|---|
+| **Expected** | Field ROW JALAN DEPAN menampilkan nilai lebar jalan yang sudah diinput (misalnya "6 m") |
+| **Actual** | Field ROW JALAN DEPAN menampilkan teks "Belum tersedia" |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome |
+| **User Role** | Mitra Developer |
+
+## 🪵 Logs & Media
+
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+-
+```
+
+## ✅ Checklist for Fix
+
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

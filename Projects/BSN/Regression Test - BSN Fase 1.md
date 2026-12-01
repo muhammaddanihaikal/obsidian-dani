@@ -37,6 +37,8 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 26 | Aset Saya (Developer) | Pengajuan Aset Baru | 🐞 Bug |
 | 27 | User Profile (External) | Profil dan Berkas Tersimpan | 🐞 Bug |
 | 28 | Authentication (External) | Logout | 🐞 Bug |
+| 29 | Aset Saya (Developer) | List Aset Saya | 🐞 Bug |
+| 30 | Aset Saya (Developer) | Detail Aset | 🐞 Bug |
 
 ---
 
@@ -57,8 +59,8 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 11 | **Simulasi Pembiayaan (External)** | 1 | ⏳ Pending (0/1) | Form Simulasi (1) |
 | 12 | **Daftar Developer (External)** | 1 | ⏳ Pending (0/1) | Card Developer (1) |
 | 13 | **Leads & Tiket Aset Baru** | 6 | ✅ Reported (2/6) | Tiket Aset Baru (3) — ketiganya dihapus dari Huly 25 Nov (BSN_I-182, BSN_I-183, BSN_I-184), Leads Aset Baru (3) — BSN_I-185, BSN_I-186 (BSN_I-187 dihapus dari Huly 25 Nov) |
-| 14 | **Aset Saya (Developer)** | 7 | ⏳ Pending (0/7) | Pengajuan Aset Baru (7) |
-| **Total** | | **80** | **13 Reported / 67 Pending** | |
+| 14 | **Aset Saya (Developer)** | 10 | ⏳ Pending (0/10) | Pengajuan Aset Baru (8), List Aset Saya (1), Detail Aset (1) |
+| **Total** | | **83** | **13 Reported / 70 Pending** | |
 
 ---
 
@@ -67,7 +69,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | Status | Total | Rincian Issue |
 |--------|:-----:|---------------|
 | 🟢 **Done** | 1 | `Internal/User Management/User/01`: Dropdown Kantor pada Form Tambah User Kosong |
-| 🔴 **Open** | 74 | 42 Issue Internal, 25 Issue External, 7 Issue Developer |
+| 🔴 **Open** | 77 | 42 Issue Internal, 25 Issue External, 10 Issue Developer |
 | 🟡 **Catatan / Klarifikasi** | 2 | • `External/Authentication/Register Nasabah/03`: Validasi Kata Sandi Breached Muncul di Akhir<br>• `External/Authentication/Login/05`: Label Banner Login External Tertulis Sistem Portal Internal |
 | 🔄 **Re-Open** | 3 | • `External/Aset Baru/Card Aset/01`: Informasi Developer & Harga Coret Belum Sesuai<br>• `External/Aset Baru/Filter Pencarian/01`: Filter Jenis Properti Belum Berfungsi<br>• `External/Daftar Developer/Card Developer/01`: Logo, Segmen, dan Jumlah Aset Belum Sesuai |
 
@@ -1329,6 +1331,51 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Actual**: Pada mode edit aset, seluruh tab step 1–6 masih dapat langsung diklik untuk melompat antar step
 > * **Evidence Awal**:
 >   * Edit Aset Tab Step Bisa Diklik: `evidence_01_edit_aset_tab_step_bisa_diklik.png` (file lokal di folder issue `Developer/Aset Saya/Pengajuan Aset Baru/07 - Tab Step Form Edit Aset Masih Bisa Diklik Langsung`, drag & drop ke Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
+### 🐞 [BUG] | Wilayah pada Modal Review Pengajuan Aset Menampilkan Kode Angka
+
+> * **Menu**: Aset Saya (Developer) → Pengajuan Aset Baru
+> * **Status**: Open
+> * **Overview**: Saat user membuka modal Review Pengajuan Aset pada langkah terakhir form pengajuan aset baru, field Wilayah masih menampilkan kode angka mentah ("3674070, 3674, 36"). Harusnya field Wilayah menampilkan nama kelurahan, kecamatan, kota, dan provinsi sesuai pilihan user.
+> * **Expected**: Field Wilayah menampilkan nama daerah (Kelurahan, Kecamatan, Kota/Kabupaten, Provinsi) yang mudah dibaca
+> * **Actual**: Field Wilayah menampilkan kode angka wilayah ("3674070, 3674, 36")
+> * **Evidence Awal**:
+>   * Modal Review Wilayah: [https://files.catbox.moe/kz2tmb.png](https://files.catbox.moe/kz2tmb.png)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
+### 🐞 [BUG] | Kolom Harga Awal, Diskon, Kamar, dan Segmen pada Tabel Aset Menampilkan Strip
+
+> * **Menu**: Aset Saya (Developer) → List Aset Saya
+> * **Status**: Open
+> * **Overview**: Pada tabel daftar aset milik developer, kolom Harga awal, Diskon, jumlah kamar (KT dan KM), serta badge segmen masih menampilkan tanda "-" meskipun user sudah mengisi seluruh field tersebut saat pengajuan. Harusnya seluruh ringkasan harga, kamar, dan segmen pada tabel tampil sesuai nilai yang tersimpan di halaman detail.
+> * **Expected**: Kolom tabel menampilkan Harga awal, persentase Diskon, jumlah KT & KM, serta kategori segmen (Subsidi / Non Subsidi) sesuai data yang tersimpan
+> * **Actual**: Tabel menampilkan "Harga awal: - · Diskon: -", "KT - · KM -", dan badge "-" padahal data tersebut tampil lengkap di halaman Detail Aset
+> * **Evidence Awal**:
+>   * Tabel Aset Saya: [https://files.catbox.moe/we7emi.png](https://files.catbox.moe/we7emi.png)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
+### 🐞 [BUG] | Row Jalan Depan pada Detail Aset Menampilkan Belum Tersedia
+
+> * **Menu**: Aset Saya (Developer) → Detail Aset
+> * **Status**: Open
+> * **Overview**: Setelah aset baru diajukan dengan mengisi field Jalan Depan pada Step 6, halaman Detail Aset masih menampilkan status "Belum tersedia" pada bagian ROW JALAN DEPAN. Harusnya nilai lebar jalan depan yang diinput saat pengajuan tersimpan dan tampil sesuai ukuran meternya.
+> * **Expected**: Field ROW JALAN DEPAN menampilkan nilai lebar jalan yang sudah diinput (misalnya "6 m")
+> * **Actual**: Field ROW JALAN DEPAN menampilkan teks "Belum tersedia"
+> * **Evidence Awal**:
+>   * Detail Row Jalan Depan: [https://files.catbox.moe/c4d10p.png](https://files.catbox.moe/c4d10p.png)
 > * **Bukti Retest (Done)**:
 >   * -
 > * **Catatan Retest**:

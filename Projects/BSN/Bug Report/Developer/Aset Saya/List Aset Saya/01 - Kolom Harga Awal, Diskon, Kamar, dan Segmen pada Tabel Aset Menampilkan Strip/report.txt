@@ -1,0 +1,48 @@
+🐞 [BUG] | Kolom Harga Awal, Diskon, Kamar, dan Segmen pada Tabel Aset Menampilkan Strip
+
+**Priority:** Normal 🟡
+
+**Label:** `bug` `triage-needed` `Aset Saya`
+
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+
+> Pada tabel daftar aset milik developer, kolom Harga awal, Diskon, jumlah kamar (KT dan KM), serta badge segmen masih menampilkan tanda "-" meskipun user sudah mengisi seluruh field tersebut saat pengajuan. Harusnya seluruh ringkasan harga, kamar, dan segmen pada tabel tampil sesuai nilai yang tersimpan di halaman detail.
+
+* **Impact:** Mitra developer tidak dapat melihat ringkasan harga promo, jumlah kamar, dan kategori segmen aset secara cepat dari halaman daftar.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+
+1. Login ke workspace Portal Developer.
+2. Buka menu **Aset Saya**.
+3. Ajukan aset baru dengan mengisi Harga Normal / Coret, Kamar Tidur, Kamar Mandi, dan Kategori Segmen (atau lihat baris aset yang sudah diajukan pada tabel).
+4. Amati kolom **HARGA NETTO BSN** dan **SPESIFIKASI & SEGMEN** pada tabel daftar aset.
+
+## 🔍 Technical Context
+
+| Field | Detail |
+|---|---|
+| **Expected** | Kolom tabel menampilkan Harga awal, persentase Diskon, jumlah KT & KM, serta kategori segmen (Subsidi / Non Subsidi) sesuai data yang tersimpan |
+| **Actual** | Tabel menampilkan "Harga awal: - · Diskon: -", "KT - · KM -", dan badge "-" padahal data tersebut tampil lengkap di halaman Detail Aset |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome |
+| **User Role** | Mitra Developer |
+
+## 🪵 Logs & Media
+
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+-
+```
+
+## ✅ Checklist for Fix
+
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

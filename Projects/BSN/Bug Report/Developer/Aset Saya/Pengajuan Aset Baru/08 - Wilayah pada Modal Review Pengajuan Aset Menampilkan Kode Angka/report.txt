@@ -1,0 +1,48 @@
+🐞 [BUG] | Wilayah pada Modal Review Pengajuan Aset Menampilkan Kode Angka
+
+**Priority:** Normal 🟡
+
+**Label:** `bug` `triage-needed` `Aset Saya`
+
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+
+> Saat user membuka modal Review Pengajuan Aset pada langkah terakhir form pengajuan aset baru, field Wilayah masih menampilkan kode angka mentah. Harusnya field Wilayah menampilkan nama kelurahan, kecamatan, kota, dan provinsi sesuai pilihan user.
+
+* **Impact:** Mitra developer tidak dapat memverifikasi kesesuaian nama wilayah lokasi aset secara langsung sebelum menekan button Ajukan Aset.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+
+1. Login ke workspace Portal Developer.
+2. Buka menu **Aset Saya**, lalu klik button **Input Aset Baru**.
+3. Isi seluruh field mandatory dari Step 1 hingga Step 6 (termasuk pilihan wilayah pada Step 5), lalu klik button **Selesai dan Ajukan Aset**.
+4. Amati field **Wilayah** pada bagian **LOKASI** di dalam modal **Review Pengajuan Aset**.
+
+## 🔍 Technical Context
+
+| Field | Detail |
+|---|---|
+| **Expected** | Field Wilayah menampilkan nama daerah (Kelurahan, Kecamatan, Kota/Kabupaten, Provinsi) yang mudah dibaca |
+| **Actual** | Field Wilayah menampilkan kode angka wilayah ("3674070, 3674, 36") |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome |
+| **User Role** | Mitra Developer |
+
+## 🪵 Logs & Media
+
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+-
+```
+
+## ✅ Checklist for Fix
+
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).
