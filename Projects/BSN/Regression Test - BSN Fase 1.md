@@ -1454,14 +1454,14 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 >   * -
 <br>
 
-### 🐞 [BUG] | Legalitas Unit Hardcoded SHM, Data Kamar, dan Nama Proyek Kosong
+### 🐞 [BUG] | Data Kamar dan Nama Proyek Belum Tampil
 
 > * **Menu**: Aset Baru (External) → Form Pengajuan Peminatan
 > * **Status**: Open
 > * **Huly**: HULY-153 (sudah diinput ke Huly — parent HULY-8, linked HULY-110)
-> * **Overview**: Ditemukan 2 kendala pada Tahap 1 Form Pengajuan Peminatan: (1) Pada kartu unit, kolom KAMAR tampil "-" dan LEGALITAS menampilkan SHM Ready secara hardcoded padahal unit berjenis AJB; (2) Pada blok INFORMASI PENGEMBANG & PROYEK, kolom NAMA PROYEK tampil "-" padahal unit memiliki proyek Vimala Hils. Harusnya: Ringkasan unit menampilkan KAMAR 3 KT / 2 KM, LEGALITAS AJB, dan NAMA PROYEK Vimala Hils sesuai data asli unit.
-> * **Expected**: (1) Kartu unit tampil KAMAR 3 KT / 2 KM dan LEGALITAS AJB; (2) Blok info pengembang tampil NAMA PROYEK Vimala Hils
-> * **Actual**: (1) Kartu unit tampil KAMAR "-" dan LEGALITAS SHM Ready; (2) Blok info pengembang tampil NAMA PROYEK "-"
+> * **Overview**: Ditemukan 2 kendala pada Tahap 1 Form Pengajuan Peminatan: (1) Pada card unit, kolom KAMAR tampil "-" padahal unit memiliki data kamar; (2) Pada blok INFORMASI PENGEMBANG & PROYEK, kolom NAMA PROYEK tampil "-" padahal unit memiliki proyek Vimala Hils. Harusnya: Card unit menampilkan KAMAR 3 KT / 2 KM dan NAMA PROYEK Vimala Hils sesuai data asli unit.
+> * **Expected**: (1) Card unit tampil KAMAR 3 KT / 2 KM; (2) Blok info pengembang tampil NAMA PROYEK Vimala Hils
+> * **Actual**: (1) Card unit tampil KAMAR "-"; (2) Blok info pengembang tampil NAMA PROYEK "-"
 > * **Evidence Awal**:
 >   * Form Pengajuan Peminatan: `evidence_01_checkout_form_redbox.png` (inline Huly)
 > * **Bukti Retest (Done)**:

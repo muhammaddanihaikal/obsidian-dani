@@ -1,4 +1,4 @@
-🐞 [BUG] | Legalitas Unit Hardcoded SHM, Data Kamar, dan Nama Proyek Kosong
+🐞 [BUG] | Data Kamar dan Nama Proyek Belum Tampil
 
 **Priority:** Normal 🟡
 **Label:** `bug` `triage-needed` `Aset Baru`
@@ -6,24 +6,24 @@
 
 ## 📖 Overview
 > Ditemukan 2 kendala pada Tahap 1 Form Pengajuan Peminatan:
-> 1. Pada kartu unit, kolom `KAMAR` tampil `-` dan `LEGALITAS` menampilkan `SHM Ready` secara hardcoded padahal unit berjenis `AJB`.
+> 1. Pada card unit, kolom `KAMAR` tampil `-` padahal unit memiliki data kamar.
 > 2. Pada blok `INFORMASI PENGEMBANG & PROYEK`, kolom `NAMA PROYEK` tampil `-` padahal unit memiliki proyek `Vimala Hils`.
-> Harusnya: Ringkasan unit menampilkan `KAMAR: 3 KT / 2 KM`, `LEGALITAS: AJB`, dan `NAMA PROYEK: Vimala Hils` sesuai data asli unit.
+> Harusnya: Card unit menampilkan `KAMAR: 3 KT / 2 KM` dan `NAMA PROYEK: Vimala Hils` sesuai data asli unit.
 
-* **Impact:** Nasabah berpotensi keliru memahami status sertifikat serta spesifikasi kamar dan proyek unit yang diajukan.
+* **Impact:** Nasabah tidak dapat melihat spesifikasi kamar dan nama proyek dari unit yang akan diajukan.
 * **Frequency:** 100% of the time
 
 ## 🛠 Steps to Reproduce
-1. Login ke portal External sebagai Nasabah dan buka detail unit `BSNS-10002` (legalitas asli `Akta Jual Beli (AJB)`).
+1. Login ke portal External sebagai Nasabah dan buka detail unit `BSNS-10002`.
 2. Klik **Ajukan Peminatan Unit** untuk membuka halaman pengajuan peminatan (`/checkout/`).
-3. Periksa kolom **KAMAR** dan **LEGALITAS** pada kartu ringkasan unit di **TAHAP 1**.
+3. Periksa kolom **KAMAR** pada card unit di **TAHAP 1**.
 4. Periksa kolom **NAMA PROYEK** pada blok **INFORMASI PENGEMBANG & PROYEK** di bawahnya.
 
 ## 🔍 Technical Context
 | Field | Detail |
 |---|---|
-| **Expected** | (1) Kartu unit tampil `KAMAR: 3 KT / 2 KM` dan `LEGALITAS: AJB`; (2) Blok info pengembang tampil `NAMA PROYEK: Vimala Hils`. |
-| **Actual** | (1) Kartu unit tampil `KAMAR: -` dan `LEGALITAS: SHM Ready`; (2) Blok info pengembang tampil `NAMA PROYEK: -`. |
+| **Expected** | (1) Card unit tampil `KAMAR: 3 KT / 2 KM`; (2) Blok info pengembang tampil `NAMA PROYEK: Vimala Hils`. |
+| **Actual** | (1) Card unit tampil `KAMAR: -`; (2) Blok info pengembang tampil `NAMA PROYEK: -`. |
 | **Environment** | Staging (https://terasrumah-sandbox.zegen.app/checkout/) |
 | **Device/OS** | Windows / Chrome (Desktop 2160x1350) |
 | **User Role** | Nasabah External (customer@terasrumah.dev) |
