@@ -1,0 +1,41 @@
+🐞 [BUG] | Card Unit Fisik Terdaftar Menampilkan Nol
+
+**Priority:** Normal 🟡
+**Label:** `bug` `triage-needed` `Aset Saya`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> Pada halaman Kelola Master Hierarki Aset, card ringkasan Unit Fisik Terdaftar menampilkan 0 Unit Fisik (0 Publish, 0 Siap, 0 Draft) meskipun sudah ada 13 unit terdaftar di Aset Saya dan kolom Total Stok pada tipe unit di bawahnya bernilai aktif ([https://files.catbox.moe/4turh3.png](https://files.catbox.moe/4turh3.png)).
+> Harusnya: Card Unit Fisik Terdaftar menampilkan jumlah total unit fisik beserta rincian status Publish, Siap, dan Draft sesuai data aset yang tersimpan.
+
+* **Impact:** Mitra developer melihat ringkasan jumlah unit fisik yang keliru di halaman master hierarki aset.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Login ke Portal Developer dengan akun yang sudah memiliki aset terdaftar di **Aset Saya**.
+2. Buka menu **Aset Saya** dan pastikan ada unit yang berstatus Publish, Draft, atau Menunggu Verifikasi.
+3. Klik tombol **Kelola Master Hierarki Aset**.
+4. Amati card ringkasan **UNIT FISIK TERDAFTAR** di kanan atas dan bandingkan dengan nilai **Total Stok** pada daftar tipe unit di bawahnya.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Card Unit Fisik Terdaftar menampilkan jumlah unit fisik terdaftar beserta rincian Publish, Siap, dan Draft sesuai data asli |
+| **Actual** | Card Unit Fisik Terdaftar selalu menampilkan 0 Unit Fisik (0 Publish • 0 Siap • 0 Draft) meski unit dan stok sudah tercatat |
+| **Environment** | Staging (https://terasrumah-sandbox.zegen.app/dashboard-portal/aset-saya/) |
+| **Device/OS** | Windows / Chrome (Desktop 1920x1080) |
+| **User Role** | Mitra Developer (developer@terasrumah.dev) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

@@ -1,0 +1,45 @@
+🐞 [BUG] | Fasilitas Unit, Arah Mata Angin, Destinasi Strategis, dan Data Mitra Belum Tampil
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Aset Saya`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> Ditemukan 4 kendala kelengkapan data pada halaman Detail Aset:
+> 1. Memilih 8 fasilitas unit dan kawasan saat pengajuan, namun di detail hanya tampil 6 terpasang karena Kamar Tidur dan Kamar Mandi hilang ([https://files.catbox.moe/5c2cm0.png](https://files.catbox.moe/5c2cm0.png)).
+> 2. Pilihan Arah Mata Angin pada Step 6 tidak ditampilkan pada bagian Spesifikasi Unit ([https://files.catbox.moe/1awj6a.png](https://files.catbox.moe/1awj6a.png)).
+> 3. Data Destinasi Strategis yang ditambahkan pada Step 5 tidak muncul pada bagian Lokasi & Titik Koordinat Presisi ([https://files.catbox.moe/5c2cm0.png](https://files.catbox.moe/5c2cm0.png)).
+> 4. Kolom Kode CIF Rekanan, Kode Developer, Pengembang Mitra, Cabang Pengampu, dan PIC Developer masih tertulis Belum tersedia ([https://files.catbox.moe/1awj6a.png](https://files.catbox.moe/1awj6a.png)).
+> Harusnya: Seluruh fasilitas terpilih, Arah Mata Angin, Destinasi Strategis, serta identitas mitra dan cabang tampil lengkap sesuai data pengajuan dan akun developer.
+
+* **Impact:** Mitra developer dan verifikator kehilangan sebagian spesifikasi unit, aksesibilitas sekitar, serta identitas pengembang pada halaman detail aset.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Login ke Portal Developer lalu buka menu **Aset Saya** dan klik **Input Aset Baru**.
+2. Isi seluruh data dari Step 1 hingga Step 6 termasuk **Destinasi Strategis** di Step 5, **Arah Mata Angin**, dan fasilitas **Kamar Tidur** serta **Kamar Mandi** di Step 6, lalu ajukan aset.
+3. Kembali ke menu **Aset Saya** dan klik **Lihat Detail** pada aset yang baru diajukan (`JPMS-10013`).
+4. Periksa bagian **Identitas Aset**, **Spesifikasi Unit**, **Lokasi & Titik Koordinat Presisi**, dan **Fasilitas Unit & Kawasan Klaster**.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | (1) Ke-8 fasilitas terpilih tampil termasuk Kamar Tidur dan Kamar Mandi; (2) Arah Mata Angin tampil Selatan; (3) Destinasi Strategis RSUD Tabanan tampil; (4) Kode CIF, Kode Developer, Pengembang Mitra, Cabang Pengampu, dan PIC Developer terisi sesuai akun. |
+| **Actual** | (1) Hanya 6 fasilitas tampil tanpa Kamar Tidur dan Kamar Mandi; (2) Arah Mata Angin tidak tampil; (3) Destinasi Strategis tidak tampil; (4) Kelima kolom identitas mitra dan cabang tertulis Belum tersedia. |
+| **Environment** | Staging (https://terasrumah-sandbox.zegen.app/dashboard-portal/aset-saya/01M8TG2RK3XWRVH548NMBQTMT8/) |
+| **Device/OS** | Windows / Chrome (Desktop 1920x1080) |
+| **User Role** | Mitra Developer (developer@terasrumah.dev) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

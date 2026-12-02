@@ -41,6 +41,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 30 | Aset Saya (Developer) | Detail Aset | 🐞 Bug |
 | 31 | Bandingkan (External) | Bandingkan Aset | 🐞 Bug |
 | 32 | User Profile (External) | Daftar Peminatan | 🐞 Bug |
+| 33 | Aset Saya (Developer) | Master Hierarki Aset | 🐞 Bug |
 
 ---
 
@@ -61,9 +62,9 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 11 | **Simulasi Pembiayaan (External)** | 1 | ⏳ Pending (0/1) | Form Simulasi (1) |
 | 12 | **Daftar Developer (External)** | 1 | ⏳ Pending (0/1) | Card Developer (1) |
 | 13 | **Leads & Tiket Aset Baru** | 6 | ✅ Reported (2/6) | Tiket Aset Baru (3) — ketiganya dihapus dari Huly 25 Nov (BSN_I-182, BSN_I-183, BSN_I-184), Leads Aset Baru (3) — BSN_I-185, BSN_I-186 (BSN_I-187 dihapus dari Huly 25 Nov) |
-| 14 | **Aset Saya (Developer)** | 10 | 🔄 Reported (2/10) | Pengajuan Aset Baru (8 — HULY-144 dihapus dari Huly 2 Des), List Aset Saya (1 — HULY-146 sudah diinput ke Huly), Detail Aset (1 — HULY-147 sudah diinput ke Huly) |
+| 14 | **Aset Saya (Developer)** | 12 | 🔄 Reported (4/12) | Pengajuan Aset Baru (8 — HULY-144 dihapus dari Huly 2 Des), List Aset Saya (1 — HULY-146 sudah diinput ke Huly), Detail Aset (2 — HULY-147, HULY-154 sudah diinput ke Huly), Master Hierarki Aset (1 — HULY-155 sudah diinput ke Huly) |
 | 15 | **Bandingkan (External)** | 1 | ✅ Reported (1/1) | Bandingkan Aset (1 — HULY-149 sudah diinput ke Huly, parent HULY-11) |
-| **Total** | | **88** | **20 Reported / 68 Pending** | |
+| **Total** | | **90** | **22 Reported / 68 Pending** | |
 
 ---
 
@@ -72,7 +73,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | Status | Total | Rincian Issue |
 |--------|:-----:|---------------|
 | 🟢 **Done** | 3 | • `Internal/User Management/User/01`: Dropdown Kantor pada Form Tambah User Kosong<br>• `Internal/Stock Management/Approval Aset Baru/01`: Value pada Kolom Spesifikasi Unit dan Jumlah Unit Belum Tampil (`BSN_I-171`)<br>• `Internal/Stock Management/Approval Aset Baru/03`: File Bukti pada Approval Pengurangan Unit Tidak Bisa Dibuka (`BSN_I-174`) |
-| 🔴 **Open** | 80 | 40 Issue Internal, 30 Issue External, 10 Issue Developer |
+| 🔴 **Open** | 82 | 40 Issue Internal, 30 Issue External, 12 Issue Developer |
 | 🟡 **Catatan / Klarifikasi** | 2 | • `External/Authentication/Register Nasabah/03`: Validasi Kata Sandi Breached Muncul di Akhir<br>• `External/Authentication/Login/05`: Label Banner Login External Tertulis Sistem Portal Internal |
 | 🔄 **Re-Open** | 3 | • `External/Aset Baru/Card Aset/01`: Informasi Developer & Harga Coret Belum Sesuai<br>• `External/Aset Baru/Filter Pencarian/01`: Filter Jenis Properti Belum Berfungsi<br>• `External/Daftar Developer/Card Developer/01`: Logo, Segmen, dan Jumlah Aset Belum Sesuai |
 
@@ -1464,6 +1465,39 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Actual**: (1) Tahap 1 tampil LEGALITAS SHM Ready, KAMAR "-", NAMA PROYEK "-"; (2) Kontak RO tampil dummy 0811-987-RO-BSN; (3) Tahap 4 berjudul Bagian 5, slip gaji mengunci (Maret, April, Mei), dan penghitung menulis dari 12 berkas aktif terunggah
 > * **Evidence Awal**:
 >   * Form Pengajuan Peminatan: [https://files.catbox.moe/cqpgzg.png](https://files.catbox.moe/cqpgzg.png)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
+### 🐞 [BUG] | Fasilitas Unit, Arah Mata Angin, Destinasi Strategis, dan Data Mitra Belum Tampil
+
+> * **Menu**: Aset Saya (Developer) → Detail Aset
+> * **Status**: Open
+> * **Huly**: HULY-154 (sudah diinput ke Huly — parent HULY-28)
+> * **Overview**: Ditemukan 4 kendala kelengkapan data pada halaman Detail Aset: (1) Memilih 8 fasilitas unit dan kawasan saat pengajuan, namun di detail hanya tampil 6 terpasang karena Kamar Tidur dan Kamar Mandi hilang ([https://files.catbox.moe/5c2cm0.png](https://files.catbox.moe/5c2cm0.png)); (2) Pilihan Arah Mata Angin pada Step 6 tidak ditampilkan pada bagian Spesifikasi Unit ([https://files.catbox.moe/1awj6a.png](https://files.catbox.moe/1awj6a.png)); (3) Data Destinasi Strategis yang ditambahkan pada Step 5 tidak muncul pada bagian Lokasi & Titik Koordinat Presisi ([https://files.catbox.moe/5c2cm0.png](https://files.catbox.moe/5c2cm0.png)); (4) Kolom Kode CIF Rekanan, Kode Developer, Pengembang Mitra, Cabang Pengampu, dan PIC Developer masih tertulis Belum tersedia ([https://files.catbox.moe/1awj6a.png](https://files.catbox.moe/1awj6a.png)). Harusnya: Seluruh fasilitas terpilih, Arah Mata Angin, Destinasi Strategis, serta identitas mitra dan cabang tampil lengkap sesuai data pengajuan dan akun developer.
+> * **Expected**: (1) Ke-8 fasilitas terpilih tampil termasuk Kamar Tidur dan Kamar Mandi; (2) Arah Mata Angin tampil Selatan; (3) Destinasi Strategis RSUD Tabanan tampil; (4) Kode CIF, Kode Developer, Pengembang Mitra, Cabang Pengampu, dan PIC Developer terisi sesuai akun.
+> * **Actual**: (1) Hanya 6 fasilitas tampil tanpa Kamar Tidur dan Kamar Mandi; (2) Arah Mata Angin tidak tampil; (3) Destinasi Strategis tidak tampil; (4) Kelima kolom identitas mitra dan cabang tertulis Belum tersedia.
+> * **Evidence Awal**:
+>   * Detail Identitas & Spesifikasi Unit: [https://files.catbox.moe/1awj6a.png](https://files.catbox.moe/1awj6a.png)
+>   * Detail Lokasi & Fasilitas Unit: [https://files.catbox.moe/5c2cm0.png](https://files.catbox.moe/5c2cm0.png)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
+### 🐞 [BUG] | Card Unit Fisik Terdaftar Menampilkan Nol
+
+> * **Menu**: Aset Saya (Developer) → Master Hierarki Aset
+> * **Status**: Open
+> * **Huly**: HULY-155 (sudah diinput ke Huly — parent HULY-28)
+> * **Overview**: Pada halaman Kelola Master Hierarki Aset, card ringkasan Unit Fisik Terdaftar menampilkan 0 Unit Fisik (0 Publish, 0 Siap, 0 Draft) meskipun sudah ada 13 unit terdaftar di Aset Saya dan kolom Total Stok pada tipe unit di bawahnya bernilai aktif ([https://files.catbox.moe/4turh3.png](https://files.catbox.moe/4turh3.png)). Harusnya: Card Unit Fisik Terdaftar menampilkan jumlah total unit fisik beserta rincian status Publish, Siap, dan Draft sesuai data aset yang tersimpan.
+> * **Expected**: Card Unit Fisik Terdaftar menampilkan jumlah unit fisik terdaftar beserta rincian Publish, Siap, dan Draft sesuai data asli
+> * **Actual**: Card Unit Fisik Terdaftar selalu menampilkan 0 Unit Fisik (0 Publish • 0 Siap • 0 Draft) meski unit dan stok sudah tercatat
+> * **Evidence Awal**:
+>   * Card Unit Fisik Terdaftar: [https://files.catbox.moe/4turh3.png](https://files.catbox.moe/4turh3.png)
 > * **Bukti Retest (Done)**:
 >   * -
 > * **Catatan Retest**:
