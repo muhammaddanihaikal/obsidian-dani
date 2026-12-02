@@ -1,0 +1,43 @@
+🐞 [BUG] | Pencarian Tidak Mencocokkan Nama Developer dan Filter Harga Terbalik Direset Tanpa Validasi
+
+**Priority:** Normal 🟡
+**Label:** `bug` `triage-needed` `Aset Primary`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> Ditemukan 2 kendala pada pencarian dan filter katalog Aset Baru:
+> 1. Pencarian menggunakan nama developer resmi (seperti `One Prime` atau `Permata`) selalu menghasilkan `0` aset, padahal kolom pencarian bertuliskan `"Cari nama proyek, developer, atau lokasi..."` ([https://files.catbox.moe/ghbvgl.png](https://files.catbox.moe/ghbvgl.png)).
+> 2. Saat mengisi harga Minimum lebih besar dari Maksimum, filter langsung terhapus otomatis tanpa pesan validasi ([https://files.catbox.moe/ghbvgl.png](https://files.catbox.moe/ghbvgl.png)).
+> Harusnya: Pencarian keyword dapat menemukan aset berdasarkan nama developer, dan input harga terbalik dicegah dengan pesan peringatan yang jelas.
+
+* **Impact:** Nasabah mengira unit dari developer tertentu tidak tersedia dan bingung saat filter harga terbalik hilang tanpa pemberitahuan.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Login ke portal External sebagai Nasabah dan buka menu **Aset Baru** (`/aset-baru/`).
+2. Ketik nama developer resmi di katalog seperti `One Prime` atau `Permata` pada kolom pencarian atas, lalu klik **Cari Aset**.
+3. Periksa jumlah hasil yang tampil (`0` aset), kemudian klik **Reset Filter**.
+4. Isi filter harga **Minimum** = `1000000000` dan **Maksimum** = `200000000`, lalu klik **Cari Aset**.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | (1) Pencarian `"One Prime"` menampilkan unit milik developer `One Prime` (`BSNS-10002` & `BSNS-10001`); (2) Pengisian `Minimum > Maksimum` menampilkan pesan validasi rentang harga. |
+| **Actual** | (1) Pencarian `"One Prime"` dan `"Permata"` menghasilkan `0` unit; (2) Pengisian `Minimum > Maksimum` langsung menghapus parameter filter dan menampilkan ulang seluruh 8 aset tanpa peringatan. |
+| **Environment** | Staging (https://terasrumah-sandbox.zegen.app/aset-baru/) |
+| **Device/OS** | Windows / Chrome (Desktop 2160x1350) |
+| **User Role** | Nasabah External (customer@terasrumah.dev) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

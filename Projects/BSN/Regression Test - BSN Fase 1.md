@@ -39,6 +39,8 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 28 | Authentication (External) | Logout | 🐞 Bug |
 | 29 | Aset Saya (Developer) | List Aset Saya | 🐞 Bug |
 | 30 | Aset Saya (Developer) | Detail Aset | 🐞 Bug |
+| 31 | Bandingkan (External) | Bandingkan Aset | 🐞 Bug |
+| 32 | User Profile (External) | Daftar Peminatan | 🐞 Bug |
 
 ---
 
@@ -53,14 +55,15 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 5 | **Media & Information** | 3 | ⏳ Pending (0/3) | FAQ (1), Article (1), Banner Setting (1) |
 | 6 | **Authentication (External)** | 19 | ✅ Reported (3/19) | Register Nasabah (8), Login (8), Lupa Kata Sandi (2), Logout (1) — 3 issue Register Nasabah diinput ke Huly: HULY-121, HULY-123, HULY-124 (parent HULY-35) |
 | 7 | **Beranda (External)** | 2 | ⏳ Pending (0/2) | Header (2) |
-| 8 | **User Profile (External)** | 2 | ⏳ Pending (0/2) | Profile Tabs (1), Profil dan Berkas Tersimpan (1) |
+| 8 | **User Profile (External)** | 3 | 🔄 Reported (1/3) | Profile Tabs (1), Profil dan Berkas Tersimpan (1), Daftar Peminatan (1 — HULY-151 sudah diinput ke Huly, parent HULY-41) |
 | 9 | **Stock Management** | 15 | ✅ Reported (6/15) | Aset Baru (12), Approval Aset Baru (3) — 6 issue sudah diinput ke Huly: BSN_I-169 s.d. BSN_I-174 |
-| 10 | **Aset Baru (External)** | 5 | ✅ Reported (2/5) | Filter Pencarian (1), Card Aset (1), Detail Aset (1), Katalog (1) — HULY-109, Form Pengajuan Peminatan (1) — HULY-110 |
+| 10 | **Aset Baru (External)** | 8 | 🔄 Reported (5/8) | Filter Pencarian (1), Card Aset (1), Detail Aset (2 — HULY-150 sudah diinput ke Huly, parent HULY-8), Katalog (2 — HULY-109, HULY-152), Form Pengajuan Peminatan (2 — HULY-110, HULY-153) |
 | 11 | **Simulasi Pembiayaan (External)** | 1 | ⏳ Pending (0/1) | Form Simulasi (1) |
 | 12 | **Daftar Developer (External)** | 1 | ⏳ Pending (0/1) | Card Developer (1) |
 | 13 | **Leads & Tiket Aset Baru** | 6 | ✅ Reported (2/6) | Tiket Aset Baru (3) — ketiganya dihapus dari Huly 25 Nov (BSN_I-182, BSN_I-183, BSN_I-184), Leads Aset Baru (3) — BSN_I-185, BSN_I-186 (BSN_I-187 dihapus dari Huly 25 Nov) |
 | 14 | **Aset Saya (Developer)** | 10 | 🔄 Reported (3/10) | Pengajuan Aset Baru (8 — HULY-144 sudah diinput ke Huly), List Aset Saya (1 — HULY-146 sudah diinput ke Huly), Detail Aset (1 — HULY-147 sudah diinput ke Huly) |
-| **Total** | | **83** | **16 Reported / 67 Pending** | |
+| 15 | **Bandingkan (External)** | 1 | ✅ Reported (1/1) | Bandingkan Aset (1 — HULY-149 sudah diinput ke Huly, parent HULY-11) |
+| **Total** | | **88** | **21 Reported / 67 Pending** | |
 
 ---
 
@@ -69,7 +72,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | Status | Total | Rincian Issue |
 |--------|:-----:|---------------|
 | 🟢 **Done** | 3 | • `Internal/User Management/User/01`: Dropdown Kantor pada Form Tambah User Kosong<br>• `Internal/Stock Management/Approval Aset Baru/01`: Value pada Kolom Spesifikasi Unit dan Jumlah Unit Belum Tampil (`BSN_I-171`)<br>• `Internal/Stock Management/Approval Aset Baru/03`: File Bukti pada Approval Pengurangan Unit Tidak Bisa Dibuka (`BSN_I-174`) |
-| 🔴 **Open** | 75 | 40 Issue Internal, 25 Issue External, 10 Issue Developer |
+| 🔴 **Open** | 80 | 40 Issue Internal, 30 Issue External, 10 Issue Developer |
 | 🟡 **Catatan / Klarifikasi** | 2 | • `External/Authentication/Register Nasabah/03`: Validasi Kata Sandi Breached Muncul di Akhir<br>• `External/Authentication/Login/05`: Label Banner Login External Tertulis Sistem Portal Internal |
 | 🔄 **Re-Open** | 3 | • `External/Aset Baru/Card Aset/01`: Informasi Developer & Harga Coret Belum Sesuai<br>• `External/Aset Baru/Filter Pencarian/01`: Filter Jenis Properti Belum Berfungsi<br>• `External/Daftar Developer/Card Developer/01`: Logo, Segmen, dan Jumlah Aset Belum Sesuai |
 
@@ -1379,6 +1382,88 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Actual**: Field ROW JALAN DEPAN menampilkan teks "Belum tersedia"
 > * **Evidence Awal**:
 >   * Detail Row Jalan Depan: [https://files.catbox.moe/c4d10p.png](https://files.catbox.moe/c4d10p.png)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+
+<br>
+
+### 🐞 [BUG] | Tabel Perbandingan Tidak Menampilkan Jumlah Kamar dan Melabeli Unit Subsidi sebagai Non Subsidi
+
+> * **Menu**: Bandingkan (External) → Bandingkan Aset
+> * **Status**: Open
+> * **Huly**: HULY-149 (sudah diinput ke Huly — parent HULY-11)
+> * **Overview**: Ditemukan 2 ketidaksesuaian pada halaman Bandingkan Properti: (1) Baris Kamar Tidur dan Kamar Mandi tampil "-" meski unit memiliki data kamar 3 KT dan 2 KM ([https://files.catbox.moe/x1gs0y.png](https://files.catbox.moe/x1gs0y.png)); (2) Baris Subsidi melabeli unit subsidi BSNS-10002 dan BSNS-10001 sebagai Non Subsidi ([https://files.catbox.moe/x1gs0y.png](https://files.catbox.moe/x1gs0y.png)). Harusnya: Baris Kamar Tidur, Kamar Mandi, dan status Subsidi tampil sesuai data masing-masing unit (3, 2, dan Subsidi).
+> * **Expected**: (1) Baris Kamar Tidur tampil 3 dan Kamar Mandi tampil 2; (2) Baris Subsidi berlabel Subsidi
+> * **Actual**: (1) Baris Kamar Tidur dan Kamar Mandi tampil "-"; (2) Baris Subsidi menampilkan Non Subsidi untuk kedua unit subsidi tersebut
+> * **Evidence Awal**:
+>   * Tabel Bandingkan Properti: [https://files.catbox.moe/x1gs0y.png](https://files.catbox.moe/x1gs0y.png)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
+### 🐞 [BUG] | Harga Coret Fiktif, Info Developer Kosong, Link Simulasi Salah, dan Data Petugas Statis Masih Tampil
+
+> * **Menu**: Aset Baru (External) → Detail Aset
+> * **Status**: Open
+> * **Huly**: HULY-150 (sudah diinput ke Huly — parent HULY-8, linked HULY-139)
+> * **Overview**: Ditemukan 5 kendala pada halaman detail aset baru: (1) Unit tanpa diskon tetap menampilkan harga coret fiktif 1,25x pada BSNS-10002 ([https://files.catbox.moe/m2igjc.png](https://files.catbox.moe/m2igjc.png)); (2) Kartu INFORMASI DEVELOPER REKANAN dan field ARAH HADAP menampilkan "-" ([https://files.catbox.moe/m2igjc.png](https://files.catbox.moe/m2igjc.png)); (3) Tombol Hitung Simulasi Lengkap pada unit subsidi mengirim parameter subsidi=0 ([https://files.catbox.moe/m2igjc.png](https://files.catbox.moe/m2igjc.png)); (4) Daftar Fasilitas Aset terduplikasi menjadi 2 grup bernomor ([https://files.catbox.moe/m2igjc.png](https://files.catbox.moe/m2igjc.png)); (5) Data petugas pendamping, WhatsApp, tab fasilitas wilayah, dan daftar Aset Serupa masih memakai data statis Faris Ramadhan, S.E. / KCP BSD dan mencampur kota lain ([https://files.catbox.moe/m2igjc.png](https://files.catbox.moe/m2igjc.png)). Harusnya: Harga coret hanya tampil jika ada diskon asli, info developer dan arah hadap tampil lengkap, unit subsidi meneruskan subsidi=1 ke simulasi, fasilitas tidak ganda, serta kontak petugas dan aset serupa sesuai lokasi unit.
+> * **Expected**: (1) Tanpa harga coret jika tidak ada diskon; (2) Developer tampil One Prime dan ARAH HADAP terisi; (3) Tombol simulasi mengirim subsidi=1; (4) Fasilitas tidak ganda; (5) Kontak RM, WhatsApp, dan aset serupa sesuai lokasi unit
+> * **Actual**: (1) Muncul harga coret 1,25x; (2) Developer dan ARAH HADAP tampil "-"; (3) Tombol simulasi mengirim subsidi=0; (4) Fasilitas terduplikasi 2 grup; (5) Seluruh unit memakai kontak Faris Ramadhan, S.E. / KCP BSD & tab BSD, serta aset serupa Bogor mencampur unit Kota Tangerang
+> * **Evidence Awal**:
+>   * Detail Aset Baru: [https://files.catbox.moe/m2igjc.png](https://files.catbox.moe/m2igjc.png)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
+### 🐞 [BUG] | Counter Filter Status Selalu Nol, Nominal DP Kartu Salah, dan Tahap Lead Menampilkan Akad serta Data Mock
+
+> * **Menu**: User Profile (External) → Daftar Peminatan
+> * **Status**: Open
+> * **Huly**: HULY-151 (sudah diinput ke Huly — parent HULY-41)
+> * **Overview**: Ditemukan 3 kendala pada Daftar Peminatan Aset: (1) Angka semua tombol filter status selalu (0) meski sudah ada 5 pengajuan ([https://files.catbox.moe/pts4kb.png](https://files.catbox.moe/pts4kb.png)); (2) Kartu pengajuan #ENT-01m8-6606 menampilkan DP Minimal Rp 6.000.000 (5%), bukan Rp 12.000.000 (10%) sesuai input checkout ([https://files.catbox.moe/pts4kb.png](https://files.catbox.moe/pts4kb.png)); (3) Detail pengajuan yang masih Tahap 1 Lead sudah menampilkan Penerbitan Akad, dokumen SP3K Terbit, Developer "-", serta data pemohon mock seperti NIK, no HP, dan rekening palsu ([https://files.catbox.moe/wqf7ck.png](https://files.catbox.moe/wqf7ck.png)). Harusnya: Angka filter status dan nominal DP kartu sesuai data asli, info akad serta SP3K hanya muncul di tahap terkait, dan data developer maupun pemohon menampilkan data sebenarnya.
+> * **Expected**: (1) Counter filter sesuai jumlah data tiap status; (2) Kartu menampilkan DP Rp 12.000.000; (3) Status Lead belum memunculkan akad/SP3K, Developer tampil One Prime, dan Data Pemohon memakai identitas akun nasabah
+> * **Actual**: (1) Kelima filter status tetap (0) meski saat diklik muncul 3 kartu; (2) Kartu #ENT-01m8-6606 tampil DP Minimal Rp 6.000.000; (3) Detail Tahap 1 Lead sudah memunculkan Penerbitan Akad, SP3K-Hils-6606.pdf, Developer "-", NIK mock 3174********0002, no HP +62 088976972688, dan rekening 7129-8821-44
+> * **Evidence Awal**:
+>   * List Daftar Peminatan: [https://files.catbox.moe/pts4kb.png](https://files.catbox.moe/pts4kb.png)
+>   * Detail Pengajuan Lead: [https://files.catbox.moe/wqf7ck.png](https://files.catbox.moe/wqf7ck.png)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
+### 🐞 [BUG] | Pencarian Tidak Mencocokkan Nama Developer dan Filter Harga Terbalik Direset Tanpa Validasi
+
+> * **Menu**: Aset Baru (External) → Katalog
+> * **Status**: Open
+> * **Huly**: HULY-152 (sudah diinput ke Huly — parent HULY-8)
+> * **Overview**: Ditemukan 2 kendala pada pencarian dan filter katalog Aset Baru: (1) Pencarian menggunakan nama developer resmi (One Prime atau Permata) selalu menghasilkan 0 aset ([https://files.catbox.moe/ghbvgl.png](https://files.catbox.moe/ghbvgl.png)); (2) Saat mengisi harga Minimum lebih besar dari Maksimum, filter langsung terhapus otomatis tanpa pesan validasi ([https://files.catbox.moe/ghbvgl.png](https://files.catbox.moe/ghbvgl.png)). Harusnya: Pencarian keyword dapat menemukan aset berdasarkan nama developer, dan input harga terbalik dicegah dengan pesan peringatan yang jelas.
+> * **Expected**: (1) Pencarian "One Prime" menampilkan unit milik developer One Prime; (2) Pengisian Minimum > Maksimum menampilkan pesan validasi rentang harga
+> * **Actual**: (1) Pencarian "One Prime" dan "Permata" menghasilkan 0 unit; (2) Pengisian Minimum > Maksimum langsung menghapus parameter filter dan menampilkan ulang seluruh 8 aset tanpa peringatan
+> * **Evidence Awal**:
+>   * Pencarian Developer Katalog: [https://files.catbox.moe/ghbvgl.png](https://files.catbox.moe/ghbvgl.png)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
+### 🐞 [BUG] | Legalitas Unit Hardcoded SHM, Data Kamar & Proyek Kosong, dan Penomoran Bagian Step Melompat
+
+> * **Menu**: Aset Baru (External) → Form Pengajuan Peminatan
+> * **Status**: Open
+> * **Huly**: HULY-153 (sudah diinput ke Huly — parent HULY-8, linked HULY-110)
+> * **Overview**: Ditemukan 3 kendala pada Form Pengajuan Peminatan: (1) Pada Tahap 1, ringkasan unit menampilkan LEGALITAS SHM Ready secara hardcoded padahal unit berjenis AJB, serta mengosongkan kolom KAMAR dan NAMA PROYEK ([https://files.catbox.moe/cqpgzg.png](https://files.catbox.moe/cqpgzg.png)); (2) Kotak bantuan Relationship Officer (RO) Prioritas masih menampilkan nomor kontak dummy 0811-987-RO-BSN ([https://files.catbox.moe/cqpgzg.png](https://files.catbox.moe/cqpgzg.png)); (3) Pada TAHAP 4, judul bagian melompat menjadi Bagian 5, catatan slip gaji mengunci (Maret, April, Mei), dan penghitung bawah menyebut dari 12 berkas aktif meski syarat wajib berjumlah 10 ([https://files.catbox.moe/cqpgzg.png](https://files.catbox.moe/cqpgzg.png)). Harusnya: Ringkasan unit dan kontak RO tampil sesuai data asli, serta judul langkah keempat berurutan menjadi Bagian 4 dengan penghitung berkas sesuai syarat wajib.
+> * **Expected**: (1) Tahap 1 tampil LEGALITAS AJB, KAMAR 3 KT / 2 KM, NAMA PROYEK Vimala Hils; (2) Kontak RO aktif sesuai unit; (3) Tahap 4 berjudul Bagian 4 dengan penghitung dari 10 berkas wajib dan keterangan bulan dinamis
+> * **Actual**: (1) Tahap 1 tampil LEGALITAS SHM Ready, KAMAR "-", NAMA PROYEK "-"; (2) Kontak RO tampil dummy 0811-987-RO-BSN; (3) Tahap 4 berjudul Bagian 5, slip gaji mengunci (Maret, April, Mei), dan penghitung menulis dari 12 berkas aktif terunggah
+> * **Evidence Awal**:
+>   * Form Pengajuan Peminatan: [https://files.catbox.moe/cqpgzg.png](https://files.catbox.moe/cqpgzg.png)
 > * **Bukti Retest (Done)**:
 >   * -
 > * **Catatan Retest**:

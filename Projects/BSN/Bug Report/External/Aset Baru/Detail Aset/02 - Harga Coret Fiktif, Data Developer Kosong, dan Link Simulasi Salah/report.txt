@@ -1,0 +1,46 @@
+🐞 [BUG] | Harga Coret Fiktif, Info Developer Kosong, Link Simulasi Salah, dan Data Petugas Statis Masih Tampil
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Detail aset primary`
+**Linked Issue/PR:** #HULY-139
+
+## 📖 Overview
+> Ditemukan 5 kendala pada halaman detail aset baru:
+> 1. Unit tanpa diskon tetap menampilkan harga coret fiktif 1,25x (`Rp 150 Juta` / `Hemat Rp 30 Juta` pada `BSNS-10002`) ([https://files.catbox.moe/m2igjc.png](https://files.catbox.moe/m2igjc.png)).
+> 2. Kartu `INFORMASI DEVELOPER REKANAN` dan field `ARAH HADAP` menampilkan `-` ([https://files.catbox.moe/m2igjc.png](https://files.catbox.moe/m2igjc.png)).
+> 3. Tombol `Hitung Simulasi Lengkap` pada unit subsidi mengirim parameter `subsidi=0` ([https://files.catbox.moe/m2igjc.png](https://files.catbox.moe/m2igjc.png)).
+> 4. Daftar `Fasilitas Aset` terduplikasi menjadi 2 grup bernomor ([https://files.catbox.moe/m2igjc.png](https://files.catbox.moe/m2igjc.png)).
+> 5. Data petugas pendamping, WhatsApp, tab fasilitas wilayah, dan daftar `Aset Serupa` masih memakai data statis (`Faris Ramadhan, S.E. / KCP BSD`) dan mencampur kota lain ([https://files.catbox.moe/m2igjc.png](https://files.catbox.moe/m2igjc.png)).
+> Harusnya: Harga coret hanya tampil jika ada diskon asli, info developer dan arah hadap tampil lengkap, unit subsidi meneruskan `subsidi=1` ke simulasi, fasilitas tidak ganda, serta kontak petugas dan aset serupa sesuai lokasi unit.
+
+* **Impact:** Nasabah mendapat informasi harga, spesifikasi, developer, simulasi subsidi, dan kontak pendamping yang tidak akurat di seluruh unit aset baru.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Login ke portal External sebagai Nasabah dan buka katalog **Aset Baru**.
+2. Klik unit subsidi tanpa diskon seperti `BSNS-10002` (Bogor) lalu periksa panel harga kanan dan tombol **Hitung Simulasi Lengkap**.
+3. Periksa kartu **INFORMASI DEVELOPER REKANAN**, **PETUGAS PENDAMPING RESMI**, serta bagian **Spesifikasi** dan **Fasilitas Aset**.
+4. Bandingkan tab fasilitas dan daftar **Aset Serupa** dengan unit di wilayah lain seperti `MKSS-10010` (Jakarta Selatan).
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | (1) Tanpa harga coret jika tidak ada diskon; (2) Developer tampil `One Prime` dan `ARAH HADAP` terisi; (3) Tombol simulasi mengirim `subsidi=1`; (4) Fasilitas tidak ganda; (5) Kontak RM, WhatsApp, dan aset serupa sesuai lokasi unit. |
+| **Actual** | (1) Muncul harga coret 1,25x; (2) Developer dan `ARAH HADAP` tampil `-`; (3) Tombol simulasi mengirim `subsidi=0`; (4) Fasilitas terduplikasi 2 grup; (5) Seluruh unit memakai kontak `Faris Ramadhan, S.E. / KCP BSD` (`wa.me/6280000000000`) & tab `BSD`, serta aset serupa Bogor mencampur unit Kota Tangerang. |
+| **Environment** | Staging (https://terasrumah-sandbox.zegen.app/detail-asset-jual/vimala-hils-cluster-harmoni-tipe-36-70-bvszjx3/) |
+| **Device/OS** | Windows / Chrome (Desktop 2160x1350) |
+| **User Role** | Nasabah External (customer@terasrumah.dev) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).
