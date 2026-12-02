@@ -1,31 +1,30 @@
-🐞 [BUG] | Counter Filter Status Selalu Nol, Nominal DP Kartu Salah, dan Tahap Lead Menampilkan Akad serta Data Mock
+🐞 [BUG] | Counter Filter Status Selalu Nol dan Nominal DP Kartu Salah
 
 **Priority:** High 🟠
 **Label:** `bug` `triage-needed` `Daftar Pesanan`
 **Linked Issue/PR:** # (If applicable)
 
 ## 📖 Overview
-> Ditemukan 3 kendala pada Daftar Peminatan Aset:
+> Ditemukan 2 kendala pada Daftar Peminatan Aset:
 > 1. Angka semua tombol filter status selalu `(0)` meski sudah ada 5 pengajuan.
 > 2. Kartu pengajuan `#ENT-01m8-6606` menampilkan `DP Minimal: Rp 6.000.000` (5%), bukan `Rp 12.000.000` (10%) sesuai input checkout.
-> 3. Detail pengajuan yang masih Tahap 1 (`Lead`) sudah menampilkan `Penerbitan Akad`, dokumen `SP3K Terbit`, `Developer: -`, serta data pemohon mock seperti NIK `3174********0002`, no HP, dan rekening palsu.
-> Harusnya: Angka filter status dan nominal DP kartu sesuai data asli, info akad serta SP3K hanya muncul di tahap terkait, dan data developer maupun pemohon menampilkan data sebenarnya.
+> Harusnya: Angka filter status dan nominal DP kartu sesuai dengan data asli pengajuan.
 
-* **Impact:** Nasabah melihat status pengajuan, nominal DP, dokumen akad/SP3K, dan identitas pribadi yang keliru pada tiket peminatannya.
+* **Impact:** Nasabah melihat status pengajuan dan nominal DP yang keliru di daftar peminatannya.
 * **Frequency:** 100% of the time
 
 ## 🛠 Steps to Reproduce
 1. Login ke portal External sebagai Nasabah dan ajukan peminatan unit `BSNS-10002` dengan DP 10% (`Rp 12.000.000`).
-2. Buka halaman **Daftar Peminatan Aset** (`/profiles/daftar-pesanan/`), lalu periksa angka tombol filter status dan nominal **DP Minimal** di kartu pengajuan baru.
-3. Klik filter **Menunggu Dihubungi (0)**, kemudian buka detail pengajuan `#ENT-01m8-6606`.
-4. Periksa bagian progres tahapan, nama developer, kotak **DOKUMEN RESMI TERBIT**, dan panel **Data Pemohon / Investor**.
+2. Buka halaman **Daftar Peminatan Aset** (`/profiles/daftar-pesanan/`), lalu periksa angka tombol filter.
+3. Klik filter **Menunggu Dihubungi (0)** dan periksa kartu pengajuan yang tampil.
+4. Periksa nominal **DP Minimal** pada kartu pengajuan `#ENT-01m8-6606`.
 
 ## 🔍 Technical Context
 | Field | Detail |
 |---|---|
-| **Expected** | (1) Counter filter sesuai jumlah data tiap status; (2) Kartu menampilkan DP `Rp 12.000.000`; (3) Status `Lead` belum memunculkan akad/SP3K, `Developer` tampil `One Prime`, dan `Data Pemohon` memakai identitas akun nasabah. |
-| **Actual** | (1) Kelima filter status tetap `(0)` meski saat diklik muncul 3 kartu; (2) Kartu `#ENT-01m8-6606` tampil `DP Minimal: Rp 6.000.000`; (3) Detail Tahap 1 `Lead` sudah memunculkan `Penerbitan Akad`, `SP3K-Hils-6606.pdf`, `Developer: -`, NIK `3174********0002`, no HP `+62 088976972688`, dan rekening `7129-8821-44`. |
-| **Environment** | Staging (https://terasrumah-sandbox.zegen.app/profiles/daftar-pesanan/ENT-01m8-6606/) |
+| **Expected** | (1) Counter filter sesuai jumlah data tiap status; (2) Kartu menampilkan DP `Rp 12.000.000`. |
+| **Actual** | (1) Kelima filter status tetap `(0)` meski saat diklik muncul 3 kartu; (2) Kartu `#ENT-01m8-6606` tampil `DP Minimal: Rp 6.000.000`. |
+| **Environment** | Staging (https://terasrumah-sandbox.zegen.app/profiles/daftar-pesanan/) |
 | **Device/OS** | Windows / Chrome (Desktop 2160x1350) |
 | **User Role** | Nasabah External (customer@terasrumah.dev) |
 

@@ -1422,17 +1422,16 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 >   * -
 <br>
 
-### 🐞 [BUG] | Counter Filter Status Selalu Nol, Nominal DP Kartu Salah, dan Tahap Lead Menampilkan Akad serta Data Mock
+### 🐞 [BUG] | Counter Filter Status Selalu Nol dan Nominal DP Kartu Salah
 
 > * **Menu**: User Profile (External) → Daftar Peminatan
 > * **Status**: Open
 > * **Huly**: HULY-151 (sudah diinput ke Huly — parent HULY-41)
-> * **Overview**: Ditemukan 3 kendala pada Daftar Peminatan Aset: (1) Angka semua tombol filter status selalu (0) meski sudah ada 5 pengajuan; (2) Kartu pengajuan #ENT-01m8-6606 menampilkan DP Minimal Rp 6.000.000 (5%), bukan Rp 12.000.000 (10%) sesuai input checkout; (3) Detail pengajuan yang masih Tahap 1 Lead sudah menampilkan Penerbitan Akad, dokumen SP3K Terbit, Developer "-", serta data pemohon mock seperti NIK, no HP, dan rekening palsu. Harusnya: Angka filter status dan nominal DP kartu sesuai data asli, info akad serta SP3K hanya muncul di tahap terkait, dan data developer maupun pemohon menampilkan data sebenarnya.
-> * **Expected**: (1) Counter filter sesuai jumlah data tiap status; (2) Kartu menampilkan DP Rp 12.000.000; (3) Status Lead belum memunculkan akad/SP3K, Developer tampil One Prime, dan Data Pemohon memakai identitas akun nasabah
-> * **Actual**: (1) Kelima filter status tetap (0) meski saat diklik muncul 3 kartu; (2) Kartu #ENT-01m8-6606 tampil DP Minimal Rp 6.000.000; (3) Detail Tahap 1 Lead sudah memunculkan Penerbitan Akad, SP3K-Hils-6606.pdf, Developer "-", NIK mock 3174********0002, no HP +62 088976972688, dan rekening 7129-8821-44
+> * **Overview**: Ditemukan 2 kendala pada Daftar Peminatan Aset: (1) Angka semua tombol filter status selalu (0) meski sudah ada 5 pengajuan; (2) Kartu pengajuan #ENT-01m8-6606 menampilkan DP Minimal Rp 6.000.000 (5%), bukan Rp 12.000.000 (10%) sesuai input checkout. Harusnya: Angka filter status dan nominal DP kartu sesuai dengan data asli pengajuan.
+> * **Expected**: (1) Counter filter sesuai jumlah data tiap status; (2) Kartu menampilkan DP Rp 12.000.000
+> * **Actual**: (1) Kelima filter status tetap (0) meski saat diklik muncul 3 kartu; (2) Kartu #ENT-01m8-6606 tampil DP Minimal Rp 6.000.000
 > * **Evidence Awal**:
 >   * List Daftar Peminatan: `evidence_01_daftar_peminatan_list_redbox.png` (inline Huly)
->   * Detail Pengajuan Lead: `evidence_02_daftar_peminatan_detail_redbox.png` (inline Huly)
 > * **Bukti Retest (Done)**:
 >   * -
 > * **Catatan Retest**:
