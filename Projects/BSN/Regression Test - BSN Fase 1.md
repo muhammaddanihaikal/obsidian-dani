@@ -1395,11 +1395,11 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Menu**: Bandingkan (External) → Bandingkan Aset
 > * **Status**: Open
 > * **Huly**: HULY-149 (sudah diinput ke Huly — parent HULY-11)
-> * **Overview**: Ditemukan 2 ketidaksesuaian pada halaman Bandingkan Properti: (1) Baris Kamar Tidur dan Kamar Mandi tampil "-" meski unit memiliki data kamar 3 KT dan 2 KM ([https://files.catbox.moe/x1gs0y.png](https://files.catbox.moe/x1gs0y.png)); (2) Baris Subsidi melabeli unit subsidi BSNS-10002 dan BSNS-10001 sebagai Non Subsidi ([https://files.catbox.moe/x1gs0y.png](https://files.catbox.moe/x1gs0y.png)). Harusnya: Baris Kamar Tidur, Kamar Mandi, dan status Subsidi tampil sesuai data masing-masing unit (3, 2, dan Subsidi).
+> * **Overview**: Ditemukan 2 ketidaksesuaian pada halaman Bandingkan Properti: (1) Baris Kamar Tidur dan Kamar Mandi tampil "-" meski unit memiliki data kamar 3 KT dan 2 KM; (2) Baris Subsidi melabeli unit subsidi BSNS-10002 dan BSNS-10001 sebagai Non Subsidi. Harusnya: Baris Kamar Tidur, Kamar Mandi, dan status Subsidi tampil sesuai data masing-masing unit (3, 2, dan Subsidi).
 > * **Expected**: (1) Baris Kamar Tidur tampil 3 dan Kamar Mandi tampil 2; (2) Baris Subsidi berlabel Subsidi
 > * **Actual**: (1) Baris Kamar Tidur dan Kamar Mandi tampil "-"; (2) Baris Subsidi menampilkan Non Subsidi untuk kedua unit subsidi tersebut
 > * **Evidence Awal**:
->   * Tabel Bandingkan Properti: [https://files.catbox.moe/x1gs0y.png](https://files.catbox.moe/x1gs0y.png)
+>   * Tabel Bandingkan Properti: `evidence_01_bandingkan_redbox.png` (inline Huly)
 > * **Bukti Retest (Done)**:
 >   * -
 > * **Catatan Retest**:
