@@ -61,9 +61,9 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 11 | **Simulasi Pembiayaan (External)** | 1 | ⏳ Pending (0/1) | Form Simulasi (1) |
 | 12 | **Daftar Developer (External)** | 1 | ⏳ Pending (0/1) | Card Developer (1) |
 | 13 | **Leads & Tiket Aset Baru** | 6 | ✅ Reported (2/6) | Tiket Aset Baru (3) — ketiganya dihapus dari Huly 25 Nov (BSN_I-182, BSN_I-183, BSN_I-184), Leads Aset Baru (3) — BSN_I-185, BSN_I-186 (BSN_I-187 dihapus dari Huly 25 Nov) |
-| 14 | **Aset Saya (Developer)** | 10 | 🔄 Reported (3/10) | Pengajuan Aset Baru (8 — HULY-144 sudah diinput ke Huly), List Aset Saya (1 — HULY-146 sudah diinput ke Huly), Detail Aset (1 — HULY-147 sudah diinput ke Huly) |
+| 14 | **Aset Saya (Developer)** | 10 | 🔄 Reported (2/10) | Pengajuan Aset Baru (8 — HULY-144 dihapus dari Huly 2 Des), List Aset Saya (1 — HULY-146 sudah diinput ke Huly), Detail Aset (1 — HULY-147 sudah diinput ke Huly) |
 | 15 | **Bandingkan (External)** | 1 | ✅ Reported (1/1) | Bandingkan Aset (1 — HULY-149 sudah diinput ke Huly, parent HULY-11) |
-| **Total** | | **88** | **21 Reported / 67 Pending** | |
+| **Total** | | **88** | **20 Reported / 68 Pending** | |
 
 ---
 
@@ -1344,7 +1344,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 
 > * **Menu**: Aset Saya (Developer) → Pengajuan Aset Baru
 > * **Status**: Open
-> * **Huly**: HULY-144 (sudah diinput ke Huly — parent HULY-29)
+> * **Huly**: HULY-144 — DIHAPUS dari Huly 2 Des 2026 atas arahan Dani
 > * **Overview**: Saat user membuka modal Review Pengajuan Aset pada langkah terakhir form pengajuan aset baru, field Wilayah masih menampilkan kode angka mentah ([https://files.catbox.moe/kz2tmb.png](https://files.catbox.moe/kz2tmb.png)). Harusnya: Field Wilayah menampilkan nama kelurahan, kecamatan, kota, dan provinsi sesuai pilihan user.
 > * **Expected**: Field Wilayah menampilkan nama daerah (Kelurahan, Kecamatan, Kota/Kabupaten, Provinsi) yang mudah dibaca
 > * **Actual**: Field Wilayah menampilkan kode angka wilayah ("3674070, 3674, 36")
