@@ -6,9 +6,9 @@
 
 ## 📖 Overview
 > Ditemukan 3 kendala pada Daftar Peminatan Aset:
-> 1. Angka semua tombol filter status selalu `(0)` meski sudah ada 5 pengajuan ([https://files.catbox.moe/pts4kb.png](https://files.catbox.moe/pts4kb.png)).
-> 2. Kartu pengajuan `#ENT-01m8-6606` menampilkan `DP Minimal: Rp 6.000.000` (5%), bukan `Rp 12.000.000` (10%) sesuai input checkout ([https://files.catbox.moe/pts4kb.png](https://files.catbox.moe/pts4kb.png)).
-> 3. Detail pengajuan yang masih Tahap 1 (`Lead`) sudah menampilkan `Penerbitan Akad`, dokumen `SP3K Terbit`, `Developer: -`, serta data pemohon mock seperti NIK `3174********0002`, no HP, dan rekening palsu ([https://files.catbox.moe/wqf7ck.png](https://files.catbox.moe/wqf7ck.png)).
+> 1. Angka semua tombol filter status selalu `(0)` meski sudah ada 5 pengajuan.
+> 2. Kartu pengajuan `#ENT-01m8-6606` menampilkan `DP Minimal: Rp 6.000.000` (5%), bukan `Rp 12.000.000` (10%) sesuai input checkout.
+> 3. Detail pengajuan yang masih Tahap 1 (`Lead`) sudah menampilkan `Penerbitan Akad`, dokumen `SP3K Terbit`, `Developer: -`, serta data pemohon mock seperti NIK `3174********0002`, no HP, dan rekening palsu.
 > Harusnya: Angka filter status dan nominal DP kartu sesuai data asli, info akad serta SP3K hanya muncul di tahap terkait, dan data developer maupun pemohon menampilkan data sebenarnya.
 
 * **Impact:** Nasabah melihat status pengajuan, nominal DP, dokumen akad/SP3K, dan identitas pribadi yang keliru pada tiket peminatannya.
