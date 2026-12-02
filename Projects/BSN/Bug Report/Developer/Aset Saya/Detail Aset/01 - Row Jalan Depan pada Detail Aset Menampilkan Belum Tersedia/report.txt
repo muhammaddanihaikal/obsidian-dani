@@ -1,49 +1,41 @@
 🐞 [BUG] | Row Jalan Depan pada Detail Aset Menampilkan Belum Tersedia
 
 **Priority:** Normal 🟡
-
 **Label:** `bug` `triage-needed` `Aset Saya`
-
 **Linked Issue/PR:** # (If applicable)
 
 ## 📖 Overview
+> Di halaman **Detail Aset**, lebar jalan depan yang sudah diisi belum tampil:
+> 1. Kolom **ROW JALAN DEPAN** masih tertulis **Belum tersedia**, padahal saat pengajuan aset kolom **Jalan Depan** di Step 6 sudah diisi.
+> **Harusnya:** Kolom **ROW JALAN DEPAN** menampilkan ukuran lebar jalan sesuai isian saat pengajuan (misal **6 m**).
 
-> Setelah aset baru diajukan dengan mengisi field Jalan Depan pada Step 6, halaman Detail Aset masih menampilkan status Belum tersedia pada bagian ROW JALAN DEPAN ([https://files.catbox.moe/c4d10p.png](https://files.catbox.moe/c4d10p.png)).
->
-> **Harusnya:** Nilai lebar jalan depan yang diinput saat pengajuan tersimpan dan tampil sesuai ukuran meternya.
-
-* **Impact:** Informasi lebar jalan depan properti hilang pada halaman detail sehingga developer maupun pihak verifikator tidak dapat meninjau spesifikasinya.
+* **Impact:** Developer dan verifikator tidak bisa melihat ukuran lebar jalan depan unit di halaman detail aset.
 * **Frequency:** 100% of the time
 
 ## 🛠 Steps to Reproduce
-
-1. Login ke workspace Portal Developer.
-2. Ajukan aset baru melalui **Input Aset Baru** dan isi field **Jalan Depan** pada Step 6 (misalnya "6" meter) hingga pengajuan tersimpan.
-3. Buka kembali menu **Aset Saya**, lalu klik button **Lihat Detail** pada aset tersebut.
-4. Amati bagian **Spesifikasi Unit** pada field **ROW JALAN DEPAN**.
+1. Login ke Portal Developer lalu buka menu **Aset Saya** dan klik **Input Aset Baru**.
+2. Isi formulir pengajuan sampai Step 6, isi kolom **Jalan Depan** (misal **6** meter), lalu ajukan aset.
+3. Kembali ke menu **Aset Saya** dan klik **Lihat Detail** pada aset yang baru diajukan.
+4. Cek bagian **Spesifikasi Unit** pada kolom **ROW JALAN DEPAN**.
 
 ## 🔍 Technical Context
-
 | Field | Detail |
 |---|---|
-| **Expected** | Field ROW JALAN DEPAN menampilkan nilai lebar jalan yang sudah diinput (misalnya "6 m") |
-| **Actual** | Field ROW JALAN DEPAN menampilkan teks "Belum tersedia" |
-| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
-| **Device/OS** | Web / Chrome |
-| **User Role** | Mitra Developer |
+| **Expected** | Kolom ROW JALAN DEPAN menampilkan lebar jalan sesuai isian saat pengajuan (misal 6 m). |
+| **Actual** | Kolom ROW JALAN DEPAN masih tertulis Belum tersedia. |
+| **Environment** | Staging (https://terasrumah-sandbox.zegen.app/dashboard-portal/aset-saya/) |
+| **Device/OS** | Windows / Chrome (Desktop 1920x1080) |
+| **User Role** | Mitra Developer (developer@terasrumah.dev) |
 
 ## 🪵 Logs & Media
-
 * **Screenshots:** (Drag and drop images here)
 * **Console Logs:**
 
 ```bash
 # Paste any relevant stack traces or console errors here
-Uncaught TypeError: Cannot read properties of undefined (reading 'id')
 ```
 
 ## ✅ Checklist for Fix
-
 • [ ] Reproduce locally.
 • [ ] Add regression test.
 • [ ] Verify fix in Staging.

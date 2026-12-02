@@ -58,13 +58,13 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 7 | **Beranda (External)** | 2 | ⏳ Pending (0/2) | Header (2) |
 | 8 | **User Profile (External)** | 3 | 🔄 Reported (1/3) | Profile Tabs (1), Profil dan Berkas Tersimpan (1), Daftar Peminatan (1 — HULY-151 sudah diinput ke Huly, parent HULY-41) |
 | 9 | **Stock Management** | 15 | ✅ Reported (6/15) | Aset Baru (12), Approval Aset Baru (3) — 6 issue sudah diinput ke Huly: BSN_I-169 s.d. BSN_I-174 |
-| 10 | **Aset Baru (External)** | 8 | 🔄 Reported (4/8) | Filter Pencarian (1), Card Aset (1), Detail Aset (2 — HULY-150 sudah diinput ke Huly, parent HULY-8), Katalog (2 — HULY-109; HULY-152 dihapus dari Huly 2 Des), Form Pengajuan Peminatan (2 — HULY-110, HULY-153) |
+| 10 | **Aset Baru (External)** | 8 | 🔄 Reported (3/8) | Filter Pencarian (1), Card Aset (1), Detail Aset (2 — HULY-150 dihapus dari Huly 2 Des, simpan draf), Katalog (2 — HULY-109; HULY-152 dihapus dari Huly 2 Des), Form Pengajuan Peminatan (2 — HULY-110, HULY-153) |
 | 11 | **Simulasi Pembiayaan (External)** | 1 | ⏳ Pending (0/1) | Form Simulasi (1) |
 | 12 | **Daftar Developer (External)** | 1 | ⏳ Pending (0/1) | Card Developer (1) |
 | 13 | **Leads & Tiket Aset Baru** | 6 | ✅ Reported (2/6) | Tiket Aset Baru (3) — ketiganya dihapus dari Huly 25 Nov (BSN_I-182, BSN_I-183, BSN_I-184), Leads Aset Baru (3) — BSN_I-185, BSN_I-186 (BSN_I-187 dihapus dari Huly 25 Nov) |
-| 14 | **Aset Saya (Developer)** | 12 | 🔄 Reported (4/12) | Pengajuan Aset Baru (8 — HULY-144 dihapus dari Huly 2 Des), List Aset Saya (1 — HULY-146 sudah diinput ke Huly), Detail Aset (2 — HULY-147, HULY-154 sudah diinput ke Huly), Master Hierarki Aset (1 — HULY-155 sudah diinput ke Huly) |
+| 14 | **Aset Saya (Developer)** | 12 | 🔄 Reported (3/12) | Pengajuan Aset Baru (8 — HULY-144 dihapus dari Huly 2 Des), List Aset Saya (1 — HULY-146 sudah diinput ke Huly), Detail Aset (2 — HULY-147 sudah diinput ke Huly; HULY-154 dihapus dari Huly 2 Des, simpan draf), Master Hierarki Aset (1 — HULY-155 sudah diinput ke Huly) |
 | 15 | **Bandingkan (External)** | 1 | ✅ Reported (1/1) | Bandingkan Aset (1 — HULY-149 sudah diinput ke Huly, parent HULY-11) |
-| **Total** | | **90** | **21 Reported / 69 Pending** | |
+| **Total** | | **90** | **19 Reported / 71 Pending** | |
 
 ---
 
@@ -1378,11 +1378,11 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Menu**: Aset Saya (Developer) → Detail Aset
 > * **Status**: Open
 > * **Huly**: HULY-147 (sudah diinput ke Huly — parent HULY-28)
-> * **Overview**: Setelah aset baru diajukan dengan mengisi field Jalan Depan pada Step 6, halaman Detail Aset masih menampilkan status Belum tersedia pada bagian ROW JALAN DEPAN ([https://files.catbox.moe/c4d10p.png](https://files.catbox.moe/c4d10p.png)). Harusnya: Nilai lebar jalan depan yang diinput saat pengajuan tersimpan dan tampil sesuai ukuran meternya.
-> * **Expected**: Field ROW JALAN DEPAN menampilkan nilai lebar jalan yang sudah diinput (misalnya "6 m")
-> * **Actual**: Field ROW JALAN DEPAN menampilkan teks "Belum tersedia"
+> * **Overview**: Di halaman Detail Aset, lebar jalan depan yang sudah diisi belum tampil: (1) Kolom ROW JALAN DEPAN masih tertulis Belum tersedia, padahal saat pengajuan aset kolom Jalan Depan di Step 6 sudah diisi. Harusnya: Kolom ROW JALAN DEPAN menampilkan ukuran lebar jalan sesuai isian saat pengajuan (misal 6 m).
+> * **Expected**: Kolom ROW JALAN DEPAN menampilkan lebar jalan sesuai isian saat pengajuan (misal 6 m)
+> * **Actual**: Kolom ROW JALAN DEPAN masih tertulis Belum tersedia
 > * **Evidence Awal**:
->   * Detail Row Jalan Depan: [https://files.catbox.moe/c4d10p.png](https://files.catbox.moe/c4d10p.png)
+>   * Detail Row Jalan Depan: `evidence_01_detail_row_jalan_depan.png` (inline Huly)
 > * **Bukti Retest (Done)**:
 >   * -
 > * **Catatan Retest**:
@@ -1410,7 +1410,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 
 > * **Menu**: Aset Baru (External) → Detail Aset
 > * **Status**: Open
-> * **Huly**: HULY-150 (sudah diinput ke Huly — parent HULY-8, linked HULY-139)
+> * **Huly**: HULY-150 — DIHAPUS dari Huly 2 Des 2026 atas arahan Dani (simpan sebagai draf)
 > * **Overview**: Ditemukan 5 kendala pada halaman detail aset baru: (1) Unit tanpa diskon tetap menampilkan harga coret fiktif 1,25x pada BSNS-10002 ([https://files.catbox.moe/m2igjc.png](https://files.catbox.moe/m2igjc.png)); (2) Kartu INFORMASI DEVELOPER REKANAN dan field ARAH HADAP menampilkan "-" ([https://files.catbox.moe/m2igjc.png](https://files.catbox.moe/m2igjc.png)); (3) Tombol Hitung Simulasi Lengkap pada unit subsidi mengirim parameter subsidi=0 ([https://files.catbox.moe/m2igjc.png](https://files.catbox.moe/m2igjc.png)); (4) Daftar Fasilitas Aset terduplikasi menjadi 2 grup bernomor ([https://files.catbox.moe/m2igjc.png](https://files.catbox.moe/m2igjc.png)); (5) Data petugas pendamping, WhatsApp, tab fasilitas wilayah, dan daftar Aset Serupa masih memakai data statis Faris Ramadhan, S.E. / KCP BSD dan mencampur kota lain ([https://files.catbox.moe/m2igjc.png](https://files.catbox.moe/m2igjc.png)). Harusnya: Harga coret hanya tampil jika ada diskon asli, info developer dan arah hadap tampil lengkap, unit subsidi meneruskan subsidi=1 ke simulasi, fasilitas tidak ganda, serta kontak petugas dan aset serupa sesuai lokasi unit.
 > * **Expected**: (1) Tanpa harga coret jika tidak ada diskon; (2) Developer tampil One Prime dan ARAH HADAP terisi; (3) Tombol simulasi mengirim subsidi=1; (4) Fasilitas tidak ganda; (5) Kontak RM, WhatsApp, dan aset serupa sesuai lokasi unit
 > * **Actual**: (1) Muncul harga coret 1,25x; (2) Developer dan ARAH HADAP tampil "-"; (3) Tombol simulasi mengirim subsidi=0; (4) Fasilitas terduplikasi 2 grup; (5) Seluruh unit memakai kontak Faris Ramadhan, S.E. / KCP BSD & tab BSD, serta aset serupa Bogor mencampur unit Kota Tangerang
@@ -1422,14 +1422,14 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 >   * -
 <br>
 
-### 🐞 [BUG] | Counter Filter Status Selalu Nol dan Nominal DP Kartu Salah
+### 🐞 [BUG] | Counter Filter Status Selalu Nol dan Nominal DP Card Salah
 
 > * **Menu**: User Profile (External) → Daftar Peminatan
 > * **Status**: Open
 > * **Huly**: HULY-151 (sudah diinput ke Huly — parent HULY-41)
-> * **Overview**: Ditemukan 2 kendala pada Daftar Peminatan Aset: (1) Angka semua tombol filter status selalu (0) meski sudah ada 5 pengajuan; (2) Kartu pengajuan #ENT-01m8-6606 menampilkan DP Minimal Rp 6.000.000 (5%), bukan Rp 12.000.000 (10%) sesuai input checkout. Harusnya: Angka filter status dan nominal DP kartu sesuai dengan data asli pengajuan.
-> * **Expected**: (1) Counter filter sesuai jumlah data tiap status; (2) Kartu menampilkan DP Rp 12.000.000
-> * **Actual**: (1) Kelima filter status tetap (0) meski saat diklik muncul 3 kartu; (2) Kartu #ENT-01m8-6606 tampil DP Minimal Rp 6.000.000
+> * **Overview**: Ditemukan 2 kendala pada Daftar Peminatan Aset: (1) Angka semua tombol filter status selalu (0) meski sudah ada 5 pengajuan; (2) Card pengajuan #ENT-01m8-6606 menampilkan DP Minimal Rp 6.000.000 (5%), bukan Rp 12.000.000 (10%) sesuai input checkout. Harusnya: Angka filter status dan nominal DP card sesuai dengan data asli pengajuan.
+> * **Expected**: (1) Counter filter sesuai jumlah data tiap status; (2) Card menampilkan DP Rp 12.000.000
+> * **Actual**: (1) Kelima filter status tetap (0) meski saat diklik muncul 3 card; (2) Card #ENT-01m8-6606 tampil DP Minimal Rp 6.000.000
 > * **Evidence Awal**:
 >   * List Daftar Peminatan: `evidence_01_daftar_peminatan_list_redbox.png` (inline Huly)
 > * **Bukti Retest (Done)**:
@@ -1474,7 +1474,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 
 > * **Menu**: Aset Saya (Developer) → Detail Aset
 > * **Status**: Open
-> * **Huly**: HULY-154 (sudah diinput ke Huly — parent HULY-28)
+> * **Huly**: HULY-154 — DIHAPUS dari Huly 2 Des 2026 atas arahan Dani (simpan sebagai draf)
 > * **Overview**: Ada 4 info yang belum tampil di halaman Detail Aset: (1) Kolom Kode Developer, Pengembang Mitra, Cabang Pengampu, dan PIC Developer masih tertulis Belum tersedia, padahal data developer sudah ada; (2) Pilihan Arah Mata Angin (Selatan) dari Step 6 tidak muncul di bagian Spesifikasi Unit; (3) Destinasi Strategis yang ditambahkan di Step 5 tidak muncul di bagian Lokasi & Titik Koordinat Presisi; (4) Di bagian Fasilitas Unit & Kawasan Klaster, hanya tampil 6 fasilitas karena Kamar Tidur dan Kamar Mandi hilang (saat pengajuan memilih 8 fasilitas). Harusnya: Info developer, Arah Mata Angin, Destinasi Strategis, dan ke-8 fasilitas tampil lengkap sesuai pengajuan dan akun developer.
 > * **Expected**: (1) Kode Developer, Pengembang Mitra, Cabang Pengampu, dan PIC Developer terisi sesuai akun; (2) Arah Mata Angin tampil Selatan; (3) Destinasi Strategis RSUD Tabanan tampil; (4) Ke-8 fasilitas terpilih tampil termasuk Kamar Tidur dan Kamar Mandi.
 > * **Actual**: (1) Keempat kolom info developer dan cabang masih tertulis Belum tersedia; (2) Arah Mata Angin tidak tampil; (3) Destinasi Strategis tidak tampil; (4) Hanya 6 fasilitas tampil tanpa Kamar Tidur dan Kamar Mandi.
