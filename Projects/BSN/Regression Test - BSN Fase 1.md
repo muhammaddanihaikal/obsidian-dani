@@ -1345,7 +1345,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Menu**: Aset Saya (Developer) → Pengajuan Aset Baru
 > * **Status**: Open
 > * **Huly**: HULY-144 (sudah diinput ke Huly — parent HULY-29)
-> * **Overview**: Saat user membuka modal Review Pengajuan Aset pada langkah terakhir form pengajuan aset baru, field Wilayah masih menampilkan kode angka mentah ("3674070, 3674, 36"). Harusnya field Wilayah menampilkan nama kelurahan, kecamatan, kota, dan provinsi sesuai pilihan user.
+> * **Overview**: Saat user membuka modal Review Pengajuan Aset pada langkah terakhir form pengajuan aset baru, field Wilayah masih menampilkan kode angka mentah ([https://files.catbox.moe/kz2tmb.png](https://files.catbox.moe/kz2tmb.png)). Harusnya: Field Wilayah menampilkan nama kelurahan, kecamatan, kota, dan provinsi sesuai pilihan user.
 > * **Expected**: Field Wilayah menampilkan nama daerah (Kelurahan, Kecamatan, Kota/Kabupaten, Provinsi) yang mudah dibaca
 > * **Actual**: Field Wilayah menampilkan kode angka wilayah ("3674070, 3674, 36")
 > * **Evidence Awal**:
@@ -1361,7 +1361,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Menu**: Aset Saya (Developer) → List Aset Saya
 > * **Status**: Open
 > * **Huly**: HULY-146 (sudah diinput ke Huly — parent HULY-28)
-> * **Overview**: Pada tabel daftar aset milik developer, kolom Harga awal, Diskon, jumlah kamar (KT dan KM), serta badge segmen masih menampilkan tanda "-" meskipun user sudah mengisi seluruh field tersebut saat pengajuan. Harusnya seluruh ringkasan harga, kamar, dan segmen pada tabel tampil sesuai nilai yang tersimpan di halaman detail.
+> * **Overview**: Ditemukan 4 ketidaksesuaian tampilan data pada tabel daftar aset saya: (1) Baris Harga awal pada kolom HARGA NETTO BSN masih menampilkan tanda "-" meskipun harga normal/coret sudah diisi saat pengajuan ([https://files.catbox.moe/we7emi.png](https://files.catbox.moe/we7emi.png)); (2) Nilai persentase Diskon pada kolom HARGA NETTO BSN menampilkan tanda "-" meskipun aset memiliki harga normal dan harga netto ([https://files.catbox.moe/we7emi.png](https://files.catbox.moe/we7emi.png)); (3) Kolom SPESIFIKASI & SEGMEN masih menampilkan "KT - · KM -" padahal jumlah kamar tidur dan kamar mandi sudah terisi pada detail aset ([https://files.catbox.moe/we7emi.png](https://files.catbox.moe/we7emi.png)); (4) Badge kategori segmen di kolom SPESIFIKASI & SEGMEN masih menampilkan tanda "-" padahal kategori unit sudah dipilih saat pengajuan ([https://files.catbox.moe/we7emi.png](https://files.catbox.moe/we7emi.png)). Harusnya: Kolom tabel daftar aset menampilkan ringkasan harga awal, persentase diskon, jumlah kamar (KT dan KM), serta badge segmen sesuai data yang tersimpan.
 > * **Expected**: Kolom tabel menampilkan Harga awal, persentase Diskon, jumlah KT & KM, serta kategori segmen (Subsidi / Non Subsidi) sesuai data yang tersimpan
 > * **Actual**: Tabel menampilkan "Harga awal: - · Diskon: -", "KT - · KM -", dan badge "-" padahal data tersebut tampil lengkap di halaman Detail Aset
 > * **Evidence Awal**:
@@ -1377,7 +1377,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Menu**: Aset Saya (Developer) → Detail Aset
 > * **Status**: Open
 > * **Huly**: HULY-147 (sudah diinput ke Huly — parent HULY-28)
-> * **Overview**: Setelah aset baru diajukan dengan mengisi field Jalan Depan pada Step 6, halaman Detail Aset masih menampilkan status "Belum tersedia" pada bagian ROW JALAN DEPAN. Harusnya nilai lebar jalan depan yang diinput saat pengajuan tersimpan dan tampil sesuai ukuran meternya.
+> * **Overview**: Setelah aset baru diajukan dengan mengisi field Jalan Depan pada Step 6, halaman Detail Aset masih menampilkan status Belum tersedia pada bagian ROW JALAN DEPAN ([https://files.catbox.moe/c4d10p.png](https://files.catbox.moe/c4d10p.png)). Harusnya: Nilai lebar jalan depan yang diinput saat pengajuan tersimpan dan tampil sesuai ukuran meternya.
 > * **Expected**: Field ROW JALAN DEPAN menampilkan nilai lebar jalan yang sudah diinput (misalnya "6 m")
 > * **Actual**: Field ROW JALAN DEPAN menampilkan teks "Belum tersedia"
 > * **Evidence Awal**:

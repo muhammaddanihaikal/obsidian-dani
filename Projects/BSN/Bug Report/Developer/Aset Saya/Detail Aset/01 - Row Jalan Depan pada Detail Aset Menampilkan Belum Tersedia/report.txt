@@ -8,7 +8,9 @@
 
 ## 📖 Overview
 
-> Setelah aset baru diajukan dengan mengisi field Jalan Depan pada Step 6, halaman Detail Aset masih menampilkan status "Belum tersedia" pada bagian ROW JALAN DEPAN. Harusnya nilai lebar jalan depan yang diinput saat pengajuan tersimpan dan tampil sesuai ukuran meternya.
+> Setelah aset baru diajukan dengan mengisi field Jalan Depan pada Step 6, halaman Detail Aset masih menampilkan status Belum tersedia pada bagian ROW JALAN DEPAN ([https://files.catbox.moe/c4d10p.png](https://files.catbox.moe/c4d10p.png)).
+>
+> **Harusnya:** Nilai lebar jalan depan yang diinput saat pengajuan tersimpan dan tampil sesuai ukuran meternya.
 
 * **Impact:** Informasi lebar jalan depan properti hilang pada halaman detail sehingga developer maupun pihak verifikator tidak dapat meninjau spesifikasinya.
 * **Frequency:** 100% of the time

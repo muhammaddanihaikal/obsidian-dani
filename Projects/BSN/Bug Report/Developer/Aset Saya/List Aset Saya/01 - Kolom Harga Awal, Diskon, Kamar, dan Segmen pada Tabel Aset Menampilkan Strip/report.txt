@@ -8,7 +8,13 @@
 
 ## 📖 Overview
 
-> Pada tabel daftar aset milik developer, kolom Harga awal, Diskon, jumlah kamar (KT dan KM), serta badge segmen masih menampilkan tanda "-" meskipun user sudah mengisi seluruh field tersebut saat pengajuan. Harusnya seluruh ringkasan harga, kamar, dan segmen pada tabel tampil sesuai nilai yang tersimpan di halaman detail.
+> Ditemukan 4 ketidaksesuaian tampilan data pada tabel daftar aset saya:
+> 1. Baris **Harga awal** pada kolom **HARGA NETTO BSN** masih menampilkan tanda `-` meskipun harga normal/coret sudah diisi saat pengajuan ([https://files.catbox.moe/we7emi.png](https://files.catbox.moe/we7emi.png)).
+> 2. Nilai persentase **Diskon** pada kolom **HARGA NETTO BSN** menampilkan tanda `-` meskipun aset memiliki harga normal dan harga netto ([https://files.catbox.moe/we7emi.png](https://files.catbox.moe/we7emi.png)).
+> 3. Kolom **SPESIFIKASI & SEGMEN** masih menampilkan `KT - · KM -` padahal jumlah kamar tidur dan kamar mandi sudah terisi pada detail aset ([https://files.catbox.moe/we7emi.png](https://files.catbox.moe/we7emi.png)).
+> 4. Badge kategori segmen di kolom **SPESIFIKASI & SEGMEN** masih menampilkan tanda `-` padahal kategori unit sudah dipilih saat pengajuan ([https://files.catbox.moe/we7emi.png](https://files.catbox.moe/we7emi.png)).
+>
+> **Harusnya:** Kolom tabel daftar aset menampilkan ringkasan harga awal, persentase diskon, jumlah kamar (KT dan KM), serta badge segmen sesuai data yang tersimpan.
 
 * **Impact:** Mitra developer tidak dapat melihat ringkasan harga promo, jumlah kamar, dan kategori segmen aset secara cepat dari halaman daftar.
 * **Frequency:** 100% of the time

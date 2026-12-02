@@ -8,7 +8,9 @@
 
 ## 📖 Overview
 
-> Saat user membuka modal Review Pengajuan Aset pada langkah terakhir form pengajuan aset baru, field Wilayah masih menampilkan kode angka mentah. Harusnya field Wilayah menampilkan nama kelurahan, kecamatan, kota, dan provinsi sesuai pilihan user.
+> Saat user membuka modal Review Pengajuan Aset pada langkah terakhir form pengajuan aset baru, field Wilayah masih menampilkan kode angka mentah ([https://files.catbox.moe/kz2tmb.png](https://files.catbox.moe/kz2tmb.png)).
+>
+> **Harusnya:** Field Wilayah menampilkan nama kelurahan, kecamatan, kota, dan provinsi sesuai pilihan user.
 
 * **Impact:** Mitra developer tidak dapat memverifikasi kesesuaian nama wilayah lokasi aset secara langsung sebelum menekan button Ajukan Aset.
 * **Frequency:** 100% of the time
