@@ -1,30 +1,29 @@
-🐞 [BUG] | Legalitas Unit Hardcoded SHM, Data Kamar & Proyek Kosong, dan Penomoran Bagian Step Melompat
+🐞 [BUG] | Legalitas Unit Hardcoded SHM, Data Kamar, dan Nama Proyek Kosong
 
 **Priority:** Normal 🟡
 **Label:** `bug` `triage-needed` `Aset Baru`
 **Linked Issue/PR:** #HULY-110
 
 ## 📖 Overview
-> Ditemukan 3 kendala pada Form Pengajuan Peminatan:
-> 1. Pada Tahap 1, ringkasan unit menampilkan `LEGALITAS: SHM Ready` secara hardcoded padahal unit berjenis `AJB`, serta mengosongkan kolom `KAMAR` dan `NAMA PROYEK` ([https://files.catbox.moe/cqpgzg.png](https://files.catbox.moe/cqpgzg.png)).
-> 2. Kotak bantuan `Relationship Officer (RO) Prioritas` masih menampilkan nomor kontak dummy `0811-987-RO-BSN` ([https://files.catbox.moe/cqpgzg.png](https://files.catbox.moe/cqpgzg.png)).
-> 3. Pada `TAHAP 4`, judul bagian melompat menjadi `Bagian 5`, catatan slip gaji mengunci `(Maret, April, Mei)`, dan penghitung bawah menyebut `dari 12 berkas aktif` meski syarat wajib berjumlah `10` ([https://files.catbox.moe/cqpgzg.png](https://files.catbox.moe/cqpgzg.png)).
-> Harusnya: Ringkasan unit dan kontak RO tampil sesuai data asli, serta judul langkah keempat berurutan menjadi `Bagian 4` dengan penghitung berkas sesuai syarat wajib.
+> Ditemukan 2 kendala pada Tahap 1 Form Pengajuan Peminatan:
+> 1. Pada kartu unit, kolom `KAMAR` tampil `-` dan `LEGALITAS` menampilkan `SHM Ready` secara hardcoded padahal unit berjenis `AJB`.
+> 2. Pada blok `INFORMASI PENGEMBANG & PROYEK`, kolom `NAMA PROYEK` tampil `-` padahal unit memiliki proyek `Vimala Hils`.
+> Harusnya: Ringkasan unit menampilkan `KAMAR: 3 KT / 2 KM`, `LEGALITAS: AJB`, dan `NAMA PROYEK: Vimala Hils` sesuai data asli unit.
 
-* **Impact:** Nasabah berpotensi keliru memahami status sertifikat unit yang diajukan dan bingung dengan penomoran bagian serta jumlah dokumen wajib.
+* **Impact:** Nasabah berpotensi keliru memahami status sertifikat serta spesifikasi kamar dan proyek unit yang diajukan.
 * **Frequency:** 100% of the time
 
 ## 🛠 Steps to Reproduce
 1. Login ke portal External sebagai Nasabah dan buka detail unit `BSNS-10002` (legalitas asli `Akta Jual Beli (AJB)`).
 2. Klik **Ajukan Peminatan Unit** untuk membuka halaman pengajuan peminatan (`/checkout/`).
-3. Periksa kartu ringkasan unit, blok **INFORMASI PENGEMBANG & PROYEK**, dan kontak **Relationship Officer (RO) Prioritas** pada **TAHAP 1**.
-4. Lanjutkan pengisian hingga **TAHAP 4 Dokumen Pendukung**, lalu periksa judul bagian, keterangan bulan pada slip gaji, dan penghitung berkas di bagian bawah.
+3. Periksa kolom **KAMAR** dan **LEGALITAS** pada kartu ringkasan unit di **TAHAP 1**.
+4. Periksa kolom **NAMA PROYEK** pada blok **INFORMASI PENGEMBANG & PROYEK** di bawahnya.
 
 ## 🔍 Technical Context
 | Field | Detail |
 |---|---|
-| **Expected** | (1) Tahap 1 tampil `LEGALITAS: AJB`, `KAMAR: 3 KT / 2 KM`, `NAMA PROYEK: Vimala Hils`; (2) Kontak RO aktif sesuai unit; (3) Tahap 4 berjudul `Bagian 4` dengan penghitung `dari 10 berkas wajib` dan keterangan bulan dinamis. |
-| **Actual** | (1) Tahap 1 tampil `LEGALITAS: SHM Ready`, `KAMAR: -`, `NAMA PROYEK: -`; (2) Kontak RO tampil dummy `0811-987-RO-BSN`; (3) Tahap 4 berjudul `Bagian 5: Kelengkapan Dokumen & Persyaratan`, slip gaji mengunci `(Maret, April, Mei)`, dan penghitung menulis `dari 12 berkas aktif terunggah`. |
+| **Expected** | (1) Kartu unit tampil `KAMAR: 3 KT / 2 KM` dan `LEGALITAS: AJB`; (2) Blok info pengembang tampil `NAMA PROYEK: Vimala Hils`. |
+| **Actual** | (1) Kartu unit tampil `KAMAR: -` dan `LEGALITAS: SHM Ready`; (2) Blok info pengembang tampil `NAMA PROYEK: -`. |
 | **Environment** | Staging (https://terasrumah-sandbox.zegen.app/checkout/) |
 | **Device/OS** | Windows / Chrome (Desktop 2160x1350) |
 | **User Role** | Nasabah External (customer@terasrumah.dev) |

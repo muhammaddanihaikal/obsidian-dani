@@ -5,10 +5,12 @@
 **Linked Issue/PR:** # (If applicable)
 
 ## 📖 Overview
-> Pada halaman Kelola Master Hierarki Aset, card ringkasan Unit Fisik Terdaftar menampilkan 0 Unit Fisik (0 Publish, 0 Siap, 0 Draft) meskipun sudah ada 13 unit terdaftar di Aset Saya dan kolom Total Stok pada tipe unit di bawahnya bernilai aktif ([https://files.catbox.moe/4turh3.png](https://files.catbox.moe/4turh3.png)).
-> Harusnya: Card Unit Fisik Terdaftar menampilkan jumlah total unit fisik beserta rincian status Publish, Siap, dan Draft sesuai data aset yang tersimpan.
+> Di halaman **Kelola Master Hierarki Aset**, jumlah unit pada ringkasan atas tidak cocok dengan data stok:
+> 1. Card **Unit Fisik Terdaftar** selalu tampil **0 Unit Fisik** (0 Publish, 0 Siap, 0 Draft).
+> 2. Padahal di daftar bawahnya, **Total Stok** tiap tipe unit sudah terisi (2 Unit, 3 Unit, 22 Unit) dan unit sudah terdaftar di **Aset Saya**.
+> **Harusnya:** Card **Unit Fisik Terdaftar** menampilkan jumlah unit dan rincian statusnya (Publish, Siap, Draft) sesuai data asli.
 
-* **Impact:** Mitra developer melihat ringkasan jumlah unit fisik yang keliru di halaman master hierarki aset.
+* **Impact:** Mitra developer melihat jumlah unit fisik yang keliru (0) di halaman master hierarki aset.
 * **Frequency:** 100% of the time
 
 ## 🛠 Steps to Reproduce
