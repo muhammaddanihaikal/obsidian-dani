@@ -130,9 +130,12 @@ Sebelum unit aset baru bisa dibuat, entitas wajib dibuat berurutan:
 | :--- | :--- | :--- |
 | **Alur Bisnis** | `Catatan Workshop - Alur BSN.md` | — |
 | **FSD** | `FSD\00 - Index & Dokumen Overview.md` (Modul 00–05) | `FSD\BSN Template - FSD.docx` + `assets\` |
+| **Desain UI (Figma)** | — | `BSN Lelang.fig` *(baca langsung via MCP `figcraft`)* |
 | **Bug Report** | `Regression Test - BSN Fase 1.md` & folder `Bug Report\` | `Bug Report\` & `tampungan ss.an\` |
 | **SIT** | `SIT BSN - Format & Standar Penulisan Test Case.md` | `SIT\Script Test BSN .xlsx` & `SIT\screenshot\` |
 | **Automation** | `Automation BSN - Progress & Notes.md` | `Automation Test\` (`AGENTS.md`, `CHEATSHEET.md`, `pages\`, `tests\`) |
+
+> **Akses Desain Figma Offline (`BSN Lelang.fig`)**: AI dapat membuka file `D:\Project\BSN\Fase 1\BSN Lelang.fig` langsung lewat **MCP `figcraft`** (`open_file` → `inspect_document` / `get_node` → `screenshot`, sifatnya *read-only* tanpa menimpa file asli dan tanpa batas kuota bulanan). Halaman yang tersedia di dalamnya: `Thumbnail`, `Mobile Application Page`, `Katalog BSN`, `Asset Design System`, `Internal` (*Aset Lelang* & *Aset Baru*), `External Nasabah`, dan `External Developer`.
 
 ---
 
