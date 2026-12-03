@@ -1393,7 +1393,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 ### 🐞 [BUG] | Tabel Perbandingan Tidak Menampilkan Jumlah Kamar dan Melabeli Unit Subsidi sebagai Non Subsidi
 
 > * **Menu**: Bandingkan (External) → Bandingkan Aset
-> * **Status**: Open
+> * **Status**: Done
 > * **Huly**: HULY-149 (sudah diinput ke Huly — parent HULY-11)
 > * **Overview**: Ditemukan 2 ketidaksesuaian pada halaman Bandingkan Properti: (1) Baris Kamar Tidur dan Kamar Mandi tampil "-" meski unit memiliki data kamar 3 KT dan 2 KM; (2) Baris Subsidi melabeli unit subsidi BSNS-10002 dan BSNS-10001 sebagai Non Subsidi. Harusnya: Baris Kamar Tidur, Kamar Mandi, dan status Subsidi tampil sesuai data masing-masing unit (3, 2, dan Subsidi).
 > * **Expected**: (1) Baris Kamar Tidur tampil 3 dan Kamar Mandi tampil 2; (2) Baris Subsidi berlabel Subsidi
@@ -1401,9 +1401,9 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Evidence Awal**:
 >   * Tabel Bandingkan Properti: `evidence_01_bandingkan_redbox.png` (inline Huly)
 > * **Bukti Retest (Done)**:
->   * -
+>   * Tabel Bandingkan Properti (3 Des 2026): `screenshot-2026-12-03T06-45-09-408Z-fd686e4b.png` (inline komentar Huly)
 > * **Catatan Retest**:
->   * -
+>   * Baris Kamar Tidur (3 KT) dan Kamar Mandi (2 KM) sudah tampil. Status Subsidi untuk `BSNS-10002` sudah tampil `Subsidi`, sedangkan `BSNS-10001` tampil `Non Subsidi` sesuai data unitnya (`subsidi=0`). Status Huly dipindahkan ke Done.
 <br>
 
 ### 🐞 [BUG] | Harga Coret Fiktif, Info Developer Kosong, Link Simulasi Salah, dan Data Petugas Statis Masih Tampil
@@ -1457,7 +1457,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 ### 🐞 [BUG] | Data Kamar dan Nama Proyek Belum Tampil
 
 > * **Menu**: Aset Baru (External) → Form Pengajuan Peminatan
-> * **Status**: Open
+> * **Status**: Done
 > * **Huly**: HULY-153 (sudah diinput ke Huly — parent HULY-8, linked HULY-110)
 > * **Overview**: Ditemukan 2 kendala pada Tahap 1 Form Pengajuan Peminatan: (1) Pada card unit, kolom KAMAR tampil "-" padahal unit memiliki data kamar; (2) Pada blok INFORMASI PENGEMBANG & PROYEK, kolom NAMA PROYEK tampil "-" padahal unit memiliki proyek Vimala Hils. Harusnya: Card unit menampilkan KAMAR 3 KT / 2 KM dan NAMA PROYEK Vimala Hils sesuai data asli unit.
 > * **Expected**: (1) Card unit tampil KAMAR 3 KT / 2 KM; (2) Blok info pengembang tampil NAMA PROYEK Vimala Hils
@@ -1465,9 +1465,9 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Evidence Awal**:
 >   * Form Pengajuan Peminatan: `evidence_01_checkout_form_redbox.png` (inline Huly)
 > * **Bukti Retest (Done)**:
->   * -
+>   * Form Pengajuan Peminatan (3 Des 2026): `screenshot-2026-12-03T06-44-52-384Z-cef90f84.png` (inline komentar Huly)
 > * **Catatan Retest**:
->   * -
+>   * Kolom Kamar (`3 KT + 2 KM`) dan Nama Proyek (`Vimala Hils`) di Tahap 1 form pengajuan peminatan sudah tampil sesuai data unit `BSNS-10002`. Status Huly dipindahkan ke Done.
 <br>
 
 ### 🐞 [BUG] | Info Developer, Arah Mata Angin, Destinasi, dan Fasilitas Kamar Belum Tampil
