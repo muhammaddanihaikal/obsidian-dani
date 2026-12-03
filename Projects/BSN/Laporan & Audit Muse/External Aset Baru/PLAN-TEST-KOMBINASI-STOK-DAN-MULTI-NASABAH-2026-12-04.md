@@ -1,7 +1,7 @@
 # Draft Plan Uji — Kombinasi Per-Unit Pengadaan, Multi-Nasabah & Pengurangan Stok
 
 > **Tanggal Rencana:** 4 Desember 2026  
-> **Status:** `[DRAFT — BAHAN DISKUSI & MENUNGGU ACC]`  
+> **Status:** `[SELESAI DIEKSEKUSI — 4 DES 2026]` (Lihat hasil lengkap: [[LAPORAN-TEST-KOMBINASI-STOK-DAN-MULTI-NASABAH-2026-12-04]])  
 > **Target:** Internal (`Aset Baru`, `Approval Pengurangan Unit`, `Leads Aset Baru`, `Ticket Aset Baru`) ↔ External Nasabah (`Katalog`, `Detail Aset`, `Peminatan`) ↔ Portal Developer (`Aset Saya`)
 
 ---
