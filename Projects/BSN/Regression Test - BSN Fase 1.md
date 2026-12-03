@@ -52,7 +52,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 1 | **Authentication** | 4 | ⏳ Pending (0/4) | Logout (2), Login (1), Lupa Kata Sandi (1) |
 | 2 | **User Management** | 9 | ⏳ Pending (0/9) | Role (4), User (2), User Block (2), User External (1) |
 | 3 | **Office Management** | 3 | ⏳ Pending (0/3) | Office Type (3) |
-| 4 | **Developer** | 5 | 🔄 Reported (2/5) | List Developer (4 — BSN_I-205 sudah diinput ke Huly, parent BSN_I-7), Dashboard Developer (1 — BSN_I-207 sudah diinput ke Huly, parent BSN_I-52) |
+| 4 | **Developer** | 6 | 🔄 Reported (3/6) | List Developer (5 — BSN_I-205, BSN_I-208 sudah diinput ke Huly, parent BSN_I-7), Dashboard Developer (1 — BSN_I-207 sudah diinput ke Huly, parent BSN_I-52) |
 | 5 | **Media & Information** | 3 | ⏳ Pending (0/3) | FAQ (1), Article (1), Banner Setting (1) |
 | 6 | **Authentication (External)** | 19 | ✅ Reported (3/19) | Register Nasabah (8), Login (8), Lupa Kata Sandi (2), Logout (1) — 3 issue Register Nasabah diinput ke Huly: HULY-121, HULY-123, HULY-124 (parent HULY-35) |
 | 7 | **Beranda (External)** | 2 | ⏳ Pending (0/2) | Header (2) |
@@ -64,7 +64,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 13 | **Leads & Tiket Aset Baru** | 6 | ✅ Reported (2/6) | Tiket Aset Baru (3) — ketiganya dihapus dari Huly 25 Nov (BSN_I-182, BSN_I-183, BSN_I-184), Leads Aset Baru (3) — BSN_I-185, BSN_I-186 (BSN_I-187 dihapus dari Huly 25 Nov) |
 | 14 | **Aset Saya (Developer)** | 12 | 🔄 Reported (3/12) | Pengajuan Aset Baru (8 — HULY-144 dihapus dari Huly 2 Des), List Aset Saya (1 — HULY-146 sudah diinput ke Huly), Detail Aset (2 — HULY-147 sudah diinput ke Huly; HULY-154 dihapus dari Huly 2 Des, simpan draf), Master Hierarki Aset (1 — HULY-155 sudah diinput ke Huly) |
 | 15 | **Bandingkan (External)** | 1 | ✅ Reported (1/1) | Bandingkan Aset (1 — HULY-149 sudah diinput ke Huly, parent HULY-11) |
-| **Total** | | **92** | **21 Reported / 71 Pending** | |
+| **Total** | | **93** | **22 Reported / 71 Pending** | |
 
 ---
 
@@ -73,7 +73,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | Status | Total | Rincian Issue |
 |--------|:-----:|---------------|
 | 🟢 **Done** | 3 | • `Internal/User Management/User/01`: Dropdown Kantor pada Form Tambah User Kosong<br>• `Internal/Stock Management/Approval Aset Baru/01`: Value pada Kolom Spesifikasi Unit dan Jumlah Unit Belum Tampil (`BSN_I-171`)<br>• `Internal/Stock Management/Approval Aset Baru/03`: File Bukti pada Approval Pengurangan Unit Tidak Bisa Dibuka (`BSN_I-174`) |
-| 🔴 **Open** | 84 | 42 Issue Internal, 30 Issue External, 12 Issue Developer |
+| 🔴 **Open** | 85 | 43 Issue Internal, 30 Issue External, 12 Issue Developer |
 | 🟡 **Catatan / Klarifikasi** | 2 | • `External/Authentication/Register Nasabah/03`: Validasi Kata Sandi Breached Muncul di Akhir<br>• `External/Authentication/Login/05`: Label Banner Login External Tertulis Sistem Portal Internal |
 | 🔄 **Re-Open** | 3 | • `External/Aset Baru/Card Aset/01`: Informasi Developer & Harga Coret Belum Sesuai<br>• `External/Aset Baru/Filter Pencarian/01`: Filter Jenis Properti Belum Berfungsi<br>• `External/Daftar Developer/Card Developer/01`: Logo, Segmen, dan Jumlah Aset Belum Sesuai |
 
@@ -1528,6 +1528,22 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Actual**: Card Realisasi Akad Pembiayaan menampilkan 0 Closing Akad meskipun Plafon Cair YTD tercatat Rp 9,0 Miliar dan terdapat 5 akad pada grafik serta tabel
 > * **Evidence Awal**:
 >   * Card Realisasi Akad Pembiayaan: `evidence_01_dashboard_closing_akad_redbox.png` (inline Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+
+### 🐞 [BUG] | Filter Segmen Hasilkan Nol Data dan Filter Kantor Wilayah Hanya Menara BTN
+
+> * **Menu**: Developer → List Developer
+> * **Status**: Open
+> * **Huly**: BSN_I-208 (sudah diinput ke Huly — parent BSN_I-7)
+> * **Overview**: (1) Filter Subsidi maupun Non Subsidi selalu menampilkan 0 data karena seluruh baris pada kolom Segmen tertulis "Segmen belum diisi" (termasuk pengajuan yang sudah disetujui), dan opsi gabungan "Subsidi & Non Subsidi" belum tersedia. (2) Pilihan pada filter Semua Kantor Wilayah hanya menampilkan "Menara BTN" saja, padahal data developer di tabel berasal dari beberapa kantor cabang. Harusnya: Filter segmen dapat menyaring developer sesuai segmen yang tersimpan (termasuk opsi "Subsidi & Non Subsidi"), dan filter kantor wilayah menampilkan seluruh kantor terdaftar.
+> * **Expected**: Kolom Segmen terisi sesuai data developer sehingga filter Segmen (termasuk opsi "Subsidi & Non Subsidi") menyaring data dengan benar, dan filter Kantor Wilayah menampilkan seluruh kantor terdaftar
+> * **Actual**: Seluruh baris tertulis "Segmen belum diisi" sehingga filter Segmen selalu menampilkan 0 data, dan filter Kantor Wilayah hanya menampilkan "Menara BTN"
+> * **Evidence Awal**:
+>   * Filter Segmen 0 Hasil: `evidence_01_filter_segmen_nol_redbox.png` (inline Huly)
+>   * Kolom Segmen Kosong & Filter Kantor Wilayah Hanya Menara BTN: `evidence_02_filter_kantor_wilayah_menara_btn_redbox.png` (inline Huly)
 > * **Bukti Retest (Done)**:
 >   * -
 > * **Catatan Retest**:

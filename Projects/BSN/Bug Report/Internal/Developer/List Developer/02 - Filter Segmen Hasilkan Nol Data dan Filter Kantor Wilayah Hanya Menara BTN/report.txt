@@ -1,0 +1,42 @@
+🐞 [BUG] | Filter Segmen Hasilkan Nol Data dan Filter Kantor Wilayah Hanya Menara BTN
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Developer`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> 1. Filter **Subsidi** maupun **Non Subsidi** selalu menampilkan 0 data karena seluruh baris pada kolom Segmen tertulis "Segmen belum diisi" (termasuk pengajuan yang sudah disetujui), dan opsi gabungan "Subsidi & Non Subsidi" belum tersedia.
+> 2. Pilihan pada filter **Semua Kantor Wilayah** hanya menampilkan "Menara BTN" saja, padahal data developer di tabel berasal dari beberapa kantor cabang.
+> Harusnya: Filter segmen dapat menyaring developer sesuai segmen yang tersimpan (termasuk opsi "Subsidi & Non Subsidi"), dan filter kantor wilayah menampilkan seluruh kantor terdaftar.
+
+* **Impact:** Admin tidak dapat menyaring daftar developer berdasarkan segmen maupun kantor wilayah selain Menara BTN.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Login ke Portal Internal sebagai Admin (Superadmin) lalu buka menu **Developer** → **List Developer**.
+2. Pilih **Subsidi** atau **Non Subsidi** pada filter **Semua Segmen** dan amati hasil tabel serta kolom **Segmen & Agunan Listing**.
+3. Klik **Atur Ulang**, lalu buka dropdown filter **Semua Kantor Wilayah**.
+4. Amati daftar pilihan kantor wilayah yang muncul.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Kolom Segmen terisi sesuai data developer sehingga filter Segmen (termasuk opsi "Subsidi & Non Subsidi") menyaring data dengan benar, dan filter Kantor Wilayah menampilkan seluruh kantor terdaftar. |
+| **Actual** | Seluruh baris tertulis "Segmen belum diisi" sehingga filter Segmen selalu menampilkan 0 data, dan filter Kantor Wilayah hanya menampilkan "Menara BTN". |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome |
+| **User Role** | Admin Internal (Superadmin) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).
