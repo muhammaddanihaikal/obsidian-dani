@@ -52,7 +52,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 1 | **Authentication** | 4 | ⏳ Pending (0/4) | Logout (2), Login (1), Lupa Kata Sandi (1) |
 | 2 | **User Management** | 9 | ⏳ Pending (0/9) | Role (4), User (2), User Block (2), User External (1) |
 | 3 | **Office Management** | 3 | ⏳ Pending (0/3) | Office Type (3) |
-| 4 | **Developer** | 4 | 🔄 Reported (1/4) | List Developer (4 — BSN_I-205 sudah diinput ke Huly, parent BSN_I-7) |
+| 4 | **Developer** | 5 | 🔄 Reported (2/5) | List Developer (4 — BSN_I-205 sudah diinput ke Huly, parent BSN_I-7), Dashboard Developer (1 — BSN_I-207 sudah diinput ke Huly, parent BSN_I-52) |
 | 5 | **Media & Information** | 3 | ⏳ Pending (0/3) | FAQ (1), Article (1), Banner Setting (1) |
 | 6 | **Authentication (External)** | 19 | ✅ Reported (3/19) | Register Nasabah (8), Login (8), Lupa Kata Sandi (2), Logout (1) — 3 issue Register Nasabah diinput ke Huly: HULY-121, HULY-123, HULY-124 (parent HULY-35) |
 | 7 | **Beranda (External)** | 2 | ⏳ Pending (0/2) | Header (2) |
@@ -64,7 +64,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 13 | **Leads & Tiket Aset Baru** | 6 | ✅ Reported (2/6) | Tiket Aset Baru (3) — ketiganya dihapus dari Huly 25 Nov (BSN_I-182, BSN_I-183, BSN_I-184), Leads Aset Baru (3) — BSN_I-185, BSN_I-186 (BSN_I-187 dihapus dari Huly 25 Nov) |
 | 14 | **Aset Saya (Developer)** | 12 | 🔄 Reported (3/12) | Pengajuan Aset Baru (8 — HULY-144 dihapus dari Huly 2 Des), List Aset Saya (1 — HULY-146 sudah diinput ke Huly), Detail Aset (2 — HULY-147 sudah diinput ke Huly; HULY-154 dihapus dari Huly 2 Des, simpan draf), Master Hierarki Aset (1 — HULY-155 sudah diinput ke Huly) |
 | 15 | **Bandingkan (External)** | 1 | ✅ Reported (1/1) | Bandingkan Aset (1 — HULY-149 sudah diinput ke Huly, parent HULY-11) |
-| **Total** | | **91** | **20 Reported / 71 Pending** | |
+| **Total** | | **92** | **21 Reported / 71 Pending** | |
 
 ---
 
@@ -73,7 +73,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | Status | Total | Rincian Issue |
 |--------|:-----:|---------------|
 | 🟢 **Done** | 3 | • `Internal/User Management/User/01`: Dropdown Kantor pada Form Tambah User Kosong<br>• `Internal/Stock Management/Approval Aset Baru/01`: Value pada Kolom Spesifikasi Unit dan Jumlah Unit Belum Tampil (`BSN_I-171`)<br>• `Internal/Stock Management/Approval Aset Baru/03`: File Bukti pada Approval Pengurangan Unit Tidak Bisa Dibuka (`BSN_I-174`) |
-| 🔴 **Open** | 83 | 41 Issue Internal, 30 Issue External, 12 Issue Developer |
+| 🔴 **Open** | 84 | 42 Issue Internal, 30 Issue External, 12 Issue Developer |
 | 🟡 **Catatan / Klarifikasi** | 2 | • `External/Authentication/Register Nasabah/03`: Validasi Kata Sandi Breached Muncul di Akhir<br>• `External/Authentication/Login/05`: Label Banner Login External Tertulis Sistem Portal Internal |
 | 🔄 **Re-Open** | 3 | • `External/Aset Baru/Card Aset/01`: Informasi Developer & Harga Coret Belum Sesuai<br>• `External/Aset Baru/Filter Pencarian/01`: Filter Jenis Properti Belum Berfungsi<br>• `External/Daftar Developer/Card Developer/01`: Logo, Segmen, dan Jumlah Aset Belum Sesuai |
 
@@ -1513,6 +1513,21 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Actual**: Dropdown Kantor Cabang BSN Pengampu (Supervisi) hanya menampilkan satu pilihan, yaitu "Menara BTN"
 > * **Evidence Awal**:
 >   * Dropdown Kantor Cabang Pengampu: `evidence_01_dropdown_kantor_pengampu_redbox.png` (inline Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+
+### 🐞 [BUG] | Card Realisasi Akad Pembiayaan Menampilkan 0 Closing Akad meskipun Plafon Cair Rp 9,0 Miliar
+
+> * **Menu**: Developer → Dashboard Developer
+> * **Status**: Open
+> * **Huly**: BSN_I-207 (sudah diinput ke Huly — parent BSN_I-52)
+> * **Overview**: Pada card Realisasi Akad Pembiayaan di halaman Dashboard Developer, jumlah Closing Akad tetap tampil "0 Closing Akad", padahal pada card yang sama tertera Plafon Cair YTD sebesar Rp 9,0 Miliar, grafik tren menunjukkan 5 akad (4 di November dan 1 di Desember), serta tabel performa developer dan menu Ticket Aset Baru mencatat 5 akad yang sudah selesai/lunas. Harusnya: Card Realisasi Akad Pembiayaan menampilkan jumlah Closing Akad sesuai data realisasi akad yang sudah cair (5 Closing Akad).
+> * **Expected**: Card Realisasi Akad Pembiayaan menampilkan jumlah Closing Akad sesuai data akad cair (5 Closing Akad)
+> * **Actual**: Card Realisasi Akad Pembiayaan menampilkan 0 Closing Akad meskipun Plafon Cair YTD tercatat Rp 9,0 Miliar dan terdapat 5 akad pada grafik serta tabel
+> * **Evidence Awal**:
+>   * Card Realisasi Akad Pembiayaan: `evidence_01_dashboard_closing_akad_redbox.png` (inline Huly)
 > * **Bukti Retest (Done)**:
 >   * -
 > * **Catatan Retest**:

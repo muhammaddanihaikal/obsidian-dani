@@ -1,0 +1,41 @@
+🐞 [BUG] | Card Realisasi Akad Pembiayaan Menampilkan 0 Closing Akad meskipun Plafon Cair Rp 9,0 Miliar
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Developer`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> Pada card Realisasi Akad Pembiayaan di halaman Dashboard Developer, jumlah Closing Akad tetap tampil "0 Closing Akad", padahal pada card yang sama tertera Plafon Cair YTD sebesar Rp 9,0 Miliar, grafik tren menunjukkan 5 akad (4 di November dan 1 di Desember), serta tabel performa developer dan menu Ticket Aset Baru mencatat 5 akad yang sudah selesai/lunas.
+> Harusnya: Card Realisasi Akad Pembiayaan menampilkan jumlah Closing Akad sesuai data realisasi akad yang sudah cair (5 Closing Akad).
+
+* **Impact:** Tim manajemen dan admin tidak dapat melihat jumlah realisasi akad yang akurat pada ringkasan atas dashboard karena angkanya terbaca 0.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Login ke Portal Internal sebagai Admin (Superadmin).
+2. Buka menu **Developer** → **Dashboard Developer**.
+3. Amati card **Realisasi Akad Pembiayaan** di bagian ringkasan atas.
+4. Bandingkan angka **Closing Akad** dengan **Plafon Cair YTD**, grafik **Tren Realisasi Akad KPR Syariah**, dan kolom **Realisasi Akad** pada tabel di bawahnya.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Card Realisasi Akad Pembiayaan menampilkan jumlah Closing Akad sesuai data akad cair (5 Closing Akad). |
+| **Actual** | Card Realisasi Akad Pembiayaan menampilkan 0 Closing Akad meskipun Plafon Cair YTD tercatat Rp 9,0 Miliar dan terdapat 5 akad pada grafik serta tabel. |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome |
+| **User Role** | Admin Internal (Superadmin) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).
