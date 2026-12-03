@@ -1,0 +1,41 @@
+🐞 [BUG] | Info Wilayah dan Segmen Developer Masih Tampil Strip pada Form Input
+
+**Priority:** Normal 🟡
+**Label:** `bug` `triage-needed` `Stock Management`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> Pada form **Input Aset Baru** langkah pertama, saat memilih mitra pengembang seperti **PT Griya Nusantara Jaya**, ringkasan info **Wilayah** dan **Segmen** di bawah dropdown masih menampilkan tanda strip (`-`). Padahal data wilayah dan segmen pengembang tersebut sudah terdaftar di sistem.
+> Harusnya: Baris ringkasan pengembang menampilkan data **Wilayah** dan **Segmen** sesuai data developer yang dipilih.
+
+* **Impact:** Admin internal tidak dapat melihat wilayah pengampu dan segmen developer langsung saat menginput aset baru.
+* **Frequency:** 100% of the time (pada pengembang PT Griya Nusantara Jaya)
+
+## 🛠 Steps to Reproduce
+1. Login ke Portal Internal sebagai Admin (**Superadmin**).
+2. Buka menu **Stock Management** → **Aset Baru**, lalu klik tombol **+ Input Aset Baru**.
+3. Pada field **Mitra Pengembang / Developer**, cari dan pilih **PT Griya Nusantara Jaya**.
+4. Amati baris informasi ringkasan (**Kode**, **NPWP**, **Wilayah**, **Segmen**) tepat di bawah pilihan developer.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Kolom **Wilayah** dan **Segmen** pada ringkasan developer tampil terisi sesuai data profil pengembang. |
+| **Actual** | Kolom **Wilayah** dan **Segmen** tampil tanda strip (`Wilayah: - • Segmen: -`) meskipun **Kode** dan **NPWP** tampil normal. |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome |
+| **User Role** | Admin Internal (Superadmin) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

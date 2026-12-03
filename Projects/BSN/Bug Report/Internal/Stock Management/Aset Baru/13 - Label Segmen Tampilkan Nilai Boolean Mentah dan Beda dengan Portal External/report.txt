@@ -1,0 +1,41 @@
+🐞 [BUG] | Label Segmen Tampilkan Nilai Boolean Mentah dan Beda dengan Portal External
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Stock Management`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> Pada tabel **Aset Baru** Internal, beberapa aset masih menampilkan teks mentah `true` atau `false` di kolom **SPESIFIKASI & SEGMEN** alih-alih **Subsidi** atau **Non Subsidi**. Selain itu, data aset seperti **BSNS-10001** terbaca **SUBSIDI** di daftar External tetapi tampil **Non Subsidi** di halaman **Bandingkan**, serta alamat **JKHS-10003** berbeda antara Internal dan External.
+> Harusnya: Label segmen tampil **Subsidi** atau **Non Subsidi** secara konsisten, dan data segmen serta alamat sinkron antara Internal dan External.
+
+* **Impact:** Admin internal kesulitan membaca status subsidi aset, dan nasabah menerima informasi segmen serta alamat yang berbeda antar halaman.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Login ke Portal Internal sebagai Admin lalu buka menu **Stock Management** → **Aset Baru**.
+2. Amati kolom **SPESIFIKASI & SEGMEN** pada baris **BSNS-10001** dan data lama seperti **JPMS-10013**.
+3. Buka Portal External lalu bandingkan tampilan segmen **BSNS-10001** di daftar **Aset Baru** (tampilan daftar) dan di halaman **Bandingkan**.
+4. Bandingkan pula alamat **JKHS-10003** di tabel Internal dengan tampilan card dan detail di External.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Seluruh aset menampilkan label **Subsidi** atau **Non Subsidi** dengan rapi, serta data segmen dan alamat seragam di Internal maupun External. |
+| **Actual** | Tabel Internal masih menampilkan `true` (`BSNS-10001`, `BSNS-10003`) dan `false` (`JPMS-10013` dkk.), status subsidi `BSNS-10001` berbeda antar halaman External, dan alamat `JKHS-10003` tidak sama. |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome |
+| **User Role** | Admin Internal & Nasabah External |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

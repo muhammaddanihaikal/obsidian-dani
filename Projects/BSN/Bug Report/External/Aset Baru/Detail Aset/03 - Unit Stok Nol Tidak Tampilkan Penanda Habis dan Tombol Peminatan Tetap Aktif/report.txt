@@ -1,0 +1,41 @@
+🐞 [BUG] | Unit Stok Nol Tidak Tampilkan Penanda Habis dan Tombol Peminatan Tetap Aktif
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Aset Primary`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> Unit aset baru yang stoknya sudah habis (`0` unit di Internal) tetap tampil normal di katalog External tanpa penanda stok habis, dan tombol **Ajukan Peminatan Unit** masih aktif untuk diklik.
+> Harusnya: Unit dengan stok **0** menampilkan keterangan stok habis serta menonaktifkan tombol **Ajukan Peminatan Unit** (atau tidak ditayangkan di katalog publik).
+
+* **Impact:** Nasabah dapat mengajukan peminatan KPR pada unit yang sebenarnya sudah tidak memiliki stok tersedia.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Login ke Portal Internal sebagai Admin lalu cek aset **MKSS-10005** pada menu **Stock Management** → **Aset Baru** (stok tercatat **0 Unit / 0 Stok**).
+2. Buka Portal External menu **Aset Baru** halaman **2**, lalu masuk ke halaman detail **Bhumi Earth Sutera - Atalantik - Tipe 35/70** (**MKSS-10005**).
+3. Periksa label ketersediaan unit pada card maupun halaman detail aset.
+4. Amati tombol **Ajukan Peminatan Unit** di panel harga sebelah kanan.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Aset dengan stok **0** menampilkan label stok habis atau tidak tayang, serta tombol **Ajukan Peminatan Unit** dinonaktifkan. |
+| **Actual** | Tidak ada penanda stok habis pada **MKSS-10005** dan tombol **Ajukan Peminatan Unit** tetap aktif. |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome |
+| **User Role** | Nasabah External |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

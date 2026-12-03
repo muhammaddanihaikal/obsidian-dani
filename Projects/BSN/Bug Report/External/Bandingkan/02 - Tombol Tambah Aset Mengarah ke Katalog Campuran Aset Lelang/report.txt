@@ -1,0 +1,41 @@
+🐞 [BUG] | Tombol Tambah Aset Mengarah ke Katalog Campuran Aset Lelang
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Bandingkan`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> Saat pengguna membuka halaman **Bandingkan** dan menekan tombol **Tambah Aset** untuk menambah pembanding, sistem mengarahkan ke halaman katalog campuran yang menampilkan aset lelang (**Lelang KPKNL**, **Cessie**, dan **SKM**) bersama aset baru.
+> Harusnya: Penambahan aset pembanding dari halaman **Bandingkan** tidak mencampur aset lelang dengan aset baru di satu alur katalog yang sama.
+
+* **Impact:** Nasabah dapat membandingkan unit aset baru bersama aset lelang dalam satu tabel, sehingga melanggar pemisahan kategori katalog.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Buka Portal External lalu tambahkan 2 unit dari menu **Aset Baru** ke daftar perbandingan.
+2. Buka menu **Bandingkan** (`/bandingkan/`) sehingga terlihat slot kosong dengan tombol **Tambah Aset**.
+3. Klik tombol **Tambah Aset** pada salah satu slot kosong tersebut.
+4. Periksa halaman katalog tujuan dan jenis aset yang ditampilkan pada daftar maupun filter kiri.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Klik **Tambah Aset** mengarah ke daftar aset yang sesuai kategori (tidak mencampur **Aset Baru** dan **Aset Lelang**). |
+| **Actual** | Tombol mengarah ke katalog campuran (`/after-search/?compare=1`) yang menampilkan filter dan kartu **Lelang KPKNL**, **Cessie**, serta **SKM** bersama tombol **+ Bandingkan**. |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome |
+| **User Role** | Nasabah External |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

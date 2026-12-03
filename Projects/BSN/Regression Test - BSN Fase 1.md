@@ -57,14 +57,14 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 6 | **Authentication (External)** | 19 | ✅ Reported (3/19) | Register Nasabah (8), Login (8), Lupa Kata Sandi (2), Logout (1) — 3 issue Register Nasabah diinput ke Huly: HULY-121, HULY-123, HULY-124 (parent HULY-35) |
 | 7 | **Beranda (External)** | 2 | ⏳ Pending (0/2) | Header (2) |
 | 8 | **User Profile (External)** | 3 | 🔄 Reported (1/3) | Profile Tabs (1), Profil dan Berkas Tersimpan (1), Daftar Peminatan (1 — HULY-151 sudah diinput ke Huly, parent HULY-41) |
-| 9 | **Stock Management** | 16 | ✅ Reported (7/16) | Aset Baru (12), Approval Aset Baru (4) — 7 issue sudah diinput ke Huly: BSN_I-169 s.d. BSN_I-174, BSN_I-212 |
-| 10 | **Aset Baru (External)** | 8 | 🔄 Reported (3/8) | Filter Pencarian (1), Card Aset (1), Detail Aset (2 — HULY-150 dihapus dari Huly 2 Des, simpan draf), Katalog (2 — HULY-109; HULY-152 dihapus dari Huly 2 Des), Form Pengajuan Peminatan (2 — HULY-110, HULY-153) |
+| 9 | **Stock Management** | 18 | ✅ Reported (9/18) | Aset Baru (14), Approval Aset Baru (4) — 9 issue sudah diinput ke Huly: BSN_I-169 s.d. BSN_I-174, BSN_I-212, BSN_I-218, BSN_I-219 |
+| 10 | **Aset Baru (External)** | 9 | 🔄 Reported (4/9) | Filter Pencarian (1), Card Aset (1), Detail Aset (3 — HULY-156 sudah diinput ke Huly, parent HULY-8; HULY-150 dihapus dari Huly 2 Des, simpan draf), Katalog (2 — HULY-109; HULY-152 dihapus dari Huly 2 Des), Form Pengajuan Peminatan (2 — HULY-110, HULY-153) |
 | 11 | **Simulasi Pembiayaan (External)** | 1 | ⏳ Pending (0/1) | Form Simulasi (1) |
 | 12 | **Daftar Developer (External)** | 1 | ⏳ Pending (0/1) | Card Developer (1) |
 | 13 | **Leads & Tiket Aset Baru** | 6 | ✅ Reported (2/6) | Tiket Aset Baru (3) — ketiganya dihapus dari Huly 25 Nov (BSN_I-182, BSN_I-183, BSN_I-184), Leads Aset Baru (3) — BSN_I-185, BSN_I-186 (BSN_I-187 dihapus dari Huly 25 Nov) |
 | 14 | **Aset Saya (Developer)** | 12 | 🔄 Reported (3/12) | Pengajuan Aset Baru (8 — HULY-144 dihapus dari Huly 2 Des), List Aset Saya (1 — HULY-146 sudah diinput ke Huly), Detail Aset (2 — HULY-147 sudah diinput ke Huly; HULY-154 dihapus dari Huly 2 Des, simpan draf), Master Hierarki Aset (1 — HULY-155 sudah diinput ke Huly) |
-| 15 | **Bandingkan (External)** | 1 | ✅ Reported (1/1) | Bandingkan Aset (1 — HULY-149 sudah diinput ke Huly, parent HULY-11) |
-| **Total** | | **94** | **23 Reported / 71 Pending** | |
+| 15 | **Bandingkan (External)** | 2 | ✅ Reported (2/2) | Bandingkan Aset (2 — HULY-149, HULY-157 sudah diinput ke Huly, parent HULY-11) |
+| **Total** | | **98** | **27 Reported / 71 Pending** | |
 
 ---
 
@@ -73,7 +73,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | Status | Total | Rincian Issue |
 |--------|:-----:|---------------|
 | 🟢 **Done** | 3 | • `Internal/User Management/User/01`: Dropdown Kantor pada Form Tambah User Kosong<br>• `Internal/Stock Management/Approval Aset Baru/01`: Value pada Kolom Spesifikasi Unit dan Jumlah Unit Belum Tampil (`BSN_I-171`)<br>• `Internal/Stock Management/Approval Aset Baru/03`: File Bukti pada Approval Pengurangan Unit Tidak Bisa Dibuka (`BSN_I-174`) |
-| 🔴 **Open** | 86 | 44 Issue Internal, 30 Issue External, 12 Issue Developer |
+| 🔴 **Open** | 90 | 46 Issue Internal, 32 Issue External, 12 Issue Developer |
 | 🟡 **Catatan / Klarifikasi** | 2 | • `External/Authentication/Register Nasabah/03`: Validasi Kata Sandi Breached Muncul di Akhir<br>• `External/Authentication/Login/05`: Label Banner Login External Tertulis Sistem Portal Internal |
 | 🔄 **Re-Open** | 3 | • `External/Aset Baru/Card Aset/01`: Informasi Developer & Harga Coret Belum Sesuai<br>• `External/Aset Baru/Filter Pencarian/01`: Filter Jenis Properti Belum Berfungsi<br>• `External/Daftar Developer/Card Developer/01`: Logo, Segmen, dan Jumlah Aset Belum Sesuai |
 
@@ -215,6 +215,38 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Actual**: Modal konfirmasi simpan draf tetap muncul meskipun stok 0, sehingga draf tidak valid dapat disimpan
 > * **Evidence Awal**:
 >   * Modal Konfirmasi Stok 0: evidence_01_simpan_draf_stok0.png (file lokal di folder issue `Internal/Stock Management/Aset Baru/11`, drag & drop ke Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
+### 🐞 [BUG] | Info Wilayah dan Segmen Developer Masih Tampil Strip pada Form Input
+
+> * **Menu**: Stock Management → Aset Baru
+> * **Status**: Open
+> * **Huly**: BSN_I-218 (sudah diinput ke Huly, Parent: BSN_I-10)
+> * **Overview**: Pada form Input Aset Baru langkah pertama, saat memilih mitra pengembang seperti PT Griya Nusantara Jaya, ringkasan info Wilayah dan Segmen di bawah dropdown masih menampilkan tanda strip (`-`). Padahal data wilayah dan segmen pengembang tersebut sudah terdaftar di sistem.
+> * **Expected**: Kolom Wilayah dan Segmen pada ringkasan developer tampil terisi sesuai data profil pengembang
+> * **Actual**: Kolom Wilayah dan Segmen tampil tanda strip (`Wilayah: - • Segmen: -`) meskipun Kode dan NPWP tampil normal
+> * **Evidence Awal**:
+>   * Info Developer Wilayah & Segmen Strip (`12`): `evidence_01_internal_info_dev_strip_redbox.png` (file lokal di folder issue `Internal/Stock Management/Aset Baru/12 - Info Wilayah dan Segmen Developer Masih Tampil Strip pada Form Input`, diupload inline ke Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
+### 🐞 [BUG] | Label Segmen Tampilkan Nilai Boolean Mentah dan Beda dengan Portal External
+
+> * **Menu**: Stock Management → Aset Baru
+> * **Status**: Open
+> * **Huly**: BSN_I-219 (sudah diinput ke Huly, Parent: BSN_I-10)
+> * **Overview**: Pada tabel Aset Baru Internal, beberapa aset masih menampilkan teks mentah `true` atau `false` di kolom SPESIFIKASI & SEGMEN alih-alih Subsidi atau Non Subsidi. Selain itu, data aset seperti BSNS-10001 terbaca SUBSIDI di daftar External tetapi tampil Non Subsidi di halaman Bandingkan, serta alamat JKHS-10003 berbeda antara Internal dan External.
+> * **Expected**: Seluruh aset menampilkan label Subsidi atau Non Subsidi dengan rapi, serta data segmen dan alamat seragam di Internal maupun External
+> * **Actual**: Tabel Internal masih menampilkan `true` (`BSNS-10001`, `BSNS-10003`) dan `false` (`JPMS-10013` dkk.), status subsidi `BSNS-10001` berbeda antar halaman External, dan alamat `JKHS-10003` tidak sama
+> * **Evidence Awal**:
+>   * Label Segmen Boolean Mentah (`13`): `evidence_01_internal_segmen_true_redbox.png` (file lokal di folder issue `Internal/Stock Management/Aset Baru/13 - Label Segmen Tampilkan Nilai Boolean Mentah dan Beda dengan Portal External`, diupload inline ke Huly)
 > * **Bukti Retest (Done)**:
 >   * -
 > * **Catatan Retest**:
@@ -1421,6 +1453,38 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 >   * Tabel Bandingkan Properti (3 Des 2026): `screenshot-2026-12-03T06-45-09-408Z-fd686e4b.png` (inline komentar Huly)
 > * **Catatan Retest**:
 >   * Baris Kamar Tidur (3 KT) dan Kamar Mandi (2 KM) sudah tampil. Status Subsidi untuk `BSNS-10002` sudah tampil `Subsidi`, sedangkan `BSNS-10001` tampil `Non Subsidi` sesuai data unitnya (`subsidi=0`). Status Huly dipindahkan ke Done.
+<br>
+
+### 🐞 [BUG] | Tombol Tambah Aset Mengarah ke Katalog Campuran Aset Lelang
+
+> * **Menu**: Bandingkan (External) → Bandingkan Aset
+> * **Status**: Open
+> * **Huly**: HULY-157 (sudah diinput ke Huly — parent HULY-11)
+> * **Overview**: Saat pengguna membuka halaman Bandingkan dan menekan tombol Tambah Aset untuk menambah pembanding, sistem mengarahkan ke halaman katalog campuran yang menampilkan aset lelang (Lelang KPKNL, Cessie, dan SKM) bersama aset baru. Harusnya: Penambahan aset pembanding dari halaman Bandingkan tidak mencampur aset lelang dengan aset baru di satu alur katalog yang sama.
+> * **Expected**: Klik Tambah Aset mengarah ke daftar aset yang sesuai kategori (tidak mencampur Aset Baru dan Aset Lelang)
+> * **Actual**: Tombol mengarah ke katalog campuran (`/after-search/?compare=1`) yang menampilkan filter dan kartu Lelang KPKNL, Cessie, serta SKM bersama tombol + Bandingkan
+> * **Evidence Awal**:
+>   * Tambah Aset Bandingkan ke Katalog Lelang (`02`): `evidence_01_bandingkan_tambah_aset_lelang_redbox.png` (file lokal di folder issue `External/Bandingkan/02 - Tombol Tambah Aset Mengarah ke Katalog Campuran Aset Lelang`, diupload inline ke Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
+### 🐞 [BUG] | Unit Stok Nol Tidak Tampilkan Penanda Habis dan Tombol Peminatan Tetap Aktif
+
+> * **Menu**: Aset Baru (External) → Detail Aset
+> * **Status**: Open
+> * **Huly**: HULY-156 (sudah diinput ke Huly — parent HULY-8)
+> * **Overview**: Unit aset baru yang stoknya sudah habis (`0` unit di Internal) tetap tampil normal di katalog External tanpa penanda stok habis, dan tombol Ajukan Peminatan Unit masih aktif untuk diklik. Harusnya: Unit dengan stok `0` menampilkan keterangan stok habis serta menonaktifkan tombol Ajukan Peminatan Unit (atau tidak ditayangkan di katalog publik).
+> * **Expected**: Aset dengan stok `0` menampilkan label stok habis atau tidak tayang, serta tombol Ajukan Peminatan Unit dinonaktifkan
+> * **Actual**: Tidak ada penanda stok habis pada `MKSS-10005` dan tombol Ajukan Peminatan Unit tetap aktif
+> * **Evidence Awal**:
+>   * Unit Stok 0 Peminatan Aktif (`03`): `evidence_01_stok0_mkss10005_redbox.png` (file lokal di folder issue `External/Aset Baru/Detail Aset/03 - Unit Stok Nol Tidak Tampilkan Penanda Habis dan Tombol Peminatan Tetap Aktif`, diupload inline ke Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
 <br>
 
 ### 🐞 [BUG] | Harga Coret Fiktif, Info Developer Kosong, Link Simulasi Salah, dan Data Petugas Statis Masih Tampil
