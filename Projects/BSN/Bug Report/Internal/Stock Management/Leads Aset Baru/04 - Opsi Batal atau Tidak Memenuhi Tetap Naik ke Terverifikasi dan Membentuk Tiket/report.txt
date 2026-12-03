@@ -1,0 +1,44 @@
+🐞 [BUG] | Opsi Batal atau Tidak Memenuhi di Tindak Lanjut Tetap Membentuk Tiket Baru
+
+**Priority:** Urgent 🔴
+**Label:** `bug` `triage-needed` `Leads`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> 1. Setelah Lead ditindaklanjuti dengan memilih opsi **Batal / Tidak Memenuhi** lalu disimpan, header drawer justru menampilkan status **Sudah Ditindaklanjuti** dan **Tervalidasi BSN** beserta kode **#TKT-2024-0891**.
+> 2. Jumlah pada tab **Terverifikasi** ikut bertambah menjadi **2** (bukan masuk ke tab **Batal**).
+> 3. Data pada tabel ikut berubah menjadi terverifikasi, sementara data peminat lama pada akun yang sama juga ikut tertimpa.
+> 4. Di pojok kanan bawah drawer muncul tombol **Lihat di Tiket Leads** karena sistem tetap membentuk tiket aktif baru.
+> Harusnya: Memilih **Batal / Tidak Memenuhi** langsung memindahkan Lead ke status **Batal** tanpa menaikkan status ke **Terverifikasi** dan tanpa membuat tiket baru.
+
+* **Impact:** Calon peminat yang seharusnya batal tetap diproses menjadi tiket transaksi aktif oleh sistem.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Login ke Portal Internal sebagai Admin, lalu buka menu **Customer Management** → **Leads Aset Baru**.
+2. Buka salah satu Lead berstatus **Perlu Tindak Lanjut**, lalu pilih opsi **Batal / Tidak Memenuhi** pada formulir tindak lanjut dan isi catatan serta lampiran pendukung.
+3. Klik tombol **Simpan Tindak Lanjut**, lalu muat ulang daftar **Leads Aset Baru** dan buka kembali drawer Lead tersebut.
+4. Periksa perubahan angka tab **Terverifikasi**, status di header drawer, tombol **Lihat di Tiket Leads**, serta daftar **Ticket Aset Baru**.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Lead berpindah ke tab dan status **Batal**, serta sistem tidak membentuk tiket baru di **Ticket Aset Baru**. |
+| **Actual** | Tab **Terverifikasi** bertambah (`#ENT-01m8-3641`), header drawer menampilkan **Tervalidasi BSN** & **#TKT-2024-0891**, dan muncul tombol **Lihat di Tiket Leads**. |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome (Desktop 1920x1080) |
+| **User Role** | Admin Internal (Superadmin) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

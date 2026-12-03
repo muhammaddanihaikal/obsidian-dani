@@ -1,0 +1,44 @@
+🐞 [BUG] | Status Card Nasabah Menggabungkan Empat Tahap dan Samakan Ditolak Jadi Cancel
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Daftar Pesanan`
+**Linked Issue/PR:** #HULY-151
+
+## 📖 Overview
+> 1. Kelima tombol filter status pada **Daftar Peminatan Aset** tetap menampilkan angka **(0)** meski terdapat **11** pengajuan aktif, dan card daftar menyatukan tahap **Melengkapi Berkas**, **Disetujui**, dan **Akad** menjadi **Diproses — Analisis & Appraisal**.
+> 2. Pengajuan yang ditolak oleh bank (`#ENT-01m8-8288`) maupun dibatalkan dari Leads (`#ENT-01m8-2683`) sama-sama tampil sebagai **Cancel — Pembatalan Disetujui (Batal)**.
+> 3. Kedua card tersebut juga langsung menampilkan **Refund 100% Selesai** dan data pada transaksi **Booked** (`#ENT-01m8-4967`) masih tertulis **DOKUMEN RESMI: SP3K Belum Diterbitkan** meski seluruh 7 tahap sudah selesai, serta memakai data KYC contoh (**3174********0002**, **7129-8821-44**).
+> 4. Pada halaman detail pengajuan yang ditolak (`#ENT-01m8-3641`), badge atas tertulis **Dibatalkan** sementara banner tertulis **Tidak Disetujui** dengan alasan template **DSR threshold** / **KOL > 2** (bukan alasan asli dari Internal), nominal **Plafon Diajukan** tertulis harga penuh **Rp 750.000.000** (bukan **Rp 675.000.000**), dan **Nomor CIF BSN** contoh (**CIF-9921-00812**).
+> Harusnya: Filter status, tahapan pada card daftar, dokumen SP3K saat **Disetujui** atau **Booked**, nominal plafon, serta alasan penolakan atau pembatalan di portal nasabah sinkron dengan status sebenarnya di Internal.
+
+* **Impact:** Nasabah mendapat informasi status, dokumen SP3K, nominal plafon, dan alasan penolakan yang tidak sesuai dengan proses sebenarnya di bank.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Login ke Portal External sebagai Nasabah (`customer@terasrumah.dev`) dan buka menu **Daftar Peminatan Aset**.
+2. Proses satu transaksi sampai **Booked** (`#ENT-01m8-4967`), satu transaksi ditolak lewat **Tolak Pengajuan** (`#ENT-01m8-3641` / `#ENT-01m8-8288`), dan satu transaksi dibatalkan lewat **Batal Peminatan** (`#ENT-01m8-2683`).
+3. Muat ulang halaman **Daftar Peminatan Aset** dan amati angka filter status, tahap pada setiap card, serta keterangan **Refund 100% Selesai**.
+4. Buka halaman **Detail Peminatan** untuk transaksi **Booked** dan **Ditolak**, lalu periksa bagian **DOKUMEN RESMI**, **Plafon Diajukan**, badge status, dan alasan penolakan yang tampil.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Filter status, tahap card, status **Ditolak** vs **Cancel**, dokumen **SP3K**, nominal plafon (**Rp 675.000.000**), serta alasan penolakan tampil sesuai data riil di Internal. |
+| **Actual** | Kelima filter tetap **(0)**, **Ditolak** & **Batal** tampil sama sebagai **Cancel — Pembatalan Disetujui (Batal)** dengan **Refund 100% Selesai**, status **Booked** masih tertulis **SP3K Belum Diterbitkan**, dan detail **Ditolak** tampil **Dibatalkan** serta **Plafon Diajukan Rp 750.000.000** dengan alasan template **KOL > 2**. |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome (Desktop 1920x1080) |
+| **User Role** | Nasabah External (customer@terasrumah.dev) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

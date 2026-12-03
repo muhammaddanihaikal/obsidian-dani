@@ -1,0 +1,43 @@
+🐞 [BUG] | Perpindahan Card Board Kembali Setelah Reload dan Hitungan Persentase VoA Salah
+
+**Priority:** Normal 🟡
+**Label:** `bug` `triage-needed` `Tiket`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> 1. Pada card **Nilai Tiket VoA Desember 2026** bernilai **Rp.1.800.000.000** dibandingkan **November 2026** (**Rp.8.740.000.000**), persentase perbandingan tertulis **-17,08%** (seharusnya **-79,41%**).
+> 2. Di pojok kanan atas halaman **Ticket Aset Baru**, tombol pembuatan tiket masih berlabel **+ Create Leads** yang mengarah ke formulir **Buat Tiket Aset Baru** dengan syarat **0/11 Berkas Siap** (berbeda dengan **0/10** di External).
+> 3. Foto profil PIC pada setiap card di tampilan **Board** tampil rusak (*broken image*), dan saat card dipindahkan ke kolom lain dengan menggeser card, posisi card kembali ke kolom semula setelah halaman dimuat ulang.
+> Harusnya: Persentase VoA dihitung akurat dari selisih nilai bulan berjalan terhadap bulan sebelumnya, tombol berlabel **Create Tiket**, avatar PIC tampil normal, dan perpindahan card di **Board** tersimpan permanen.
+
+* **Impact:** Persentase tren VoA terbaca keliru, staf mengira perpindahan tahap di Board sudah tersimpan padahal batal saat muat ulang, dan label tombol pembuatan tiket membingungkan.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Login ke Portal Internal sebagai Admin, lalu buka menu **Customer Management** → **Ticket Aset Baru**.
+2. Bandingkan angka **Nilai Tiket VoA Desember 2026** dan **vs November 2026** dengan persentase yang tampil di card kiri atas.
+3. Periksa label tombol **+ Create Leads** di pojok kanan atas serta ikon profil PIC pada card di tampilan **Board**.
+4. Geser salah satu card uji ke kolom tahap berikutnya pada **Board**, lalu muat ulang halaman dan cek kembali posisi card tersebut.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Persentase VoA tampil **-79,41%**, tombol berlabel **Create Tiket**, avatar PIC pada card **Board** tampil normal, dan posisi card tetap di kolom tujuan setelah muat ulang. |
+| **Actual** | Persentase VoA tampil **-17,08%**, tombol berlabel **+ Create Leads**, ikon avatar PIC rusak (*broken image*), dan posisi card kembali ke kolom asal setelah dimuat ulang. |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome (Desktop 1920x1080) |
+| **User Role** | Admin Internal (Superadmin) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

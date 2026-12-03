@@ -1,0 +1,44 @@
+🐞 [BUG] | Input Peminat Checkout Menimpa Data Lama dan Ubah PIC Gagal Tersimpan
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Leads`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> 1. Mengisi nama peminat baru saat pengajuan peminatan dengan akun nasabah yang sama otomatis menimpa nama peminat pada daftar Leads lama (pada baris `#ENT-01m8-4967` sebelumnya tercatat **Rama Aditya Pratama**, berbeda dari isi drawer).
+> 2. Bagian **Biodata Peminat** pada drawer Lead lama `#ENT-01m8-4967` berubah menampilkan **Dewi Kartika Sari** beserta nomor WhatsApp dan alamat terbaru dari pengajuan berikutnya.
+> 3. Bagian **Rencana Uang Muka (DP 10%)** masih menampilkan angka contoh **Rp85.000.000** (bukan **Rp75.000.000** dari harga **Rp750.000.000**), serta perubahan **Ubah PIC** ke **Terasrumah Admin** kembali ke **User BSN** setelah halaman dimuat ulang.
+> 4. Saat filter **Pola Penjualan: Primary Main** hanya menampilkan **2** data, keterangan bawah tabel tetap tertulis **Menampilkan 10 dari 2 total leads**, dan 4 kolom tabel selain **ID PESANAN** serta **KODE ASSET** belum bisa disortir.
+> Harusnya: Data peminat tersimpan terpisah per pengajuan tanpa menimpa riwayat lama, perubahan PIC tersimpan permanen, perhitungan DP serta pagination akurat, dan seluruh kolom utama dapat disortir.
+
+* **Impact:** Riwayat nama peminat tercampur, perubahan penanggung jawab Lead tidak bisa disimpan, dan jumlah data yang ditampilkan menyesatkan.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Ajukan peminatan pertama lewat Portal External dengan akun `customer@terasrumah.dev` memakai nama peminat **Rama Aditya Pratama**, lalu isi formulir Step 2 berikutnya memakai nama **Dewi Kartika Sari**.
+2. Buka menu **Customer Management** → **Leads Aset Baru**, lalu klik Lead lama `#ENT-01m8-4967` untuk membandingkan nama di tabel, **Biodata Peminat**, dan **DP 10%** di drawer.
+3. Klik **Ubah PIC**, pilih **Terasrumah Admin**, simpan, lalu muat ulang halaman dan cek kembali nama **PIC Leads**.
+4. Aktifkan filter **Pola Penjualan: Primary Main**, lalu periksa teks jumlah data di pojok kiri bawah dan tombol sortir di header kolom.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Nama peminat per transaksi tetap asli, **Ubah PIC** tersimpan sebagai **Terasrumah Admin**, pagination menampilkan **2 dari 2 total leads**, dan semua kolom utama bisa disortir. |
+| **Actual** | Riwayat peminat lama tertimpa nama pengajuan terbaru, **PIC Leads** kembali ke **User BSN** setelah dimuat ulang, **DP 10%** tampil **Rp85.000.000**, pagination tertulis **Menampilkan 10 dari 2 total leads**, dan 4 kolom tidak bisa disortir. |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome (Desktop 1920x1080) |
+| **User Role** | Admin Internal (Superadmin) & Nasabah External |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

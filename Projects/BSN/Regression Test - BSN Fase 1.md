@@ -57,16 +57,16 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 5 | **Media & Information** | 3 | ⏳ Pending (0/3) | FAQ (1), Article (1), Banner Setting (1) |
 | 6 | **Authentication (External)** | 19 | ✅ Reported (3/19) | Register Nasabah (8), Login (8), Lupa Kata Sandi (2), Logout (1) — 3 issue Register Nasabah diinput ke Huly: HULY-121, HULY-123, HULY-124 (parent HULY-35) |
 | 7 | **Beranda (External)** | 2 | ⏳ Pending (0/2) | Header (2) |
-| 8 | **User Profile (External)** | 3 | 🔄 Reported (1/3) | Profile Tabs (1), Profil dan Berkas Tersimpan (1), Daftar Peminatan (1 — HULY-151 sudah diinput ke Huly, parent HULY-41) |
+| 8 | **User Profile (External)** | 4 | 🔄 Reported (1/4) | Profile Tabs (1), Profil dan Berkas Tersimpan (1), Daftar Peminatan (2 — HULY-151 sudah diinput ke Huly, parent HULY-41; 1 temuan baru 4 Des pending Huly 404) |
 | 9 | **Stock Management** | 21 | 🔄 Reported (9/21) | Aset Baru (16), Approval Aset Baru (5) — 9 issue sudah diinput ke Huly: BSN_I-169 s.d. BSN_I-174, BSN_I-212, BSN_I-218, BSN_I-219; 3 temuan baru 3 Des pending Huly (404) |
 | 10 | **Aset Baru (External)** | 10 | 🔄 Reported (4/10) | Filter Pencarian (1), Card Aset (1), Detail Aset (4 — HULY-156 sudah diinput ke Huly, parent HULY-8; HULY-150 dihapus dari Huly 2 Des, simpan draf; 1 temuan baru 3 Des pending Huly 404), Katalog (2 — HULY-109; HULY-152 dihapus dari Huly 2 Des), Form Pengajuan Peminatan (2 — HULY-110, HULY-153) |
 | 11 | **Simulasi Pembiayaan (External)** | 1 | ⏳ Pending (0/1) | Form Simulasi (1) |
 | 12 | **Daftar Developer (External)** | 1 | ⏳ Pending (0/1) | Card Developer (1) |
-| 13 | **Leads & Tiket Aset Baru** | 6 | ✅ Reported (2/6) | Tiket Aset Baru (3) — ketiganya dihapus dari Huly 25 Nov (BSN_I-182, BSN_I-183, BSN_I-184), Leads Aset Baru (3) — BSN_I-185, BSN_I-186 (BSN_I-187 dihapus dari Huly 25 Nov) |
+| 13 | **Leads & Tiket Aset Baru** | 10 | 🔄 Reported (2/10) | Tiket Aset Baru (5 — BSN_I-182, BSN_I-183, BSN_I-184 dihapus 25 Nov; 2 temuan baru 4 Des pending Huly 404), Leads Aset Baru (5 — BSN_I-185, BSN_I-186; BSN_I-187 dihapus 25 Nov; 2 temuan baru 4 Des pending Huly 404) |
 | 14 | **Aset Saya (Developer)** | 13 | 🔄 Reported (3/13) | Pengajuan Aset Baru (8 — HULY-144 dihapus dari Huly 2 Des), List Aset Saya (2 — HULY-146 sudah diinput ke Huly; 1 temuan baru 3 Des pending Huly 404), Detail Aset (2 — HULY-147 sudah diinput ke Huly; HULY-154 dihapus dari Huly 2 Des, simpan draf), Master Hierarki Aset (1 — HULY-155 sudah diinput ke Huly) |
 | 15 | **Bandingkan (External)** | 2 | ✅ Reported (2/2) | Bandingkan Aset (2 — HULY-149, HULY-157 sudah diinput ke Huly, parent HULY-11) |
 | 16 | **Dashboard** | 5 | ✅ Reported (5/5) | Dashboard Aset Baru (5 — BSN_I-220 s.d. BSN_I-224 sudah diinput ke Huly, parent BSN_I-27) |
-| **Total** | | **108** | **32 Reported / 76 Pending** | |
+| **Total** | | **113** | **32 Reported / 81 Pending** | |
 
 ---
 
@@ -75,7 +75,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | Status | Total | Rincian Issue |
 |--------|:-----:|---------------|
 | 🟢 **Done** | 3 | • `Internal/User Management/User/01`: Dropdown Kantor pada Form Tambah User Kosong<br>• `Internal/Stock Management/Approval Aset Baru/01`: Value pada Kolom Spesifikasi Unit dan Jumlah Unit Belum Tampil (`BSN_I-171`)<br>• `Internal/Stock Management/Approval Aset Baru/03`: File Bukti pada Approval Pengurangan Unit Tidak Bisa Dibuka (`BSN_I-174`) |
-| 🔴 **Open** | 100 | 54 Issue Internal, 33 Issue External, 13 Issue Developer |
+| 🔴 **Open** | 105 | 58 Issue Internal, 34 Issue External, 13 Issue Developer |
 | 🟡 **Catatan / Klarifikasi** | 2 | • `External/Authentication/Register Nasabah/03`: Validasi Kata Sandi Breached Muncul di Akhir<br>• `External/Authentication/Login/05`: Label Banner Login External Tertulis Sistem Portal Internal |
 | 🔄 **Re-Open** | 3 | • `External/Aset Baru/Card Aset/01`: Informasi Developer & Harga Coret Belum Sesuai<br>• `External/Aset Baru/Filter Pencarian/01`: Filter Jenis Properti Belum Berfungsi<br>• `External/Daftar Developer/Card Developer/01`: Logo, Segmen, dan Jumlah Aset Belum Sesuai |
 
@@ -417,10 +417,8 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Bukti Retest (Done)**:
 >   * -
 > * **Catatan Retest**:
->   * -
+>   * Retest 3 Des 2026: Nilai Tiket VoA kini sudah tampil & bertambah saat Booked (bukan Rp0 lagi), namun kolom Nomor Tiket masih memakai ID Lead (ENT-...) dan persentase MoM VoA salah (dilanjutkan di `Tiket Aset Baru / 05`).
 <br>
-
-### 🐞 [BUG] | Simulasi DP dan Angsuran pada Drawer Leads Tidak Sesuai Harga Aset (BSN_I-185)
 
 > * **Menu**: Stock Management → Leads Aset Baru
 > * **Status**: Open
@@ -432,7 +430,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Bukti Retest (Done)**:
 >   * -
 > * **Catatan Retest**:
->   * -
+>   * Retest 3 Des 2026: Masih gagal — drawer Leads untuk aset BSNS-10004 (Rp750jt) tetap menampilkan DP Rp85.000.000 dan angsuran Rp6.380.000/bln.
 <br>
 
 ### 🐞 [BUG] | Card Perlu Tindak Lanjut Tidak Berubah setelah Tindak Lanjut Disimpan (BSN_I-186)
@@ -447,7 +445,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Bukti Retest (Done)**:
 >   * -
 > * **Catatan Retest**:
->   * -
+>   * Retest 3 Des 2026: Jumlah global pada card Perlu Tindak Lanjut kini ikut berubah mengikuti tindak lanjut (10 → 9), namun tetap menampilkan angka global (9) saat filter Primary Main menyaring tabel ke 2 baris.
 <br>
 
 ### 🐞 [BUG] | Sorting pada Tabel Leads Hanya Berfungsi di 2 Kolom
@@ -460,6 +458,71 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Actual**: Sorting hanya ada di kolom ID Pesanan dan Kode Asset; tiga kolom lain tidak memiliki kontrol sorting
 > * **Evidence Awal**:
 >   * Sorting Terbatas: evidence_06_sorting-terbatas_redbox.png (file lokal di folder issue `Internal/Stock Management/Leads Aset Baru/03`, drag & drop ke Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * Retest 3 Des 2026: Masih sama — hanya kolom ID Pesanan dan Kode Asset yang bisa sortir (`NO`, `Peminat`, `Waktu Peminatan`, `Status Lead` tidak berfungsi).
+<br>
+
+### 🐞 [BUG] | Opsi Batal atau Tidak Memenuhi di Tindak Lanjut Tetap Membentuk Tiket Baru
+
+> * **Menu**: Stock Management → Leads Aset Baru
+> * **Status**: Open
+> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 3–4 Des 2026)
+> * **Overview**: (1) Setelah Lead (#ENT-01m8-3641) ditindaklanjuti memilih Batal / Tidak Memenuhi lalu disimpan, header drawer justru menampilkan Sudah Ditindaklanjuti dan Tervalidasi BSN beserta #TKT-2024-0891; (2) Jumlah pada tab Terverifikasi naik (2), bukan masuk ke tab Batal; (3) Data tabel ikut terverifikasi & tertimpa nama peminat baru; (4) Muncul tombol Lihat di Tiket Leads karena tiket aktif ikut terbentuk. Harusnya: Memilih Batal / Tidak Memenuhi memindahkan Lead ke Batal tanpa membuat tiket baru.
+> * **Expected**: Lead berpindah ke tab/status Batal tanpa naik ke Terverifikasi dan tanpa membentuk tiket baru di Ticket Aset Baru
+> * **Actual**: Tab Terverifikasi bertambah, header drawer bertuliskan Tervalidasi BSN, dan tiket aktif baru tetap terbentuk di Ticket Aset Baru
+> * **Evidence Awal**:
+>   * Opsi Batal Jadi Terverifikasi (`04`): `evidence_01_leads_batal_jadi_terverifikasi_redbox.png` (file lokal di folder issue `Internal/Stock Management/Leads Aset Baru/04 - Opsi Batal atau Tidak Memenuhi Tetap Naik ke Terverifikasi dan Membentuk Tiket`, siap upload inline Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
+### 🐞 [BUG] | Input Peminat Checkout Menimpa Data Lama dan Ubah PIC Gagal Tersimpan
+
+> * **Menu**: Stock Management → Leads Aset Baru
+> * **Status**: Open
+> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 3–4 Des 2026)
+> * **Overview**: (1–2) Mengisi nama peminat baru saat pengajuan pada akun nasabah yang sama menimpa seluruh nama, nomor WhatsApp, dan alamat pada riwayat Lead lama (#ENT-01m8-4967); (3) Drawer Leads tetap memakai DP contoh Rp85.000.000, serta ubah PIC ke Terasrumah Admin kembali ke User BSN setelah muat ulang; (4–5) Filter Primary Main (2 data) tetap bertuliskan Menampilkan 10 dari 2 total leads dan 4 kolom tabel belum bisa sortir. Harusnya: Data peminat tersimpan per transaksi, Ubah PIC tersimpan permanen, pagination akurat, dan seluruh kolom utama dapat disortir.
+> * **Expected**: Biodata peminat terpisah per transaksi, Ubah PIC tersimpan sebagai Terasrumah Admin, pagination tampil 2 dari 2 total leads, dan semua kolom utama bisa sortir
+> * **Actual**: Riwayat peminat lama tertimpa pengajuan baru, PIC tetap User BSN setelah muat ulang, pagination tertulis Menampilkan 10 dari 2 total leads, dan 4 kolom belum sortir
+> * **Evidence Awal**:
+>   * Leads Tertimpa & Drawer (`05`): `evidence_01_leads_overwrite_drawer_redbox.png` (file lokal di folder issue `Internal/Stock Management/Leads Aset Baru/05 - Input Peminat Checkout Menimpa Data Lama dan Ubah PIC Gagal Tersimpan`, siap upload inline Huly)
+>   * Pagination & Header Kolom (`05`): `evidence_02_leads_pagination_filter_redbox.png` (file lokal di folder issue `Internal/Stock Management/Leads Aset Baru/05 - Input Peminat Checkout Menimpa Data Lama dan Ubah PIC Gagal Tersimpan`, siap upload inline Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
+### 🐞 [BUG] | Judul Transaksi Memakai AUTO-QA, Nama Pemohon Beda, dan Checklist Berkas Tanpa Aksi
+
+> * **Menu**: Stock Management → Tiket Aset Baru
+> * **Status**: Open
+> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 3–4 Des 2026)
+> * **Overview**: (1) Setelah Lead nasabah (Rama Aditya Pratama) menjadi tiket (#ENT-01m8-4967), judul detail tiket memakai [AUTO-QA] Test Peminatan; (2) Data Pemohon KTP menampilkan Dewi Kartika Sari dari pengajuan lain; (3) Checklist Berkas Awal hanya tampil 0 dari 1 Siap (Pending) tanpa berkas nasabah dan tanpa tombol verifikasi; (4) PIC ASET BSN menampilkan sub-label PIC Tiket "-". Harusnya: Judul dan Data Pemohon sesuai pemohon asli, berkas nasabah lengkap dengan aksi verifikasi, dan PIC Tiket terisi.
+> * **Expected**: Judul tiket dan Data Pemohon cocok dengan pemohon asli, berkas nasabah tampil dengan tombol verifikasi, dan PIC Tiket terisi sesuai penanggung jawab
+> * **Actual**: Judul tiket tampil [AUTO-QA] Test Peminatan, Data Pemohon tampil Dewi Kartika Sari, Checklist hanya 1 file Pending tanpa tombol aksi, dan PIC Tiket "-"
+> * **Evidence Awal**:
+>   * Detail Tiket Nama & Checklist (`04`): `evidence_01_tiket_nama_checklist_redbox.png` (file lokal di folder issue `Internal/Stock Management/Tiket Aset Baru/04 - Judul Transaksi Memakai AUTO-QA, Nama Pemohon Beda, dan Checklist Berkas Tanpa Aksi`, siap upload inline Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
+### 🐞 [BUG] | Perpindahan Card Board Kembali Setelah Reload dan Hitungan Persentase VoA Salah
+
+> * **Menu**: Stock Management → Tiket Aset Baru
+> * **Status**: Open
+> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 3–4 Des 2026)
+> * **Overview**: (1) Card Nilai Tiket VoA Desember 2026 (Rp.1.800.000.000 vs November Rp.8.740.000.000) menulis persentase -17,08% (seharusnya -79,41%); (2) Tombol tambah tiket berlabel + Create Leads mengarah ke Buat Tiket Aset Baru (syarat 0/11 berkas vs 0/10 di External); (3) Avatar PIC card Board rusak dan hasil pindah card via geser kembali ke kolom asal setelah dimuat ulang. Harusnya: Persentase VoA akurat, label tombol sesuai, avatar tampil normal, dan drag-and-drop Board tersimpan permanen.
+> * **Expected**: Persentase VoA -79,41%, label tombol Create Tiket, avatar PIC tampil normal, dan posisi card Board tersimpan setelah reload
+> * **Actual**: Persentase VoA tampil -17,08%, tombol berlabel + Create Leads, avatar broken image, dan posisi card Board kembali ke kolom asal setelah reload
+> * **Evidence Awal**:
+>   * VoA, Create Leads & Avatar Board (`05`): `evidence_01_tiket_board_voa_create_leads_redbox.png` (file lokal di folder issue `Internal/Stock Management/Tiket Aset Baru/05 - Perpindahan Card Board Kembali Setelah Reload dan Hitungan Persentase VoA Salah`, siap upload inline Huly)
 > * **Bukti Retest (Done)**:
 >   * -
 > * **Catatan Retest**:
@@ -1601,6 +1664,24 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Actual**: (1) Kelima filter status tetap (0) meski saat diklik muncul 3 card; (2) Card #ENT-01m8-6606 tampil DP Minimal Rp 6.000.000
 > * **Evidence Awal**:
 >   * List Daftar Peminatan: `evidence_01_daftar_peminatan_list_redbox.png` (inline Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * Retest 3 Des 2026: Masih gagal — kelima filter status tetap (0) kecuali saat status Pesanan Diproses (1), dan DP Minimal card masih 5% (Rp 37,5jt untuk aset Rp 750jt).
+<br>
+
+### 🐞 [BUG] | Status Card Nasabah Menggabungkan Empat Tahap dan Samakan Ditolak Jadi Cancel
+
+> * **Menu**: User Profile (External) → Daftar Peminatan
+> * **Status**: Open
+> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 3–4 Des 2026 — Parent: HULY-41, Linked: HULY-151)
+> * **Overview**: (1) Kelima filter status tetap (0) meski ada 11 data, dan card daftar menyatukan tahap Melengkapi Berkas, Disetujui, serta Akad sebagai Diproses; (2) Transaksi Ditolak (#ENT-01m8-8288) dan Batal (#ENT-01m8-2683) sama-sama tampil sebagai Cancel — Pembatalan Disetujui (Batal) dengan Refund 100% Selesai; (3) Saat transaksi sudah Booked (#ENT-01m8-4967), DOKUMEN RESMI masih tertulis SP3K Belum Diterbitkan dan memakai data KYC contoh; (4) Detail tiket Ditolak (#ENT-01m8-3641) memakai badge Dibatalkan, alasan template KOL > 2, Plafon Diajukan Rp 750.000.000 (bukan 675jt), dan CIF contoh. Harusnya: Tahap, SP3K, plafon, serta alasan penolakan atau pembatalan di nasabah tampil akurat sesuai status Internal.
+> * **Expected**: Tahapan card daftar, status Ditolak vs Cancel, dokumen SP3K saat Booked, plafon Rp 675.000.000, dan alasan penolakan sinkron dengan data Internal
+> * **Actual**: Empat tahap disatukan jadi Diproses, Ditolak disamakan dengan Cancel + Refund 100%, SP3K Belum Diterbitkan saat Booked, dan detail Ditolak tampilkan alasan template KOL > 2 serta plafon Rp 750.000.000
+> * **Evidence Awal**:
+>   * List External Filter & Cancel (`02`): `evidence_01_external_list_filter_cancel_redbox.png` (file lokal di folder issue `External/User Profile/Daftar Peminatan/02 - Status Card Nasabah Menggabungkan Empat Tahap dan Samakan Ditolak Jadi Cancel`, siap upload inline Huly)
+>   * Detail Booked SP3K Belum Terbit (`02`): `evidence_02_external_booked_sp3k_belum_redbox.png` (file lokal di folder issue `External/User Profile/Daftar Peminatan/02 - Status Card Nasabah Menggabungkan Empat Tahap dan Samakan Ditolak Jadi Cancel`, siap upload inline Huly)
+>   * Detail Ditolak Alasan Template (`02`): `evidence_03_external_ditolak_alasan_palsu_redbox.png` (file lokal di folder issue `External/User Profile/Daftar Peminatan/02 - Status Card Nasabah Menggabungkan Empat Tahap dan Samakan Ditolak Jadi Cancel`, siap upload inline Huly)
 > * **Bukti Retest (Done)**:
 >   * -
 > * **Catatan Retest**:

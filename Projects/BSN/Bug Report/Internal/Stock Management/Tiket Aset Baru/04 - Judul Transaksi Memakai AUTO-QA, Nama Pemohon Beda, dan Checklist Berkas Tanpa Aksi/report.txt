@@ -1,0 +1,44 @@
+🐞 [BUG] | Judul Transaksi Memakai AUTO-QA, Nama Pemohon Beda, dan Checklist Berkas Tanpa Aksi
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Tiket`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> 1. Setelah Lead pengajuan nasabah (**Rama Aditya Pratama**) berubah menjadi tiket (`#ENT-01m8-4967`), judul transaksi di bagian atas detail tiket justru menampilkan teks **[AUTO-QA] Test Peminatan**.
+> 2. Bagian **Data Pemohon & Validasi Domisili** menampilkan nama **Dewi Kartika Sari** yang berasal dari input pengajuan berikutnya, bukan pemohon asli.
+> 3. Panel **Checklist Berkas Awal** hanya menampilkan **0 dari 1 Siap** (`tindak_lanjut_pendukung.pdf` berstatus **Pending**) tanpa dokumen persyaratan dari nasabah dan tanpa tombol verifikasi, sementara tombol lanjut tahap tetap aktif.
+> 4. Bagian **PIC ASET BSN** menampilkan sub-label **PIC Tiket** dengan tanda strip (**-**).
+> Harusnya: Judul tiket dan **Data Pemohon** sesuai dengan pengajuan asli nasabah, daftar berkas nasabah tampil lengkap beserta tombol verifikasi, dan **PIC Tiket** terisi sesuai peran/penanggung jawab.
+
+* **Impact:** Tim pemroses tiket kesulitan mencocokkan pemilik transaksi asli dan tidak bisa memverifikasi kelengkapan berkas secara langsung di detail tiket.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Ajukan peminatan properti **BSNS-10004** lewat Portal External atas nama **Rama Aditya Pratama**, lalu proses Lead `#ENT-01m8-4967` dengan memilih **Hot Lead**.
+2. Buka menu **Customer Management** → **Ticket Aset Baru**, lalu masuk ke halaman detail tiket `ENT-01m8-4967`.
+3. Periksa judul utama tiket di bagian atas serta nama lengkap pada bagian **Data Pemohon & Validasi Domisili**.
+4. Amati daftar dokumen pada panel **Checklist Berkas Awal** serta keterangan pada panel **PIC ASET BSN**.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Judul tiket dan **Data Pemohon** menampilkan identitas asli transaksi, berkas nasabah termuat dengan tombol verifikasi, dan keterangan **PIC Tiket** terisi. |
+| **Actual** | Judul tiket tertulis **[AUTO-QA] Test Peminatan**, **Data Pemohon** tampil **Dewi Kartika Sari**, **Checklist Berkas Awal** hanya 1 file **Pending** tanpa tombol aksi, dan **PIC Tiket** tampil **-**. |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome (Desktop 1920x1080) |
+| **User Role** | Admin Internal (Superadmin) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).
