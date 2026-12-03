@@ -52,7 +52,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 1 | **Authentication** | 4 | ⏳ Pending (0/4) | Logout (2), Login (1), Lupa Kata Sandi (1) |
 | 2 | **User Management** | 9 | ⏳ Pending (0/9) | Role (4), User (2), User Block (2), User External (1) |
 | 3 | **Office Management** | 3 | ⏳ Pending (0/3) | Office Type (3) |
-| 4 | **Developer** | 3 | ⏳ Pending (0/3) | List Developer (3) |
+| 4 | **Developer** | 4 | 🔄 Reported (1/4) | List Developer (4 — BSN_I-202 sudah diinput ke Huly, parent BSN_I-7) |
 | 5 | **Media & Information** | 3 | ⏳ Pending (0/3) | FAQ (1), Article (1), Banner Setting (1) |
 | 6 | **Authentication (External)** | 19 | ✅ Reported (3/19) | Register Nasabah (8), Login (8), Lupa Kata Sandi (2), Logout (1) — 3 issue Register Nasabah diinput ke Huly: HULY-121, HULY-123, HULY-124 (parent HULY-35) |
 | 7 | **Beranda (External)** | 2 | ⏳ Pending (0/2) | Header (2) |
@@ -64,7 +64,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 13 | **Leads & Tiket Aset Baru** | 6 | ✅ Reported (2/6) | Tiket Aset Baru (3) — ketiganya dihapus dari Huly 25 Nov (BSN_I-182, BSN_I-183, BSN_I-184), Leads Aset Baru (3) — BSN_I-185, BSN_I-186 (BSN_I-187 dihapus dari Huly 25 Nov) |
 | 14 | **Aset Saya (Developer)** | 12 | 🔄 Reported (3/12) | Pengajuan Aset Baru (8 — HULY-144 dihapus dari Huly 2 Des), List Aset Saya (1 — HULY-146 sudah diinput ke Huly), Detail Aset (2 — HULY-147 sudah diinput ke Huly; HULY-154 dihapus dari Huly 2 Des, simpan draf), Master Hierarki Aset (1 — HULY-155 sudah diinput ke Huly) |
 | 15 | **Bandingkan (External)** | 1 | ✅ Reported (1/1) | Bandingkan Aset (1 — HULY-149 sudah diinput ke Huly, parent HULY-11) |
-| **Total** | | **90** | **19 Reported / 71 Pending** | |
+| **Total** | | **91** | **20 Reported / 71 Pending** | |
 
 ---
 
@@ -73,7 +73,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | Status | Total | Rincian Issue |
 |--------|:-----:|---------------|
 | 🟢 **Done** | 3 | • `Internal/User Management/User/01`: Dropdown Kantor pada Form Tambah User Kosong<br>• `Internal/Stock Management/Approval Aset Baru/01`: Value pada Kolom Spesifikasi Unit dan Jumlah Unit Belum Tampil (`BSN_I-171`)<br>• `Internal/Stock Management/Approval Aset Baru/03`: File Bukti pada Approval Pengurangan Unit Tidak Bisa Dibuka (`BSN_I-174`) |
-| 🔴 **Open** | 82 | 40 Issue Internal, 30 Issue External, 12 Issue Developer |
+| 🔴 **Open** | 83 | 41 Issue Internal, 30 Issue External, 12 Issue Developer |
 | 🟡 **Catatan / Klarifikasi** | 2 | • `External/Authentication/Register Nasabah/03`: Validasi Kata Sandi Breached Muncul di Akhir<br>• `External/Authentication/Login/05`: Label Banner Login External Tertulis Sistem Portal Internal |
 | 🔄 **Re-Open** | 3 | • `External/Aset Baru/Card Aset/01`: Informasi Developer & Harga Coret Belum Sesuai<br>• `External/Aset Baru/Filter Pencarian/01`: Filter Jenis Properti Belum Berfungsi<br>• `External/Daftar Developer/Card Developer/01`: Logo, Segmen, dan Jumlah Aset Belum Sesuai |
 
@@ -1497,6 +1497,22 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Actual**: Card Unit Fisik Terdaftar selalu menampilkan 0 Unit Fisik (0 Publish • 0 Siap • 0 Draft) meski unit dan stok sudah tercatat
 > * **Evidence Awal**:
 >   * Card Unit Fisik Terdaftar: `evidence_01_hierarki_card_unit_nol_redbox.png` (inline Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
+### 🐞 [BUG] | Dropdown Kantor Cabang Pengampu pada Form Tambah Developer Hanya Menampilkan Menara BTN
+
+> * **Menu**: Developer → List Developer → Create Developer
+> * **Status**: Open
+> * **Huly**: BSN_I-202 (sudah diinput ke Huly — parent BSN_I-7)
+> * **Overview**: Pada form Tambah Developer, pilihan pada dropdown Kantor Cabang BSN Pengampu (Supervisi) hanya menampilkan "Menara BTN" saja, padahal di menu Offices terdapat 35 kantor cabang terdaftar. Harusnya: Dropdown Kantor Cabang BSN Pengampu (Supervisi) menampilkan seluruh kantor cabang BSN yang terdaftar.
+> * **Expected**: Dropdown Kantor Cabang BSN Pengampu (Supervisi) menampilkan seluruh daftar kantor cabang terdaftar (35 kantor)
+> * **Actual**: Dropdown Kantor Cabang BSN Pengampu (Supervisi) hanya menampilkan satu pilihan, yaitu "Menara BTN"
+> * **Evidence Awal**:
+>   * Dropdown Kantor Cabang Pengampu: `evidence_01_dropdown_kantor_pengampu_redbox.png` (inline Huly)
 > * **Bukti Retest (Done)**:
 >   * -
 > * **Catatan Retest**:

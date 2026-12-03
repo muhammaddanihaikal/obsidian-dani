@@ -1,0 +1,42 @@
+🐞 [BUG] | Dropdown Kantor Cabang Pengampu pada Form Tambah Developer Hanya Menampilkan Menara BTN
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Developer`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> Pada form Tambah Developer, pilihan pada dropdown Kantor Cabang BSN Pengampu (Supervisi) hanya menampilkan "Menara BTN" saja, padahal di menu Offices terdapat 35 kantor cabang terdaftar.
+> Harusnya: Dropdown Kantor Cabang BSN Pengampu (Supervisi) menampilkan seluruh kantor cabang BSN yang terdaftar.
+
+* **Impact:** Admin tidak dapat memilih kantor cabang pengampu selain Menara BTN saat mendaftarkan developer baru.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Login ke Portal Internal sebagai Admin (Superadmin).
+2. Buka menu **Developer** → **List Developer**, lalu klik tombol **Create Developer**.
+3. Klik dropdown **Kantor Cabang BSN Pengampu (Supervisi)** pada bagian **1. Integrasi Core Banking Syariah**.
+4. Amati daftar pilihan kantor cabang yang muncul.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Dropdown Kantor Cabang BSN Pengampu (Supervisi) menampilkan seluruh daftar kantor cabang terdaftar (35 kantor). |
+| **Actual** | Dropdown Kantor Cabang BSN Pengampu (Supervisi) hanya menampilkan satu pilihan, yaitu "Menara BTN". |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome |
+| **User Role** | Admin Internal (Superadmin) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+Uncaught TypeError: Cannot read properties of undefined (reading 'id')
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).
