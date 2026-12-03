@@ -31,51 +31,145 @@
 
 ---
 
-## 2. Daftar Ringkas Status Fitur (Hari Ini)
+## 2. Daftar Ringkas Status Fitur per Menu (Hari Ini)
 
 ### Internal
+
+#### Dashboard → Dashboard Aset Baru
+**Sudah bisa:**
+* Sync dashboard & update waktu terakhir ✓
+* Perbesar peta, marker wilayah, & peringkat provinsi ✓
+* Filter global (provinsi, kantor, & periode) ✓
+* Kartu staging tiket & tombol **Lihat Tiket** ✓
+* Grafik portofolio & distribusi tipe properti ✓
+
+**Belum:**
+* Total Pipeline Aktif salah hitung — [BSN_I-220](https://project.zegenbox.com/workbench/bsnlelang/tracker/BSN_I-220)
+* Kolom tabel Entitas Developer ganda & geser — [BSN_I-221](https://project.zegenbox.com/workbench/bsnlelang/tracker/BSN_I-221)
+* Card Mitra Pengembang PKS Aktif tidak sinkron — [BSN_I-222](https://project.zegenbox.com/workbench/bsnlelang/tracker/BSN_I-222)
+* Card Total Plafond Aset Terdaftar salah sumber nilai — [BSN_I-223](https://project.zegenbox.com/workbench/bsnlelang/tracker/BSN_I-223)
+* Nilai akumulasi grafik portofolio selalu nol — [BSN_I-224](https://project.zegenbox.com/workbench/bsnlelang/tracker/BSN_I-224)
+
+#### Developer → List Developer
+**Sudah bisa:**
 * Tambah developer internal ✓
 * Tambah proyek ✓
 * Tambah cluster ✓
 * Tambah tipe ✓
-* Approve & reject pendaftaran developer ✓
-* Buat, edit draf, & ajukan aset baru ✓
-* Approve, reject, publish, & unpublish aset ✓
-* Filter developer, klaster, tab disetujui, & reset di Aset Baru / Approval ✓
-* Proses tiket peminatan nasabah sampai Booked ✓
-* Preview PDF & setujui pengurangan unit terjual ✓
-* Sync dashboard, perbesar peta, filter global, & grafik tipe properti ✓
-* Dropdown kantor cabang pengampu tambah developer — [BSN_I-205](https://project.zegenbox.com/workbench/bsnlelang/tracker/BSN_I-205)
-* Card closing akad di Dashboard Developer — [BSN_I-207](https://project.zegenbox.com/workbench/bsnlelang/tracker/BSN_I-207)
-* Filter segmen & kantor wilayah di List Developer — [BSN_I-208](https://project.zegenbox.com/workbench/bsnlelang/tracker/BSN_I-208)
-* Kolom LT/LB di Approval Aset Baru — [BSN_I-212](https://project.zegenbox.com/workbench/bsnlelang/tracker/BSN_I-212)
-* Info wilayah & segmen developer di form input aset — [BSN_I-218](https://project.zegenbox.com/workbench/bsnlelang/tracker/BSN_I-218)
-* Label segmen tabel Aset Baru — [BSN_I-219](https://project.zegenbox.com/workbench/bsnlelang/tracker/BSN_I-219)
-* Card Total Pipeline Aktif Dashboard Aset Baru — [BSN_I-220](https://project.zegenbox.com/workbench/bsnlelang/tracker/BSN_I-220)
-* Kolom tabel Entitas Developer & Total Rekonsiliasi — [BSN_I-221](https://project.zegenbox.com/workbench/bsnlelang/tracker/BSN_I-221)
-* Card Mitra Pengembang PKS Aktif — [BSN_I-222](https://project.zegenbox.com/workbench/bsnlelang/tracker/BSN_I-222)
-* Card Total Plafond Aset Terdaftar — [BSN_I-223](https://project.zegenbox.com/workbench/bsnlelang/tracker/BSN_I-223)
-* Nilai akumulasi grafik portofolio — [BSN_I-224](https://project.zegenbox.com/workbench/bsnlelang/tracker/BSN_I-224)
-* Sinkronisasi stok tabel daftar & proyeksi sisa stok setelah Booked — Pending Huly (Internal Aset Baru/14)
-* Nonaktif otomatis status publish & masuk Sold out Aset saat stok 0 — Pending Huly (Internal Aset Baru/15)
-* Tolak pengurangan unit & stok sisa riwayat tetap — Pending Huly (Internal Approval Aset Baru/05)
 
-### External (Nasabah & Developer)
-* Daftar developer via External & sinkronisasi Approve/Reject di profil ✓
-* Live publish & unpublish aset muncul/hilang di katalog External ✓
-* Katalog, search, & filter bebas Aset Lelang ✓
+**Belum:**
+* Dropdown kantor cabang pengampu tambah developer hanya **Menara BTN** — [BSN_I-205](https://project.zegenbox.com/workbench/bsnlelang/tracker/BSN_I-205)
+* Filter segmen & kantor wilayah — [BSN_I-208](https://project.zegenbox.com/workbench/bsnlelang/tracker/BSN_I-208)
+
+#### Developer → Approval Developer
+**Sudah bisa:**
+* Approve pendaftaran developer external ✓
+* Reject pendaftaran developer external ✓
+
+#### Developer → Dashboard Developer
+**Sudah bisa:**
+* Ringkasan proyek & klaster aktif ✓
+
+**Belum:**
+* Card Realisasi Akad Pembiayaan tampil 0 closing akad — [BSN_I-207](https://project.zegenbox.com/workbench/bsnlelang/tracker/BSN_I-207)
+
+#### Stock Management → Aset Baru
+**Sudah bisa:**
+* Buat, edit draf, & ajukan aset baru ✓
+* Publish & unpublish aset ke External ✓
+* Filter developer, klaster, & reset ✓
+* Pengajuan & setujui pengurangan unit manual ✓
+
+**Belum:**
+* Info wilayah & segmen developer strip di form input — [BSN_I-218](https://project.zegenbox.com/workbench/bsnlelang/tracker/BSN_I-218)
+* Label segmen tampil boolean mentah — [BSN_I-219](https://project.zegenbox.com/workbench/bsnlelang/tracker/BSN_I-219)
+* Sorting tabel Aset Baru & Approval — [BSN_I-170](https://project.zegenbox.com/workbench/bsnlelang/tracker/BSN_I-170)
+* Simpan draf saat stok 0 masih lolos — [BSN_I-172](https://project.zegenbox.com/workbench/bsnlelang/tracker/BSN_I-172)
+* Stok tabel daftar & proyeksi sisa stok tidak berkurang setelah **Booked** — Pending Huly (draf Internal Aset Baru 14)
+* Status publish tetap aktif saat stok 0 — Pending Huly (draf Internal Aset Baru 15)
+
+#### Stock Management → Approval Aset Baru
+**Sudah bisa:**
+* Approve & reject pengajuan aset baru ✓
+* Filter tab **Disetujui** & reset ✓
+* Preview PDF & setujui pengurangan unit terjual ✓
+
+**Belum:**
+* Kolom LT/LB tampil strip pada pengajuan baru — [BSN_I-212](https://project.zegenbox.com/workbench/bsnlelang/tracker/BSN_I-212)
+* Aksi tolak pengurangan unit gagal simpan & stok sisa riwayat berubah — Pending Huly (draf Internal Approval Aset Baru 05)
+
+#### Stock Management → Sold out Aset
+**Belum:**
+* Aset baru stok 0 tidak masuk ke daftar **Sold out Aset** — Pending Huly (draf Internal Aset Baru 15)
+
+#### Customer Management → Leads & Tiket Aset Baru
+**Sudah bisa:**
+* Terima pengajuan peminatan nasabah di **Leads Aset Baru** ✓
+* Proses tiket peminatan nasabah sampai **Booked** ✓
+
+---
+
+### External (Nasabah)
+
+#### Daftar Developer
+**Sudah bisa:**
+* Daftar sebagai developer via External ✓
+
+#### Aset Baru → Katalog & Card Aset
+**Sudah bisa:**
+* Katalog, search, & filter Aset Baru bebas Aset Lelang ✓
+* Live muncul/hilang saat Publish & Unpublish ✓
 * Filter jenis properti, lokasi, developer, kamar, sorting, & paginasi ✓
-* Favorit (tambah & hapus) ✓
-* Bandingkan maksimal 4 aset ✓
-* Pengurangan unit dari Developer & update badge `SISA X UNIT` di External ✓
-* Form pengajuan peminatan nasabah & masuk ke Internal ✓
-* Sinkronisasi unit belum publish tidak tayang di External — [HULY-109](https://project.zegenbox.com/workbench/bsnlelang/tracker/HULY-109)
+* Update badge **SISA X UNIT** otomatis saat stok berkurang ✓
+
+**Belum:**
+* Unit belum publish masih tayang di katalog — [HULY-109](https://project.zegenbox.com/workbench/bsnlelang/tracker/HULY-109)
 * Harga coret & badge hemat di Card Katalog — [HULY-76](https://project.zegenbox.com/workbench/bsnlelang/tracker/HULY-76)
-* Kelengkapan data Detail Aset (Listrik, Arah Hadap, Info Developer, Fasilitas) — [HULY-139](https://project.zegenbox.com/workbench/bsnlelang/tracker/HULY-139)
-* Search nama developer & validasi rentang harga Min > Max — Draf lokal *(eks HULY-152)*
-* Hitung Simulasi Pembiayaan — [HULY-33](https://project.zegenbox.com/workbench/bsnlelang/tracker/HULY-33)
-* Counter tab & minimal DP Daftar Peminatan — [HULY-41](https://project.zegenbox.com/workbench/bsnlelang/tracker/HULY-41)
-* Tombol Tambah Aset di halaman Bandingkan — [HULY-157](https://project.zegenbox.com/workbench/bsnlelang/tracker/HULY-157)
-* Penanda stok habis & nonaktif peminatan saat stok 0 — [HULY-156](https://project.zegenbox.com/workbench/bsnlelang/tracker/HULY-156)
-* Tampilan kolom Stok Unit di Detail Aset & status Ready Stock stok 0 — Pending Huly (External Detail Aset/04)
-* Form pengurangan di Draft, filter tab Publish, & counter Leads Dashboard (Developer) — Pending Huly (Developer List Aset Saya/02)
+* Search nama developer & validasi harga Min > Max — Draf lokal (eks HULY-152)
+* Card stok 0 tanpa penanda habis & tombol peminatan tetap aktif — [HULY-156](https://project.zegenbox.com/workbench/bsnlelang/tracker/HULY-156)
+
+#### Aset Baru → Detail Aset & Form Peminatan
+**Sudah bisa:**
+* Peta lokasi & daftar **Unit Properti Baru Serupa** bebas lelang ✓
+* Form pengajuan peminatan nasabah & kirim ke Internal ✓
+
+**Belum:**
+* Daya Listrik, Arah Hadap, Info Developer, & label Fasilitas — [HULY-139](https://project.zegenbox.com/workbench/bsnlelang/tracker/HULY-139)
+* Kolom Stok Unit tampil strip & **READY STOCK** tetap muncul saat stok 0 — Pending Huly (draf External Detail Aset 04)
+
+#### Simulasi Pembiayaan
+**Belum:**
+* Hitung simulasi pembiayaan (hasil selalu statis) — [HULY-33](https://project.zegenbox.com/workbench/bsnlelang/tracker/HULY-33)
+
+#### Bandingkan → Bandingkan Aset
+**Sudah bisa:**
+* Bandingkan maksimal 4 aset ✓
+* Tampilan kamar tidur, kamar mandi, & status subsidi ✓
+
+**Belum:**
+* Tombol **Tambah Aset** mengarah ke katalog campuran Aset Lelang — [HULY-157](https://project.zegenbox.com/workbench/bsnlelang/tracker/HULY-157)
+
+#### User Profile
+**Sudah bisa:**
+* Tambah & hapus **Favorit** ✓
+* Sinkronisasi status Approve/Reject pendaftaran developer ✓
+
+**Belum:**
+* Counter tab status nol & minimal DP **Daftar Peminatan** salah — [HULY-151](https://project.zegenbox.com/workbench/bsnlelang/tracker/HULY-151) (parent [HULY-41](https://project.zegenbox.com/workbench/bsnlelang/tracker/HULY-41))
+
+---
+
+### External (Portal Developer)
+
+#### Dashboard Developer
+**Belum:**
+* Tombol ringkasan tetap tertulis **Lihat 0 Leads** — Pending Huly (draf Developer List Aset Saya 02)
+
+#### Aset Saya
+**Sudah bisa:**
+* Pengajuan pengurangan unit terjual & update sisa stok setelah disetujui ✓
+
+**Belum:**
+* Form pengurangan unit aktif di aset **Draft** — Pending Huly (draf Developer List Aset Saya 02)
+* Tab **Publish** memuat aset yang belum tayang — Pending Huly (draf Developer List Aset Saya 02)
+* Row Jalan Depan & fasilitas kamar di Detail Aset — [HULY-147](https://project.zegenbox.com/workbench/bsnlelang/tracker/HULY-147) & Draf lokal (eks HULY-154)
