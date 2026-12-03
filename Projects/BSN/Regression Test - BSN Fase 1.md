@@ -42,6 +42,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 31 | Bandingkan (External) | Bandingkan Aset | 🐞 Bug |
 | 32 | User Profile (External) | Daftar Peminatan | 🐞 Bug |
 | 33 | Aset Saya (Developer) | Master Hierarki Aset | 🐞 Bug |
+| 34 | Dashboard | Dashboard Aset Baru | 🐞 Bug |
 
 ---
 
@@ -64,7 +65,8 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 13 | **Leads & Tiket Aset Baru** | 6 | ✅ Reported (2/6) | Tiket Aset Baru (3) — ketiganya dihapus dari Huly 25 Nov (BSN_I-182, BSN_I-183, BSN_I-184), Leads Aset Baru (3) — BSN_I-185, BSN_I-186 (BSN_I-187 dihapus dari Huly 25 Nov) |
 | 14 | **Aset Saya (Developer)** | 12 | 🔄 Reported (3/12) | Pengajuan Aset Baru (8 — HULY-144 dihapus dari Huly 2 Des), List Aset Saya (1 — HULY-146 sudah diinput ke Huly), Detail Aset (2 — HULY-147 sudah diinput ke Huly; HULY-154 dihapus dari Huly 2 Des, simpan draf), Master Hierarki Aset (1 — HULY-155 sudah diinput ke Huly) |
 | 15 | **Bandingkan (External)** | 2 | ✅ Reported (2/2) | Bandingkan Aset (2 — HULY-149, HULY-157 sudah diinput ke Huly, parent HULY-11) |
-| **Total** | | **98** | **27 Reported / 71 Pending** | |
+| 16 | **Dashboard** | 5 | ✅ Reported (5/5) | Dashboard Aset Baru (5 — BSN_I-220 s.d. BSN_I-224 sudah diinput ke Huly, parent BSN_I-27) |
+| **Total** | | **103** | **32 Reported / 71 Pending** | |
 
 ---
 
@@ -73,7 +75,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | Status | Total | Rincian Issue |
 |--------|:-----:|---------------|
 | 🟢 **Done** | 3 | • `Internal/User Management/User/01`: Dropdown Kantor pada Form Tambah User Kosong<br>• `Internal/Stock Management/Approval Aset Baru/01`: Value pada Kolom Spesifikasi Unit dan Jumlah Unit Belum Tampil (`BSN_I-171`)<br>• `Internal/Stock Management/Approval Aset Baru/03`: File Bukti pada Approval Pengurangan Unit Tidak Bisa Dibuka (`BSN_I-174`) |
-| 🔴 **Open** | 90 | 46 Issue Internal, 32 Issue External, 12 Issue Developer |
+| 🔴 **Open** | 95 | 51 Issue Internal, 32 Issue External, 12 Issue Developer |
 | 🟡 **Catatan / Klarifikasi** | 2 | • `External/Authentication/Register Nasabah/03`: Validasi Kata Sandi Breached Muncul di Akhir<br>• `External/Authentication/Login/05`: Label Banner Login External Tertulis Sistem Portal Internal |
 | 🔄 **Re-Open** | 3 | • `External/Aset Baru/Card Aset/01`: Informasi Developer & Harga Coret Belum Sesuai<br>• `External/Aset Baru/Filter Pencarian/01`: Filter Jenis Properti Belum Berfungsi<br>• `External/Daftar Developer/Card Developer/01`: Logo, Segmen, dan Jumlah Aset Belum Sesuai |
 
@@ -1625,6 +1627,81 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Evidence Awal**:
 >   * Filter Segmen 0 Hasil: `evidence_01_filter_segmen_nol_redbox.png` (inline Huly)
 >   * Kolom Segmen Kosong & Filter Kantor Wilayah Hanya Menara BTN: `evidence_02_filter_kantor_wilayah_menara_btn_redbox.png` (inline Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+
+### 🐞 [BUG] | Total Pipeline Aktif Tidak Sesuai Jumlah Tiket di Card Tahapan
+
+> * **Menu**: Dashboard → Dashboard Aset Baru
+> * **Status**: Open
+> * **Huly**: BSN_I-220 (sudah diinput ke Huly — parent BSN_I-27)
+> * **Overview**: Angka Total Pipeline Aktif tertulis 7 Tiket • Rp 14,67 M, padahal jika dijumlahkan dari ketiga card tahapan aktif di bawahnya (Melengkapi Berkas 2 tiket, Proses 1 tiket, dan Booked 5 tiket) totalnya adalah 8 Tiket • Rp 14,79 M. Selisih ini muncul karena total aktif ikut dikurangi 1 tiket Cancel (Rp 0,12 M). Harusnya: Total Pipeline Aktif menjumlahkan seluruh tiket di tahapan aktif saja (8 Tiket • Rp 14,79 M) tanpa dikurangi tiket Cancel.
+> * **Expected**: Total Pipeline Aktif menampilkan hasil penjumlahan seluruh card tahapan aktif (8 Tiket • Rp 14,79 M) tanpa dikurangi tiket Cancel
+> * **Actual**: Total Pipeline Aktif menampilkan 7 Tiket • Rp 14,67 M karena ikut dikurangi 1 tiket Cancel (Rp 0,12 M)
+> * **Evidence Awal**:
+>   * Total Pipeline Aktif 7 Tiket: `evidence_01_total_pipeline_aktif_redbox.png` (inline Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+
+### 🐞 [BUG] | Kolom Tabel Entitas Developer Ganda dan Tidak Sejajar dengan Total Rekonsiliasi
+
+> * **Menu**: Dashboard → Dashboard Aset Baru
+> * **Status**: Open
+> * **Huly**: BSN_I-221 (sudah diinput ke Huly — parent BSN_I-27)
+> * **Overview**: Pada tabel Ringkasan Performa & Agregasi Entitas Developer, kolom tahapan tiket muncul ganda menjadi 8 kolom sehingga angka tiap developer tidak sejajar dengan baris Total Rekonsiliasi di bagian bawah. Nilai per developer masuk ke 4 kolom kanan (4 kolom kiri tampil 0 Tkt semua), sedangkan Total Rekonsiliasi mengisi 4 kolom kiri dan menampilkan tanda "-" di 4 kolom kanan. Harusnya: Tabel hanya memiliki 1 set kolom tahapan yang rapi sehingga angka per developer sejajar lurus dengan baris Total Rekonsiliasi.
+> * **Expected**: Tabel hanya menampilkan 1 set kolom tahapan yang sejajar lurus antara rincian setiap developer dan baris Total Rekonsiliasi
+> * **Actual**: Kolom tahapan muncul ganda (8 kolom); angka tiap developer mengisi 4 kolom kanan (4 kolom kiri 0 Tkt), sedangkan Total Rekonsiliasi mengisi 4 kolom kiri dan tampil "-" di 4 kolom kanan
+> * **Evidence Awal**:
+>   * Tabel Entitas Developer 8 Kolom: `evidence_01_tabel_entitas_developer_redbox.png` (inline Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+
+### 🐞 [BUG] | Card Mitra Pengembang PKS Aktif Tidak Sesuai Peringkat Provinsi dan List Developer
+
+> * **Menu**: Dashboard → Dashboard Aset Baru
+> * **Status**: Open
+> * **Huly**: BSN_I-222 (sudah diinput ke Huly — parent BSN_I-27)
+> * **Overview**: Card ringkasan atas menampilkan 4 Mitra Pengembang PKS Aktif, namun angkanya tidak cocok dengan data lain: panel Peringkat Mitra per Provinsi di sebelahnya menulis 5 Developer (3 Jawa Barat + 2 DKI Jakarta), dan di menu List Developer tercatat 23 mitra aktif yang semuanya belum memiliki nomor PKS. Harusnya: Jumlah dan keterangan pada card mitra atas sinkron dengan panel peringkat provinsi maupun data asli di List Developer.
+> * **Expected**: Angka dan label pada card mitra atas sesuai dengan data mitra aktif dan PKS terdaftar di List Developer serta sinkron dengan panel peringkat provinsi
+> * **Actual**: Card atas menulis 4 Mitra Pengembang PKS Aktif, panel peringkat menulis 5 Developer, sedangkan di List Developer terdapat 23 mitra aktif dengan 0 PKS
+> * **Evidence Awal**:
+>   * Card Mitra PKS Aktif vs Peringkat Provinsi: `evidence_01_card_mitra_pks_redbox.png` (inline Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+
+### 🐞 [BUG] | Card Total Plafond Aset Terdaftar Menampilkan Nilai Tiket Bukan Total Nilai Aset
+
+> * **Menu**: Dashboard → Dashboard Aset Baru
+> * **Status**: Open
+> * **Huly**: BSN_I-223 (sudah diinput ke Huly — parent BSN_I-27)
+> * **Overview**: Card kanan atas bertuliskan Rp 14,9 M — Total Plafond Aset Terdaftar, padahal angka Rp 14,9 M adalah total nominal pengajuan dari 9 tiket. Total nilai seluruh 38 aset terdaftar di menu Aset Baru dan bagian Distribusi Tipe Properti Aset adalah Rp 28,4 Miliar. Harusnya: Card Total Plafond Aset Terdaftar menampilkan nilai total aset terdaftar sebenarnya (Rp 28,4 Miliar), atau labelnya disesuaikan jika memang menghitung total nominal tiket.
+> * **Expected**: Card Total Plafond Aset Terdaftar menampilkan nilai sesuai total harga aset terdaftar (Rp 28,4 Miliar) atau menggunakan label yang sesuai dengan data nominal tiket
+> * **Actual**: Card Total Plafond Aset Terdaftar menampilkan Rp 14,9 M (total pengajuan 9 tiket Rp 14,91 M), berbeda dari total nilai aset terdaftar Rp 28,4 Miliar
+> * **Evidence Awal**:
+>   * Card Total Plafond Aset Terdaftar Rp 14,9 M: `evidence_01_card_total_plafond_redbox.png` (inline Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+
+### 🐞 [BUG] | Nilai Akumulasi Grafik Penyebaran Nominal Portofolio Selalu Nol
+
+> * **Menu**: Dashboard → Dashboard Aset Baru
+> * **Status**: Open
+> * **Huly**: BSN_I-224 (sudah diinput ke Huly — parent BSN_I-27)
+> * **Overview**: Pada grafik Penyebaran Nominal Portofolio (Miliar Rupiah), meskipun batang grafik sudah menampilkan nominal (seperti 5,5M, 0,3M, 9M, dan 0,1M), ringkasan Akumulasi s.d. 3 Des 2026 di pojok kanan bawah selalu menampilkan Rp 0,00 Miliar di pilihan MTD (Bulan Ini), Q4 2026, maupun YTD 2026. Harusnya: Ringkasan Akumulasi menampilkan jumlah nominal portofolio sesuai periode grafik yang dipilih, bukan Rp 0,00 Miliar.
+> * **Expected**: Nilai Akumulasi di pojok kanan bawah grafik menampilkan total nominal portofolio sesuai periode MTD, Q4 2026, maupun YTD 2026 yang aktif
+> * **Actual**: Nilai Akumulasi s.d. 3 Des 2026 selalu menampilkan Rp 0,00 Miliar pada ketiga pilihan periode meskipun batang grafik terisi nominal
+> * **Evidence Awal**:
+>   * Akumulasi Grafik Portofolio Rp 0,00 Miliar: `evidence_01_akumulasi_portofolio_nol_redbox.png` (inline Huly)
 > * **Bukti Retest (Done)**:
 >   * -
 > * **Catatan Retest**:

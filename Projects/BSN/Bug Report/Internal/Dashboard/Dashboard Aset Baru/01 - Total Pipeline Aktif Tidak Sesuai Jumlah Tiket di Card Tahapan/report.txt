@@ -1,0 +1,41 @@
+🐞 [BUG] | Total Pipeline Aktif Tidak Sesuai Jumlah Tiket di Card Tahapan
+
+**Priority:** Urgent 🔴
+**Label:** `bug` `triage-needed` `Dashboard`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> Angka **Total Pipeline Aktif** tertulis **7 Tiket • Rp 14,67 M**, padahal jika dijumlahkan dari ketiga card tahapan aktif di bawahnya (**Melengkapi Berkas** 2 tiket, **Proses** 1 tiket, dan **Booked** 5 tiket) totalnya adalah **8 Tiket • Rp 14,79 M**. Selisih ini muncul karena total aktif ikut dikurangi 1 tiket **Cancel** (Rp 0,12 M).
+> Harusnya: Total Pipeline Aktif menjumlahkan seluruh tiket di tahapan aktif saja (**8 Tiket • Rp 14,79 M**) tanpa dikurangi tiket Cancel.
+
+* **Impact:** Tim manajemen salah membaca total tiket aktif yang sedang berjalan karena angkanya berkurang oleh tiket yang sudah batal.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Login ke Portal Internal sebagai Admin (Superadmin).
+2. Buka menu **Dashboard** → **Dashboard Aset Baru**.
+3. Lihat tulisan **Total Pipeline Aktif** di sebelah kanan atas bagian **Staging Tiket Aset Baru**.
+4. Jumlahkan tiket dan nominal pada card **Melengkapi Berkas**, **Proses**, dan **Booked**, lalu bandingkan dengan **Total Pipeline Aktif**.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Total Pipeline Aktif menampilkan hasil penjumlahan seluruh card tahapan aktif (8 Tiket • Rp 14,79 M) tanpa dikurangi tiket Cancel. |
+| **Actual** | Total Pipeline Aktif menampilkan 7 Tiket • Rp 14,67 M karena ikut dikurangi 1 tiket Cancel (Rp 0,12 M). |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome |
+| **User Role** | Admin Internal (Superadmin) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

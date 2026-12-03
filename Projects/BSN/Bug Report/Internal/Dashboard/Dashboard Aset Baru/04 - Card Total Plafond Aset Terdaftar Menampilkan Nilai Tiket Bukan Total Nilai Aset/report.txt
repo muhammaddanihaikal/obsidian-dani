@@ -1,0 +1,41 @@
+🐞 [BUG] | Card Total Plafond Aset Terdaftar Menampilkan Nilai Tiket Bukan Total Nilai Aset
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Dashboard`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> Card kanan atas bertuliskan **Rp 14,9 M — Total Plafond Aset Terdaftar**, padahal angka Rp 14,9 M adalah total nominal pengajuan dari 9 tiket. Total nilai seluruh 38 aset terdaftar di menu **Aset Baru** dan bagian **Distribusi Tipe Properti Aset** adalah **Rp 28,4 Miliar**.
+> Harusnya: Card Total Plafond Aset Terdaftar menampilkan nilai total aset terdaftar sebenarnya (Rp 28,4 Miliar), atau labelnya disesuaikan jika memang menghitung total nominal tiket.
+
+* **Impact:** Nilai portofolio aset terdaftar terbaca setengah lebih kecil dari nilai asli karena mengambil data nominal tiket.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Login ke Portal Internal sebagai Admin (Superadmin).
+2. Buka menu **Dashboard** → **Dashboard Aset Baru**.
+3. Amati angka pada card **Total Plafond Aset Terdaftar** di kanan atas.
+4. Bandingkan dengan total nominal seluruh tiket pada **Total Rekonsiliasi** serta total nilai aset di menu **Stock Management** → **Aset Baru**.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Card Total Plafond Aset Terdaftar menampilkan nilai sesuai total harga aset terdaftar (Rp 28,4 Miliar) atau menggunakan label yang sesuai dengan data nominal tiket. |
+| **Actual** | Card Total Plafond Aset Terdaftar menampilkan Rp 14,9 M (total pengajuan 9 tiket Rp 14,91 M), berbeda dari total nilai aset terdaftar Rp 28,4 Miliar. |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome |
+| **User Role** | Admin Internal (Superadmin) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

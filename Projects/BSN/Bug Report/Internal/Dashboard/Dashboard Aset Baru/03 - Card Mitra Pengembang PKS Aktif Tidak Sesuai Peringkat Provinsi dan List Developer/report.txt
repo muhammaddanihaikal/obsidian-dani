@@ -1,0 +1,41 @@
+🐞 [BUG] | Card Mitra Pengembang PKS Aktif Tidak Sesuai Peringkat Provinsi dan List Developer
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Dashboard`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> Card ringkasan atas menampilkan **4 Mitra Pengembang PKS Aktif**, namun angkanya tidak cocok dengan data lain: panel **Peringkat Mitra per Provinsi** di sebelahnya menulis **5 Developer** (3 Jawa Barat + 2 DKI Jakarta), dan di menu **List Developer** tercatat 23 mitra aktif yang semuanya belum memiliki nomor PKS.
+> Harusnya: Jumlah dan keterangan pada card mitra atas sinkron dengan panel peringkat provinsi maupun data asli di List Developer.
+
+* **Impact:** Jumlah mitra pengembang aktif dan status PKS terbaca berbeda antara ringkasan atas, panel provinsi, dan menu List Developer.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Login ke Portal Internal sebagai Admin (Superadmin).
+2. Buka menu **Dashboard** → **Dashboard Aset Baru**.
+3. Bandingkan angka pada card **Mitra (Pengembang PKS Aktif)** di kiri atas dengan panel **Peringkat Mitra per Provinsi** di kanan.
+4. Cocokkan juga jumlah mitra aktif dan status PKS pada menu **Developer** → **List Developer**.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Angka dan label pada card mitra atas sesuai dengan data mitra aktif dan PKS terdaftar di List Developer serta sinkron dengan panel peringkat provinsi. |
+| **Actual** | Card atas menulis 4 Mitra Pengembang PKS Aktif, panel peringkat menulis 5 Developer, sedangkan di List Developer terdapat 23 mitra aktif dengan 0 PKS. |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome |
+| **User Role** | Admin Internal (Superadmin) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

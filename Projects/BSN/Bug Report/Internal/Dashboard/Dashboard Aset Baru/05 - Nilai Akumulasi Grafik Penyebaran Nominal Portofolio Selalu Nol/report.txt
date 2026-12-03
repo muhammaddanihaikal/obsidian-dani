@@ -1,0 +1,41 @@
+🐞 [BUG] | Nilai Akumulasi Grafik Penyebaran Nominal Portofolio Selalu Nol
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Dashboard`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> Pada grafik **Penyebaran Nominal Portofolio (Miliar Rupiah)**, meskipun batang grafik sudah menampilkan nominal (seperti 5,5M, 0,3M, 9M, dan 0,1M), ringkasan **Akumulasi s.d. 3 Des 2026** di pojok kanan bawah selalu menampilkan **Rp 0,00 Miliar** di pilihan **MTD (Bulan Ini)**, **Q4 2026**, maupun **YTD 2026**.
+> Harusnya: Ringkasan Akumulasi menampilkan jumlah nominal portofolio sesuai periode grafik yang dipilih, bukan Rp 0,00 Miliar.
+
+* **Impact:** Admin tidak bisa langsung melihat total akumulasi nominal dari grafik portofolio karena angkanya selalu terbaca nol.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Login ke Portal Internal sebagai Admin (Superadmin).
+2. Buka menu **Dashboard** → **Dashboard Aset Baru**.
+3. Scroll ke bagian **Penyebaran Nominal Portofolio (Miliar Rupiah)** lalu klik bergantian tombol **MTD (Bulan Ini)**, **Q4 2026**, dan **YTD 2026**.
+4. Amati angka pada kotak **Akumulasi s.d. 3 Des 2026** di pojok kanan bawah grafik.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Nilai Akumulasi di pojok kanan bawah grafik menampilkan total nominal portofolio sesuai periode MTD, Q4 2026, maupun YTD 2026 yang aktif. |
+| **Actual** | Nilai Akumulasi s.d. 3 Des 2026 selalu menampilkan Rp 0,00 Miliar pada ketiga pilihan periode meskipun batang grafik terisi nominal. |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome |
+| **User Role** | Admin Internal (Superadmin) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

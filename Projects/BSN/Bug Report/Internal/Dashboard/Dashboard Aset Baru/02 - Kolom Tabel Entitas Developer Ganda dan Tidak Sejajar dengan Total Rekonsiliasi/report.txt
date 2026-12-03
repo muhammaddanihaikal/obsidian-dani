@@ -1,0 +1,41 @@
+🐞 [BUG] | Kolom Tabel Entitas Developer Ganda dan Tidak Sejajar dengan Total Rekonsiliasi
+
+**Priority:** Urgent 🔴
+**Label:** `bug` `triage-needed` `Dashboard`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> Pada tabel **Ringkasan Performa & Agregasi Entitas Developer**, kolom tahapan tiket muncul ganda menjadi 8 kolom sehingga angka tiap developer tidak sejajar dengan baris **Total Rekonsiliasi** di bagian bawah. Nilai per developer masuk ke 4 kolom kanan (4 kolom kiri tampil 0 Tkt semua), sedangkan **Total Rekonsiliasi** mengisi 4 kolom kiri dan menampilkan tanda "-" di 4 kolom kanan.
+> Harusnya: Tabel hanya memiliki 1 set kolom tahapan yang rapi sehingga angka per developer sejajar lurus dengan baris Total Rekonsiliasi.
+
+* **Impact:** Data performa per developer sulit dibaca dan tidak bisa langsung dicocokkan dengan baris total di bawahnya.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Login ke Portal Internal sebagai Admin (Superadmin).
+2. Buka menu **Dashboard** → **Dashboard Aset Baru**.
+3. Scroll ke bagian paling bawah hingga tabel **Ringkasan Performa & Agregasi Entitas Developer**.
+4. Amati header kolom tahapan, isi angka di setiap baris developer, dan baris **Total Rekonsiliasi** di paling bawah.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Tabel hanya menampilkan 1 set kolom tahapan yang sejajar lurus antara rincian setiap developer dan baris Total Rekonsiliasi. |
+| **Actual** | Kolom tahapan muncul ganda (8 kolom); angka tiap developer mengisi 4 kolom kanan (4 kolom kiri 0 Tkt), sedangkan Total Rekonsiliasi mengisi 4 kolom kiri dan tampil "-" di 4 kolom kanan. |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome |
+| **User Role** | Admin Internal (Superadmin) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).
