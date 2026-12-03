@@ -1,0 +1,42 @@
+🐞 [BUG] | Stok Tabel Daftar Aset Tidak Berkurang setelah Tiket Booked dan Proyeksi Salah
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Stock Management`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> 1. Setelah tiket peminatan nasabah berstatus **Booked**, jumlah stok pada kolom **JUMLAH UNIT** di daftar **Aset Baru** (**BSNS-10004**: **10 Stok · 2 Terjual**) dan kartu **STOK UNIT TERSEDIA** (**680 Unit Total**) tidak ikut berkurang, padahal sisa stok sebenarnya sudah menjadi **9 Unit**.
+> 2. Pada panel **Pengurangan Unit Terjual** di halaman detail aset, **Proyeksi Sisa Stok** tetap menampilkan **9 Unit** saat **Jumlah Pengurangan** bernilai **1 Unit** (tidak ikut terpotong menjadi **8 Unit**).
+> Harusnya: Jumlah stok di tabel daftar aset, kartu ringkasan atas, dan **Proyeksi Sisa Stok** langsung terpotong akurat mengikuti unit **Booked** maupun nominal pengurangan yang dipilih.
+
+* **Impact:** Data stok antara tabel daftar aset, kartu ringkasan, dan detail aset tidak sinkron sehingga menyulitkan pemantauan ketersediaan unit.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Login ke Portal Internal sebagai Admin (**Superadmin**), lalu buka menu **Stock Management** → **Aset Baru** dan catat angka pada kartu **STOK UNIT TERSEDIA** serta baris **BSNS-10004**.
+2. Selesaikan proses tiket peminatan nasabah untuk aset **BSNS-10004** hingga status tiket menjadi **Booked**.
+3. Muat ulang menu **Stock Management** → **Aset Baru** dan amati apakah stok **BSNS-10004** maupun kartu **STOK UNIT TERSEDIA** ikut berkurang.
+4. Buka halaman **Detail** aset **BSNS-10004** lalu periksa panel **Pengurangan Unit Terjual** pada bagian **Proyeksi Sisa Stok** saat **Jumlah Unit** pengurangan diisi **1**.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Stok pada kolom **JUMLAH UNIT**, kartu **STOK UNIT TERSEDIA**, dan nilai **Proyeksi Sisa Stok** berkurang otomatis mengikuti transaksi **Booked** dan jumlah pengurangan unit. |
+| **Actual** | Tabel tetap menampilkan **10 Stok · 2 Terjual** dan kartu **680 Unit Total**, sementara **Proyeksi Sisa Stok** tetap **9 Unit** saat **Jumlah Pengurangan** bernilai **1**. |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome |
+| **User Role** | Admin Internal (Superadmin) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

@@ -1,0 +1,43 @@
+🐞 [BUG] | Form Pengurangan Aktif di Draf, Tab Publish Keliru, dan Leads Kosong
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Aset Saya`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> 1. Tombol **Buka Formulir Pengesahan Pengurangan** masih aktif pada aset berstatus **Draft** yang belum diajukan maupun tayang (**JPMS-10010**).
+> 2. Tab **Publish** di menu **Aset Saya** ikut memuat aset yang statusnya masih **Disetujui verifikasi, belum tayang** (**JPMS-10014**, **JPMS-10013**, dan **JPMS-10007**).
+> 3. Pada halaman **Dashboard**, tombol ringkasan tertulis **Lihat 0 Leads** padahal tabel di bawahnya menampilkan **3** data leads nasabah (**Rizky Pratama**, **Amarin**, dan **Terasrumah Developer 3**).
+> Harusnya: Form pengurangan unit hanya aktif untuk aset yang sudah tayang dan berstok, tab **Publish** hanya menampilkan aset yang benar-benar tayang, serta tombol **Lihat Leads** sesuai jumlah data leads yang ada.
+
+* **Impact:** Developer berpotensi mengisi pengurangan unit pada aset draf yang belum pernah rilis serta melihat jumlah leads dan daftar aset tayang yang keliru.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Login ke Portal Developer menggunakan akun mitra pengembang (**PT Terasrumah Developer**).
+2. Pada halaman **Dashboard**, gulir ke bagian **Aktivitas Leads Terkini & Pipeline Pembiayaan** dan amati angka pada tombol **Lihat 0 Leads** dibandingkan baris tabel di bawahnya.
+3. Buka menu **Aset Saya**, klik tab filter **Publish**, lalu periksa keterangan status di kolom **STATUS VERIFIKASI**.
+4. Buka tab **Draft**, masuk ke halaman detail aset **JPMS-10010**, lalu periksa status tombol **Buka Formulir Pengesahan Pengurangan** di panel kanan bawah.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Tombol pengurangan unit nonaktif di status **Draft**, tab **Publish** hanya menampilkan aset tayang, dan tombol leads **Dashboard** menampilkan angka sesuai jumlah leads (**3**). |
+| **Actual** | Tombol **Buka Formulir Pengesahan Pengurangan** tetap aktif di **Draft** (**JPMS-10010**), tab **Publish** menampilkan **3** aset berlabel belum tayang, dan tombol **Dashboard** tertulis **Lihat 0 Leads**. |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome |
+| **User Role** | Developer (Mitra Pengembang) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

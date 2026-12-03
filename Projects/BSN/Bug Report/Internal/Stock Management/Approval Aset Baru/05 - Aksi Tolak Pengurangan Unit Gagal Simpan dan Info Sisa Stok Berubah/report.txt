@@ -1,0 +1,42 @@
+🐞 [BUG] | Aksi Tolak Pengurangan Unit Gagal Simpan dan Info Sisa Stok Berubah
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Stock Management`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> 1. Menolak pengajuan pengurangan unit pada jendela **Tolak pengurangan unit?** gagal disimpan meskipun alasan penolakan sudah diisi lengkap.
+> 2. Keterangan **Stok sisa** pada baris riwayat yang sudah disetujui (**BSNS-10004**) ikut berubah mengikuti sisa stok terbaru (**Stok sisa: 9 Unit (dari 9)**), bukan sisa stok saat pengajuan diproses.
+> Harusnya: Aksi penolakan berhasil menyimpan alasan dan memindahkan status ke **Butuh Revisi / Ditolak**, serta riwayat menyimpan angka sisa stok tetap saat pengajuan diproses.
+
+* **Impact:** Reviewer tidak dapat menolak pengajuan pengurangan unit yang tidak valid dan riwayat sisa stok menjadi tidak akurat.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Login ke Portal Internal sebagai Admin (**Superadmin**), lalu buka menu **Stock Management** → **Approval Aset Baru** dan klik tab **Approval Pengurangan Stok**.
+2. Pada pengajuan **JPMS-10013** yang berstatus **Menunggu Verifikasi**, klik tombol **Tolak**.
+3. Isi kolom alasan penolakan lalu klik **Tolak Permohonan**, kemudian amati apakah data tersimpan dan berpindah status.
+4. Periksa juga kolom **PENGURANGAN STOK** pada baris riwayat **BSNS-10004** yang sudah diproses sebelumnya.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Penolakan tersimpan dengan alasan valid dan pindah ke **Butuh Revisi / Ditolak**, serta **Stok sisa** riwayat tetap sesuai kondisi saat diproses. |
+| **Actual** | Klik **Tolak Permohonan** gagal menyimpan meski alasan terisi, dan **Stok sisa** pada riwayat **BSNS-10004** ikut berubah menjadi **9 Unit (dari 9)**. |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome |
+| **User Role** | Admin Internal (Superadmin) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

@@ -1,0 +1,42 @@
+🐞 [BUG] | Stok Unit Detail Aset Tampil Strip dan Ready Stock Muncul saat Stok Nol
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Aset Primary`
+**Linked Issue/PR:** #HULY-156
+
+## 📖 Overview
+> 1. Kolom **STOK UNIT** di halaman **Detail Aset** selalu menampilkan tanda strip (**-**), padahal unit masih punya stok dan di katalog tampil lencana **SISA 1 UNIT** (**BSNS-10002**).
+> 2. Pada unit berstok **0** (**MKSS-10005** dan **JPMS-10014**), lencana **READY STOCK** masih tampil dengan tombol **Ajukan KPR / Form Leads** dan **Ajukan Pembiayaan** aktif, serta kartu katalog tidak menampilkan penanda stok habis.
+> Harusnya: Kolom **STOK UNIT** menampilkan angka sisa stok yang benar, sedangkan unit berstok **0** menampilkan keterangan habis serta menonaktifkan tombol pengajuan.
+
+* **Impact:** Nasabah tidak tahu sisa stok sebenarnya dan tetap bisa menekan tombol pengajuan pada unit yang stoknya sudah kosong.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Buka Portal External menu **Aset Baru**, lalu amati kartu **BSNS-10002** (memiliki lencana **SISA 1 UNIT**) dan **JPMS-10014** (stok **0** di Internal).
+2. Buka halaman detail aset **BSNS-10002**, gulir ke bagian **Informasi Spesifikasi Aset Baru**, lalu amati kolom **STOK UNIT**.
+3. Selanjutnya buka halaman detail aset berstok **0** (**MKSS-10005**), lalu amati lencana **READY STOCK**, kolom **STOK UNIT**, dan tombol **Ajukan KPR / Form Leads**.
+4. Amati juga tampilan kartu **JPMS-10014** pada daftar katalog **Aset Baru** untuk melihat ada tidaknya penanda stok habis.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Kolom **STOK UNIT** menampilkan sisa stok aktual, dan unit berstok **0** menampilkan penanda habis serta menonaktifkan tombol pengajuan. |
+| **Actual** | Kolom **STOK UNIT** menampilkan tanda strip (**-**), unit berstok **0** tetap berlabel **READY STOCK** tanpa tanda habis, dan tombol **Ajukan KPR / Form Leads** serta **Ajukan Pembiayaan** masih aktif. |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome |
+| **User Role** | Nasabah External |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

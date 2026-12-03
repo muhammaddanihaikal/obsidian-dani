@@ -1,0 +1,42 @@
+🐞 [BUG] | Status Publish Tetap Aktif dan Aset Tidak Masuk Sold Out saat Stok Nol
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Stock Management`
+**Linked Issue/PR:** #HULY-156
+
+## 📖 Overview
+> 1. Saat seluruh unit habis (**0 Stok · 2 Terjual**, **0% Stok**), sakelar **STATUS PUBLISH** pada daftar **Aset Baru** (**JPMS-10014**) tetap menyala **Aktif (Published)** dan tidak nonaktif otomatis.
+> 2. Aset baru yang stoknya sudah habis tidak muncul di menu **Sold out Aset**, karena tabel **Sold out Aset** tetap hanya menampilkan 3 aset lelang lama.
+> Harusnya: Saat stok menyentuh **0**, status publish otomatis nonaktif dan aset berpindah ke daftar **Sold out Aset** agar tidak terus tampil sebagai unit tersedia.
+
+* **Impact:** Aset yang sudah habis stoknya tetap dianggap aktif tayang dan tidak tercatat di daftar aset terjual habis (**Sold out Aset**).
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Login ke Portal Internal sebagai Admin (**Superadmin**), lalu kurangi stok unit aset **JPMS-10014** yang berstatus **Published** sampai menjadi **0 Stok**.
+2. Buka menu **Stock Management** → **Aset Baru** lalu periksa kolom **JUMLAH UNIT** dan **STATUS PUBLISH** pada baris **JPMS-10014**.
+3. Selanjutnya buka menu **Stock Management** → **Sold out Aset** di sidebar kiri.
+4. Periksa apakah aset **JPMS-10014** (maupun **MKSS-10005** yang berstok **0**) sudah masuk ke dalam daftar **Sold out Aset**.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Ketika stok mencapai **0**, status **Publish** otomatis nonaktif dan aset tampil pada menu **Sold out Aset**. |
+| **Actual** | Aset **JPMS-10014** tetap berstatus **Aktif (Published)** dengan **0 Stok** dan menu **Sold out Aset** tidak menampilkannya (hanya menampilkan 3 aset lelang lama). |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome |
+| **User Role** | Admin Internal (Superadmin) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

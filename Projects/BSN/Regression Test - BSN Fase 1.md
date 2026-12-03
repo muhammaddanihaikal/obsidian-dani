@@ -58,15 +58,15 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 6 | **Authentication (External)** | 19 | ✅ Reported (3/19) | Register Nasabah (8), Login (8), Lupa Kata Sandi (2), Logout (1) — 3 issue Register Nasabah diinput ke Huly: HULY-121, HULY-123, HULY-124 (parent HULY-35) |
 | 7 | **Beranda (External)** | 2 | ⏳ Pending (0/2) | Header (2) |
 | 8 | **User Profile (External)** | 3 | 🔄 Reported (1/3) | Profile Tabs (1), Profil dan Berkas Tersimpan (1), Daftar Peminatan (1 — HULY-151 sudah diinput ke Huly, parent HULY-41) |
-| 9 | **Stock Management** | 18 | ✅ Reported (9/18) | Aset Baru (14), Approval Aset Baru (4) — 9 issue sudah diinput ke Huly: BSN_I-169 s.d. BSN_I-174, BSN_I-212, BSN_I-218, BSN_I-219 |
-| 10 | **Aset Baru (External)** | 9 | 🔄 Reported (4/9) | Filter Pencarian (1), Card Aset (1), Detail Aset (3 — HULY-156 sudah diinput ke Huly, parent HULY-8; HULY-150 dihapus dari Huly 2 Des, simpan draf), Katalog (2 — HULY-109; HULY-152 dihapus dari Huly 2 Des), Form Pengajuan Peminatan (2 — HULY-110, HULY-153) |
+| 9 | **Stock Management** | 21 | 🔄 Reported (9/21) | Aset Baru (16), Approval Aset Baru (5) — 9 issue sudah diinput ke Huly: BSN_I-169 s.d. BSN_I-174, BSN_I-212, BSN_I-218, BSN_I-219; 3 temuan baru 3 Des pending Huly (404) |
+| 10 | **Aset Baru (External)** | 10 | 🔄 Reported (4/10) | Filter Pencarian (1), Card Aset (1), Detail Aset (4 — HULY-156 sudah diinput ke Huly, parent HULY-8; HULY-150 dihapus dari Huly 2 Des, simpan draf; 1 temuan baru 3 Des pending Huly 404), Katalog (2 — HULY-109; HULY-152 dihapus dari Huly 2 Des), Form Pengajuan Peminatan (2 — HULY-110, HULY-153) |
 | 11 | **Simulasi Pembiayaan (External)** | 1 | ⏳ Pending (0/1) | Form Simulasi (1) |
 | 12 | **Daftar Developer (External)** | 1 | ⏳ Pending (0/1) | Card Developer (1) |
 | 13 | **Leads & Tiket Aset Baru** | 6 | ✅ Reported (2/6) | Tiket Aset Baru (3) — ketiganya dihapus dari Huly 25 Nov (BSN_I-182, BSN_I-183, BSN_I-184), Leads Aset Baru (3) — BSN_I-185, BSN_I-186 (BSN_I-187 dihapus dari Huly 25 Nov) |
-| 14 | **Aset Saya (Developer)** | 12 | 🔄 Reported (3/12) | Pengajuan Aset Baru (8 — HULY-144 dihapus dari Huly 2 Des), List Aset Saya (1 — HULY-146 sudah diinput ke Huly), Detail Aset (2 — HULY-147 sudah diinput ke Huly; HULY-154 dihapus dari Huly 2 Des, simpan draf), Master Hierarki Aset (1 — HULY-155 sudah diinput ke Huly) |
+| 14 | **Aset Saya (Developer)** | 13 | 🔄 Reported (3/13) | Pengajuan Aset Baru (8 — HULY-144 dihapus dari Huly 2 Des), List Aset Saya (2 — HULY-146 sudah diinput ke Huly; 1 temuan baru 3 Des pending Huly 404), Detail Aset (2 — HULY-147 sudah diinput ke Huly; HULY-154 dihapus dari Huly 2 Des, simpan draf), Master Hierarki Aset (1 — HULY-155 sudah diinput ke Huly) |
 | 15 | **Bandingkan (External)** | 2 | ✅ Reported (2/2) | Bandingkan Aset (2 — HULY-149, HULY-157 sudah diinput ke Huly, parent HULY-11) |
 | 16 | **Dashboard** | 5 | ✅ Reported (5/5) | Dashboard Aset Baru (5 — BSN_I-220 s.d. BSN_I-224 sudah diinput ke Huly, parent BSN_I-27) |
-| **Total** | | **103** | **32 Reported / 71 Pending** | |
+| **Total** | | **108** | **32 Reported / 76 Pending** | |
 
 ---
 
@@ -75,7 +75,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | Status | Total | Rincian Issue |
 |--------|:-----:|---------------|
 | 🟢 **Done** | 3 | • `Internal/User Management/User/01`: Dropdown Kantor pada Form Tambah User Kosong<br>• `Internal/Stock Management/Approval Aset Baru/01`: Value pada Kolom Spesifikasi Unit dan Jumlah Unit Belum Tampil (`BSN_I-171`)<br>• `Internal/Stock Management/Approval Aset Baru/03`: File Bukti pada Approval Pengurangan Unit Tidak Bisa Dibuka (`BSN_I-174`) |
-| 🔴 **Open** | 95 | 51 Issue Internal, 32 Issue External, 12 Issue Developer |
+| 🔴 **Open** | 100 | 54 Issue Internal, 33 Issue External, 13 Issue Developer |
 | 🟡 **Catatan / Klarifikasi** | 2 | • `External/Authentication/Register Nasabah/03`: Validasi Kata Sandi Breached Muncul di Akhir<br>• `External/Authentication/Login/05`: Label Banner Login External Tertulis Sistem Portal Internal |
 | 🔄 **Re-Open** | 3 | • `External/Aset Baru/Card Aset/01`: Informasi Developer & Harga Coret Belum Sesuai<br>• `External/Aset Baru/Filter Pencarian/01`: Filter Jenis Properti Belum Berfungsi<br>• `External/Daftar Developer/Card Developer/01`: Logo, Segmen, dan Jumlah Aset Belum Sesuai |
 
@@ -255,6 +255,40 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 >   * -
 <br>
 
+### 🐞 [BUG] | Stok Tabel Daftar Aset Tidak Berkurang setelah Tiket Booked dan Proyeksi Salah
+
+> * **Menu**: Stock Management → Aset Baru
+> * **Status**: Open
+> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 3 Des 2026 — Parent: BSN_I-10)
+> * **Overview**: (1) Setelah tiket peminatan nasabah berstatus Booked, angka stok dan terjual pada tabel Aset Baru (BSNS-10004: 10 Stok · 2 Terjual) serta kartu STOK UNIT TERSEDIA (680 Unit Total) tidak ikut berkurang, padahal sisa stok sebenarnya sudah menjadi 9 Unit. (2) Di panel Pengurangan Unit Terjual halaman detail, Proyeksi Sisa Stok tetap menampilkan 9 Unit saat Jumlah Pengurangan diisi 1 Unit. Harusnya: Stok di tabel daftar, kartu atas, dan Proyeksi Sisa Stok langsung terpotong akurat.
+> * **Expected**: Stok pada kolom JUMLAH UNIT, kartu STOK UNIT TERSEDIA, dan Proyeksi Sisa Stok berkurang otomatis mengikuti transaksi Booked dan jumlah pengurangan
+> * **Actual**: Tabel daftar tetap menampilkan 10 Stok · 2 Terjual dan kartu 680 Unit Total, sementara Proyeksi Sisa Stok tetap 9 Unit saat Jumlah Pengurangan bernilai 1
+> * **Evidence Awal**:
+>   * Tabel & Kartu Stok Tetap (`14`): `evidence_01_tabel_stok_tetap_redbox.png` (file lokal di folder issue `Internal/Stock Management/Aset Baru/14 - Stok Tabel Daftar Aset Tidak Berkurang setelah Tiket Booked dan Proyeksi Salah`, siap upload inline Huly)
+>   * Proyeksi Sisa Stok Salah (`14`): `evidence_02_proyeksi_stok_salah_redbox.png` (file lokal di folder issue `Internal/Stock Management/Aset Baru/14 - Stok Tabel Daftar Aset Tidak Berkurang setelah Tiket Booked dan Proyeksi Salah`, siap upload inline Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
+### 🐞 [BUG] | Status Publish Tetap Aktif dan Aset Tidak Masuk Sold Out saat Stok Nol
+
+> * **Menu**: Stock Management → Aset Baru & Sold out Aset
+> * **Status**: Open
+> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 3 Des 2026 — Parent: BSN_I-10, Linked: HULY-156)
+> * **Overview**: (1) Saat seluruh unit habis (0 Stok · 2 Terjual, 0% Stok), sakelar STATUS PUBLISH pada daftar Aset Baru (JPMS-10014) tetap Aktif (Published) dan tidak nonaktif otomatis. (2) Aset baru yang stoknya sudah habis tidak muncul di menu Sold out Aset (masih hanya menampilkan 3 aset lelang lama). Harusnya: Saat stok menyentuh 0, status publish otomatis nonaktif dan aset berpindah ke daftar Sold out Aset.
+> * **Expected**: Status Publish otomatis nonaktif saat stok 0 dan aset tampil pada menu Sold out Aset
+> * **Actual**: JPMS-10014 tetap berstatus Aktif (Published) dengan 0 Stok dan menu Sold out Aset tidak menampilkannya
+> * **Evidence Awal**:
+>   * Publish Tetap Aktif di Stok 0 (`15`): `evidence_01_publish_aktif_stok_nol_redbox.png` (file lokal di folder issue `Internal/Stock Management/Aset Baru/15 - Status Publish Tetap Aktif dan Aset Tidak Masuk Sold Out saat Stok Nol`, siap upload inline Huly)
+>   * Sold Out Aset Kosong (`15`): `evidence_02_sold_out_aset_kosong_redbox.png` (file lokal di folder issue `Internal/Stock Management/Aset Baru/15 - Status Publish Tetap Aktif dan Aset Tidak Masuk Sold Out saat Stok Nol`, siap upload inline Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
 ### 🐞 [BUG] | Value pada Kolom Spesifikasi Unit dan Jumlah Unit di Menu Approval Aset Baru Belum Tampil
 
 > * **Menu**: Stock Management → Approval Aset Baru (Tab Pengajuan Masuk)
@@ -316,6 +350,22 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Evidence Awal**:
 >   * Approval Aset Baru LT/LB Strip (`04`): `evidence_01_approval_lt_lb_strip_redbox.png` (file lokal di folder issue `Internal/Stock Management/Approval Aset Baru/04 - Kolom Spesifikasi Unit Masih Tampilkan Strip pada Pengajuan Baru`, diupload inline ke Huly)
 >   * Pembanding Menu Aset Baru Terisi (`04`): `evidence_02_aset_baru_lt_lb_terisi_redbox.png` (file lokal di folder issue `Internal/Stock Management/Approval Aset Baru/04 - Kolom Spesifikasi Unit Masih Tampilkan Strip pada Pengajuan Baru`, diupload inline ke Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
+### 🐞 [BUG] | Aksi Tolak Pengurangan Unit Gagal Simpan dan Info Sisa Stok Berubah
+
+> * **Menu**: Stock Management → Approval Aset Baru (Tab Approval Pengurangan Stok)
+> * **Status**: Open
+> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 3 Des 2026 — Parent: BSN_I-19)
+> * **Overview**: (1) Menolak pengajuan pengurangan unit pada modal Tolak pengurangan unit? gagal disimpan meskipun alasan penolakan sudah diisi lengkap. (2) Keterangan Stok sisa pada baris riwayat yang sudah disetujui (BSNS-10004) ikut berubah menjadi Stok sisa: 9 Unit (dari 9), mengikuti stok terbaru bukan sisa stok saat pengajuan diproses. Harusnya: Aksi penolakan berhasil menyimpan alasan dan memindahkan status ke Butuh Revisi / Ditolak, serta riwayat menyimpan angka sisa stok tetap.
+> * **Expected**: Penolakan tersimpan dengan alasan valid dan pindah ke Butuh Revisi / Ditolak, serta Stok sisa riwayat tetap sesuai kondisi saat diproses
+> * **Actual**: Klik Tolak Permohonan gagal menyimpan meski alasan terisi, dan Stok sisa pada riwayat BSNS-10004 ikut berubah menjadi 9 Unit (dari 9)
+> * **Evidence Awal**:
+>   * Gagal Tolak & Sisa Stok Berubah (`05`): `evidence_01_tolak_pengurangan_redbox.png` (file lokal di folder issue `Internal/Stock Management/Approval Aset Baru/05 - Aksi Tolak Pengurangan Unit Gagal Simpan dan Info Sisa Stok Berubah`, siap upload inline Huly)
 > * **Bukti Retest (Done)**:
 >   * -
 > * **Catatan Retest**:
@@ -1424,6 +1474,24 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 >   * -
 <br>
 
+### 🐞 [BUG] | Form Pengurangan Aktif di Draf, Tab Publish Keliru, dan Leads Kosong
+
+> * **Menu**: Aset Saya (Developer) → List Aset Saya & Dashboard
+> * **Status**: Open
+> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 3 Des 2026 — Parent: HULY-28)
+> * **Overview**: (1) Tombol Buka Formulir Pengesahan Pengurangan masih aktif pada aset berstatus Draft yang belum diajukan maupun tayang (JPMS-10010). (2) Tab Publish di Aset Saya ikut memuat aset berstatus Disetujui verifikasi, belum tayang (JPMS-10014, JPMS-10013, dan JPMS-10007). (3) Di Dashboard, tombol ringkasan tertulis Lihat 0 Leads padahal tabel di bawahnya menampilkan 3 data leads nasabah. Harusnya: Form pengurangan nonaktif di Draft, tab Publish hanya memuat aset tayang, dan tombol leads sesuai jumlah data leads yang ada.
+> * **Expected**: Tombol pengurangan unit nonaktif di status Draft, tab Publish hanya memuat aset tayang, dan tombol leads Dashboard menampilkan angka sesuai jumlah leads (3)
+> * **Actual**: Tombol Buka Formulir Pengesahan Pengurangan aktif di Draft (JPMS-10010), tab Publish menampilkan 3 aset belum tayang, dan tombol Dashboard tertulis Lihat 0 Leads
+> * **Evidence Awal**:
+>   * Form Pengurangan Aktif di Draf (`02`): `evidence_01_draft_pengurangan_aktif_redbox.png` (file lokal di folder issue `Developer/Aset Saya/List Aset Saya/02 - Form Pengurangan Aktif di Draf, Tab Publish Keliru, dan Leads Kosong`, siap upload inline Huly)
+>   * Tab Publish Memuat Belum Tayang (`02`): `evidence_02_tab_publish_belum_tayang_redbox.png` (file lokal di folder issue `Developer/Aset Saya/List Aset Saya/02 - Form Pengurangan Aktif di Draf, Tab Publish Keliru, dan Leads Kosong`, siap upload inline Huly)
+>   * Dashboard Tombol Lihat 0 Leads (`02`): `evidence_03_dashboard_leads_nol_redbox.png` (file lokal di folder issue `Developer/Aset Saya/List Aset Saya/02 - Form Pengurangan Aktif di Draf, Tab Publish Keliru, dan Leads Kosong`, siap upload inline Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
 ### 🐞 [BUG] | Row Jalan Depan pada Detail Aset Menampilkan Belum Tersedia
 
 > * **Menu**: Aset Saya (Developer) → Detail Aset
@@ -1483,6 +1551,24 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Actual**: Tidak ada penanda stok habis pada `MKSS-10005` dan tombol Ajukan Peminatan Unit tetap aktif
 > * **Evidence Awal**:
 >   * Unit Stok 0 Peminatan Aktif (`03`): `evidence_01_stok0_mkss10005_redbox.png` (file lokal di folder issue `External/Aset Baru/Detail Aset/03 - Unit Stok Nol Tidak Tampilkan Penanda Habis dan Tombol Peminatan Tetap Aktif`, diupload inline ke Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
+### 🐞 [BUG] | Stok Unit Detail Aset Tampil Strip dan Ready Stock Muncul saat Stok Nol
+
+> * **Menu**: Aset Baru (External) → Detail Aset
+> * **Status**: Open
+> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 3 Des 2026 — Parent: HULY-8, Linked: HULY-156)
+> * **Overview**: (1) Kolom STOK UNIT di halaman Detail Aset selalu menampilkan tanda strip (-), padahal unit masih punya stok dan di katalog tampil lencana SISA 1 UNIT (BSNS-10002). (2) Pada unit berstok 0 (MKSS-10005 dan JPMS-10014), lencana READY STOCK masih tampil dengan tombol Ajukan KPR / Form Leads dan Ajukan Pembiayaan aktif, serta kartu katalog tidak menampilkan penanda stok habis. Harusnya: Kolom STOK UNIT menampilkan angka sisa stok sebenarnya, sedangkan unit berstok 0 menampilkan keterangan habis dan menonaktifkan tombol pengajuan.
+> * **Expected**: Kolom STOK UNIT menampilkan sisa stok aktual, dan unit berstok 0 menampilkan penanda habis serta menonaktifkan tombol pengajuan
+> * **Actual**: Kolom STOK UNIT selalu menampilkan tanda strip (-), unit berstok 0 tetap berlabel READY STOCK tanpa tanda habis, dan tombol Ajukan KPR / Form Leads serta Ajukan Pembiayaan masih aktif
+> * **Evidence Awal**:
+>   * Stok Unit Detail Strip (`04`): `evidence_01_detail_stok_strip_redbox.png` (file lokal di folder issue `External/Aset Baru/Detail Aset/04 - Stok Unit Detail Aset Tampil Strip dan Ready Stock Muncul saat Stok Nol`, siap upload inline Huly)
+>   * Detail Ready Stock di Stok 0 (`04`): `evidence_02_detail_ready_stock_stok_nol_redbox.png` (file lokal di folder issue `External/Aset Baru/Detail Aset/04 - Stok Unit Detail Aset Tampil Strip dan Ready Stock Muncul saat Stok Nol`, siap upload inline Huly)
+>   * Card Katalog Stok 0 Tanpa Badge (`04`): `evidence_03_katalog_tanpa_badge_habis_redbox.png` (file lokal di folder issue `External/Aset Baru/Detail Aset/04 - Stok Unit Detail Aset Tampil Strip dan Ready Stock Muncul saat Stok Nol`, siap upload inline Huly)
 > * **Bukti Retest (Done)**:
 >   * -
 > * **Catatan Retest**:
