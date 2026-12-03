@@ -72,6 +72,22 @@ project: BSN Lelang & Aset Baru
   * Kolom **TGL PENGAJUAN** masih menampilkan `Approved by -` pada data baru yang sudah **Disetujui**, tombol **Generate CIF** memunculkan **3** proyek bawaan (**Grand Harmoni Cibubur**, **Graha Harmoni Residence**, **Harmoni Commercial Park**), dan baris **Menunggu Approval** belum memiliki tombol **Lihat Detail**.
   * Pada `DEV-REG-2026-000013` yang memakai email `@example.com` di form, akun `dainnaxjakarta94@gmail.com` tetap berstatus **Investor Terverifikasi** (belum otomatis berpindah ke **Portal Developer** seperti akun pertama yang memakai email Google-nya sendiri).
 
+### F. Verifikasi Alur Aset Baru Internal, Approval & Pengurangan Stok (`2026-12-03`)
+* **Hasil Uji di Sandbox (`terasrumah-sandbox.zegen.app`)**:
+  1. **Buat & Edit Aset Baru (6 Langkah)**: Sudah bisa membuat aset baru pada **PT Griya Nusantara Jaya** melalui **Simpan sebagai Draft → Edit → Ajukan** (`BSNS-10004`, **Cluster Cendana**, **Tipe 45/90**, stok **10 → 12**, akurasi **100%**) maupun **Ajukan Langsung** (`BSNS-10005`, **Cluster Merpati**, **Tipe 36/72**, stok **8**). Validasi stok `0`, harga coret di bawah harga riil, serta syarat minimal **4** foto + **1** **Denah / Site Plan** sudah berjalan.
+  2. **Reject, Revisi & Ajukan Ulang**: Sudah bisa menolak `BSNS-10005` di **Approval Aset Baru** (status berubah ke **Butuh Revisi**, sakelar **Publish** terkunci, tidak bocor ke **External**, dan alasan penolakan tampil di **Riwayat Aktivitas Aset**), lalu mengedit berkas **SHM** dan mengajukan ulang hingga kembali **Menunggu Verifikasi**.
+  3. **Approve, Publish & Unpublish**: Sudah bisa menyetujui `BSNS-10004` di **Approval Aset Baru** (status **Terverifikasi**, masuk tab **Disetujui** dan **Stok**), menayangkan ke katalog **External** lewat sakelar **Publikasikan** (terhitung `1` di filter **PT Griya Nusantara Jaya**), lalu menurunkan kembali via **Hentikan Tayang** (**Unpublish**).
+  4. **Pengurangan Unit Terjual**: Pengajuan **-1 Unit** (`Cendana-01`, **Cash Keras**, PDF bukti) pada `BSNS-10004` menahan stok tetap **12** selama menunggu, pratinjau PDF terbuka di **Approval Pengurangan Unit**, dan setelah klik **Setujui** stok terpotong **12 → 11** (**1 Terjual**) serta tercatat di **Histori Mutasi**.
+  5. **Filter & Reset**: Filter **Developer** (**PT Griya Nusantara Jaya**), dropdown **Klaster**, tab **Disetujui** di **Approval Aset Baru**, dan tombol **Reset** berfungsi dengan baik.
+* **Data Uji yang Tersimpan & Terverifikasi**:
+  * **`BSNS-10004`** (**PT Griya Nusantara Jaya** — **Cluster Cendana** — **Tipe 45/90**) → status **Terverifikasi · Belum Publish**, stok **11 Unit** (**1 Terjual**).
+  * **`BSNS-10005`** (**PT Griya Nusantara Jaya** — **Cluster Merpati** — **Tipe 36/72**) → status **Menunggu Verifikasi · Belum Publish**, stok **8 Unit**.
+* **Temuan Bug & Catatan yang Perlu Ditindaklanjuti**:
+  * **Regresi/Baru — Spesifikasi Unit di Approval Aset Baru tampil `LT - / LB -`**: Pada `BSNS-10004` dan `BSNS-10005` yang baru dibuat, kolom **Spesifikasi Unit** kembali menampilkan `LT - / LB -` (sebelumnya `BSN_I-171` berstatus Done).
+  * **Baru — Pilihan Tipe Aset terbatas & Kartu Info Developer kosong**: Dropdown **Tipe Aset** di form input hanya menampilkan **RUMAH** dan **RUKO** (belum ada **Apartemen**), dan kartu **PT Griya Nusantara Jaya** di form tertulis `Wilayah: - • Segmen: -`.
+  * **Baru — Label Segmen `true`/`false` di Aset Baru**: Beberapa data lama (`JPMS-10013`, `BSNS-10001`, dll.) menampilkan boolean `false`/`true` alih-alih **Subsidi** / **Non Subsidi**.
+  * **Isu Lama Masih Terbuka**: **Simpan sebagai Draft** masih lolos saat stok `0` (`BSN_I-172`), input **Persentase DP (%)** masih menerima `35`, **Sorting** tabel Aset Baru & Approval Aset Baru masih tidak mengurutkan (`BSN_I-170`), harga coret belum tampil di kartu **External** `BSNS-10004`, dan **External** masih menayangkan `JKHS-10004` (**Butuh Revisi**) serta `JKHS-10001` (`HULY-109`).
+
 ---
 
 ## 2. Arsip Riwayat Kerja & Audit Sebelumnya di Obsidian
