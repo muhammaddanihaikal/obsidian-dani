@@ -41,6 +41,20 @@ project: BSN Lelang & Aset Baru
 ### C. Setup Open Bot & Standar Obsidian (`2026-11-30` – `2026-12-01`)
 * Disusun **Single Source of Truth** di `[[00 - Master Knowledge Base BSN (AI & QA Guide)]]` mencakup FSD, alur bisnis, Bug Report Huly, SIT Excel, Automation Playwright, kebiasaan kerja Dani, metode eksplorasi Muse, serta referensi folder `skill\`.
 
+### D. Verifikasi Fitur Developer Internal (`2026-12-03`)
+* **Hasil Uji di Sandbox (`terasrumah-sandbox.zegen.app`)**:
+  1. **Buat Developer di Internal**: Sudah bisa membuat developer baru melalui form **Create Developer** di **List Developer** (langsung aktif tanpa approval, pilihan segmen sudah bisa memilih **Subsidi** dan **Non Subsidi** sekaligus, dan langsung tampil di **List Developer**, **Dashboard Developer**, serta katalog **External**).
+  2. **Tambah Proyek**: Modal tambah proyek pada halaman **Detail Mitra Developer** sudah berfungsi (`1 Proyek`: **Griya Nusantara Residence**, kode `PROP-GNJ-01`, luas **12.5 Ha**).
+  3. **Tambah Cluster**: Sudah bisa menambah klaster pada proyek (`2 Klaster`: **Cluster Merpati** `CLS-GNJ-01` dan **Cluster Cendana** `CLS-GNJ-02`).
+  4. **Tambah Tipe**: Sudah bisa menambah tipe unit pada masing-masing klaster (`2 Tipe`: **Tipe 36/72** `TIPE_36_72_GNJ` di **Cluster Merpati** dan **Tipe 45/90** `TIPE_45_90_GNJ` di **Cluster Cendana**).
+* **Data Uji yang Tersimpan & Terverifikasi**:
+  * **PT Griya Nusantara Jaya** (`GNJ`, Kabupaten Bogor, status aktif) → tercatat **0 Unit**, **1 Properti • 2 Klaster** di **List Developer** dan **1 Proyek • 2 Klaster Aktif** di **Dashboard Developer**.
+* **Catatan Kecil & Batasan Tersisa**:
+  * Dropdown **Kantor Cabang Pengampu** pada form tambah developer hanya menampilkan **Menara BTN** (dilaporkan ke Huly sebagai `BSN_I-202`).
+  * Pilihan **Kota / Kabupaten** saat **Tambah Proyek** tidak ikut tersimpan sehingga lokasi proyek hanya tampil **Jawa Barat**.
+  * Klik **Tambah Tipe** langsung dari baris klaster belum otomatis mengisi pilihan **Klaster** di modal (harus dipilih manual dari dropdown).
+  * Form **Ubah Mitra Developer** belum menyediakan kolom edit **PIC Utama** (detail **PT Griya Nusantara Jaya** masih menampilkan `[AUTO-QA] PIC Internal`).
+
 ---
 
 ## 2. Arsip Riwayat Kerja & Audit Sebelumnya di Obsidian
