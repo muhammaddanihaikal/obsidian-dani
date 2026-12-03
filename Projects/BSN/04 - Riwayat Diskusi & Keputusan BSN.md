@@ -88,6 +88,23 @@ project: BSN Lelang & Aset Baru
   * **Baru — Label Segmen `true`/`false` di Aset Baru**: Beberapa data lama (`JPMS-10013`, `BSNS-10001`, dll.) menampilkan boolean `false`/`true` alih-alih **Subsidi** / **Non Subsidi**.
   * **Isu Lama Masih Terbuka**: **Simpan sebagai Draft** masih lolos saat stok `0` (`BSN_I-172`), input **Persentase DP (%)** masih menerima `35`, **Sorting** tabel Aset Baru & Approval Aset Baru masih tidak mengurutkan (`BSN_I-170`), harga coret belum tampil di kartu **External** `BSNS-10004`, dan **External** masih menayangkan `JKHS-10004` (**Butuh Revisi**) serta `JKHS-10001` (`HULY-109`).
 
+### G. Verifikasi Dashboard Aset Baru Internal (`2026-12-03`)
+* **Fitur yang Sudah Bisa (Lulus Uji Baca-Saja)**:
+  1. **Sync & Update Waktu**: Tombol **Sync** berhasil memuat ulang data dashboard dan memperbarui jam pada **Status Terakhir**.
+  2. **Perbesar Peta & Informasi Provinsi**: Tombol **Perbesar Peta** membuka dan menutup tampilan peta besar Indonesia; marker wilayah (**JAWA BARAT** dan **DKI JAKARTA**), peringkat provinsi, serta info provinsi booked tertinggi tampil.
+  3. **Filter Global (Provinsi, Kantor & Periode)**: Pilihan **Provinsi**, pencarian **Kantor** (**Menara BTN**, **KCS Jakarta Harmoni**, **KCS Makassar**, **KCS Bandung**), dan **Periode** tanggal kosong berhasil menyaring kartu atas, staging tiket, tipe properti, serta tabel bawah (termasuk tampilan kosong saat tidak ada data).
+  4. **Kartu Staging Tiket & Navigasi**: Jumlah masing-masing kartu (**Melengkapi Berkas** `2`, **Proses** `1`, **Booked** `5`, **Cancel** `1`) sudah cocok dengan total **9** tiket di **Ticket Aset Baru**, dan tombol **Lihat Tiket** berhasil membuka halaman **Ticket Aset Baru**.
+  5. **Grafik Portofolio & Tipe Properti**: Tombol ganti periode **MTD (Bulan Ini)**, **Q4 2026**, dan **YTD 2026** berhasil mengganti batang grafik; ringkasan **Distribusi Tipe Properti Aset** (**38 Total Unit**: Rumah `30`, Proyek Perumahan `3`, Apartemen `4`, Gedung Kantor `1`) cocok dengan total unit terdaftar di menu **Aset Baru**.
+* **Temuan Bug High & Critical (Menunggu ACC ke Huly)**:
+  * **[Critical] Total Pipeline Aktif salah hitung**: Tertulis `7 Tiket • Rp 14,67 M`, padahal jumlah kartu tahap aktif (`2 + 1 + 5`) adalah `8 Tiket • Rp 14,79 M` (ikut dikurangi `1` tiket **Cancel**).
+  * **[Critical] Kolom tabel Entitas Developer dobel & tergeser**: Ada `8` kolom tahap ganda; angka developer masuk ke `4` kolom kanan, sedangkan **Total Rekonsiliasi** mengisi `4` kolom kiri dan tampil `-` di kanan.
+  * **[High] Card "4 Mitra Pengembang PKS Aktif" tidak sinkron**: Panel sebelah tertulis `5 Developer` (`3` Jabar + `2` DKI), sementara di **List Developer** ada `23` mitra aktif dengan `0` nomor PKS.
+  * **[High] Card "Total Plafond Aset Terdaftar" salah sumber nilai**: Tertulis `Rp 14,9 M` (total nominal `9` tiket), bukan nilai total aset terdaftar `Rp 28,4 Miliar` (`38` unit).
+  * **[High] Akumulasi grafik portofolio selalu `Rp 0,00 Miliar`**: Nilai **Akumulasi s.d. 3 Des 2026** tidak bertambah di mode **MTD**, **Q4 2026**, maupun **YTD 2026**.
+* **Catatan Kecil & Belum Dicek**:
+  * Tombol **Reset** menyisakan teks provinsi lama di kotak filter saat dibuka ulang; filter **Periode** global tidak memengaruhi grafik portofolio; **Lihat Tiket** belum otomatis memfilter status; pin **DKI JAKARTA** menimpa sebagian pin **JAWA BARAT**; unit **Distribusi Tipe Properti** ikut menghitung aset draf/menunggu verifikasi.
+  * Belum dicek: hak akses peran selain **Superadmin** (**Helpdesk** / **FSO**) serta **pagination** tabel multi-halaman (saat ini baru `4` developer / `1` halaman).
+
 ---
 
 ## 2. Arsip Riwayat Kerja & Audit Sebelumnya di Obsidian
