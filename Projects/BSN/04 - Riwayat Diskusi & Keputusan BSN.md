@@ -60,14 +60,17 @@ project: BSN Lelang & Aset Baru
   1. **Daftar Developer via External**: Sudah bisa mendaftar sebagai developer melalui portal eksternal (**List Developer** → **Daftar sebagai Developer**) menggunakan akun Google (`muhammaddanihaikal.dev@gmail.com`).
   2. **Reject Pendaftaran Developer di Internal**: Sudah bisa menolak pengajuan di menu **Developer** → **Approval Developer** (`DEV-REG-2026-000010` — **[AUTO-QA] PT Dani Dev 202612031144**), dan status di profil nasabah (tab **Ditolak** pada menu **Pengajuan Developer**) langsung terbarui beserta alasan penolakannya.
   3. **Approve Pendaftaran Developer di Internal**: Sudah bisa menyetujui pengajuan di menu **Developer** → **Approval Developer** (`DEV-REG-2026-000011` — **[AUTO-QA] Dani Dev Approve 202612031148**), muncul notifikasi `"Pengajuan developer berhasil disetujui"` dan status berubah menjadi **Disetujui** (**Rekanan Aktif**, `CIF: 1234`, `Dev: DEV-BSN-1234`).
+  4. **Sinkronisasi Riwayat Profil Nasabah (Uji Ulang `dainnaxjakarta94@gmail.com`)**: Sudah terverifikasi penuh untuk **Reject** (`DEV-REG-2026-000012` → tab **Ditolak (1)** beserta alasan penolakan asli) dan **Approve** (`DEV-REG-2026-000013` → tab **Disetujui (1)** dengan kode `DEV-BSN-0347`), serta seluruh tab filter di **Pengajuan Developer** menyaring kartu dengan benar.
 * **Data Uji yang Tersimpan & Terverifikasi**:
-  * **[AUTO-QA] PT Dani Dev 202612031144** (`DEV-REG-2026-000010`) → status **Ditolak** (`1 Developer` pada ringkasan **Approval Developer**).
-  * **[AUTO-QA] Dani Dev Approve 202612031148** (`DEV-REG-2026-000011`, `NIB: 2026120311482`, `NPWP: 9920261203114802`) → status **Disetujui** (**Rekanan Aktif**, **Kabupaten Bogor, Jawa Barat**, `CIF: 1234`, `Dev: DEV-BSN-1234`).
+  * **[AUTO-QA] PT Dani Dev 202612031144** (`DEV-REG-2026-000010`) → status **Ditolak**.
+  * **[AUTO-QA] Dani Dev Approve 202612031148** (`DEV-REG-2026-000011`, `NIB: 2026120311482`, `NPWP: 9920261203114802`) → status **Disetujui** (`CIF: 1234`, `Dev: DEV-BSN-1234`, akun `muhammaddanihaikal.dev@gmail.com` naik ke **Verified Developer**).
+  * **[AUTO-QA] Dani Dev Reject 202612031344** (`DEV-REG-2026-000012`, `NIB: 2026120313441`) → status **Ditolak** (`[AUTO-QA] Alasan penolakan uji history 202612031345`).
+  * **[AUTO-QA] Dani Dev Approve 202612031347** (`DEV-REG-2026-000013`, `NIB: 2026120313472`) → status **Disetujui** (`CIF: 99120347`, `Dev: DEV-BSN-0347`).
 * **Catatan Kecil & Yang Belum Dicek**:
-  * Modal **Alasan Penolakan** di tabel **Approval Developer** internal hanya menampilkan `"Registrasi Dibatalkan"` (berbeda dari teks lengkap di profil nasabah).
-  * Pilihan multi-segmen (**Subsidi** & **Non Subsidi**) hanya terbaca **Subsidi** di tabel **Approval Developer**, sedangkan di halaman detail sempat tampil kode mentah `01jptsub0000000000 & 01jptnon0000000000`.
+  * Tabel **Approval Developer** internal masih menulis `"Registrasi Dibatalkan"` dan modal **Alasan Penolakan** menampilkan `"Registrasi Ditolak"` (berbeda dari teks alasan penolakan lengkap di profil nasabah).
+  * Pilihan multi-segmen (**Subsidi** & **Non Subsidi**) hanya terbaca **Subsidi** di tabel **Approval Developer**, sedangkan di halaman detail sempat tampil kode mentah `01jptsub0000000000 & 01jptnon0000000000`; di **List Developer** internal, `DEV-BSN-0347` tampil **Segmen belum diisi**.
   * Kolom **TGL PENGAJUAN** masih menampilkan `Approved by -` pada data baru yang sudah **Disetujui**, tombol **Generate CIF** memunculkan **3** proyek bawaan (**Grand Harmoni Cibubur**, **Graha Harmoni Residence**, **Harmoni Commercial Park**), dan baris **Menunggu Approval** belum memiliki tombol **Lihat Detail**.
-  * Belum dicek ulang: tampilan tab **Disetujui** di profil nasabah pasca-approve serta perpindahan akses akun Google menjadi Portal Developer.
+  * Pada `DEV-REG-2026-000013` yang memakai email `@example.com` di form, akun `dainnaxjakarta94@gmail.com` tetap berstatus **Investor Terverifikasi** (belum otomatis berpindah ke **Portal Developer** seperti akun pertama yang memakai email Google-nya sendiri).
 
 ---
 
