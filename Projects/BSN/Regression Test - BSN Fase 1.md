@@ -52,7 +52,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 1 | **Authentication** | 4 | ⏳ Pending (0/4) | Logout (2), Login (1), Lupa Kata Sandi (1) |
 | 2 | **User Management** | 9 | ⏳ Pending (0/9) | Role (4), User (2), User Block (2), User External (1) |
 | 3 | **Office Management** | 3 | ⏳ Pending (0/3) | Office Type (3) |
-| 4 | **Developer** | 4 | 🔄 Reported (1/4) | List Developer (4 — BSN_I-202 sudah diinput ke Huly, parent BSN_I-7) |
+| 4 | **Developer** | 4 | 🔄 Reported (1/4) | List Developer (4 — BSN_I-205 sudah diinput ke Huly, parent BSN_I-7) |
 | 5 | **Media & Information** | 3 | ⏳ Pending (0/3) | FAQ (1), Article (1), Banner Setting (1) |
 | 6 | **Authentication (External)** | 19 | ✅ Reported (3/19) | Register Nasabah (8), Login (8), Lupa Kata Sandi (2), Logout (1) — 3 issue Register Nasabah diinput ke Huly: HULY-121, HULY-123, HULY-124 (parent HULY-35) |
 | 7 | **Beranda (External)** | 2 | ⏳ Pending (0/2) | Header (2) |
@@ -1507,7 +1507,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 
 > * **Menu**: Developer → List Developer → Create Developer
 > * **Status**: Open
-> * **Huly**: BSN_I-202 (sudah diinput ke Huly — parent BSN_I-7)
+> * **Huly**: BSN_I-205 (sudah diinput ke Huly — parent BSN_I-7)
 > * **Overview**: Pada form Tambah Developer, pilihan pada dropdown Kantor Cabang BSN Pengampu (Supervisi) hanya menampilkan "Menara BTN" saja, padahal di menu Offices terdapat 35 kantor cabang terdaftar. Harusnya: Dropdown Kantor Cabang BSN Pengampu (Supervisi) menampilkan seluruh kantor cabang BSN yang terdaftar.
 > * **Expected**: Dropdown Kantor Cabang BSN Pengampu (Supervisi) menampilkan seluruh daftar kantor cabang terdaftar (35 kantor)
 > * **Actual**: Dropdown Kantor Cabang BSN Pengampu (Supervisi) hanya menampilkan satu pilihan, yaitu "Menara BTN"

@@ -50,7 +50,7 @@ project: BSN Lelang & Aset Baru
 * **Data Uji yang Tersimpan & Terverifikasi**:
   * **PT Griya Nusantara Jaya** (`GNJ`, Kabupaten Bogor, status aktif) → tercatat **0 Unit**, **1 Properti • 2 Klaster** di **List Developer** dan **1 Proyek • 2 Klaster Aktif** di **Dashboard Developer**.
 * **Catatan Kecil & Batasan Tersisa**:
-  * Dropdown **Kantor Cabang Pengampu** pada form tambah developer hanya menampilkan **Menara BTN** (dilaporkan ke Huly sebagai `BSN_I-202`).
+  * Dropdown **Kantor Cabang Pengampu** pada form tambah developer hanya menampilkan **Menara BTN** (dilaporkan ke Huly sebagai `BSN_I-205`).
   * Pilihan **Kota / Kabupaten** saat **Tambah Proyek** tidak ikut tersimpan sehingga lokasi proyek hanya tampil **Jawa Barat**.
   * Klik **Tambah Tipe** langsung dari baris klaster belum otomatis mengisi pilihan **Klaster** di modal (harus dipilih manual dari dropdown).
   * Form **Ubah Mitra Developer** belum menyediakan kolom edit **PIC Utama** (detail **PT Griya Nusantara Jaya** masih menampilkan `[AUTO-QA] PIC Internal`).
