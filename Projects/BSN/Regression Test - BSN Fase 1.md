@@ -1523,7 +1523,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Menu**: Developer → Dashboard Developer
 > * **Status**: Open
 > * **Huly**: BSN_I-207 (sudah diinput ke Huly — parent BSN_I-52)
-> * **Overview**: Pada card Realisasi Akad Pembiayaan di halaman Dashboard Developer, jumlah Closing Akad tetap tampil "0 Closing Akad", padahal pada card yang sama tertera Plafon Cair YTD sebesar Rp 9,0 Miliar, grafik tren menunjukkan 5 akad (4 di November dan 1 di Desember), serta tabel performa developer dan menu Ticket Aset Baru mencatat 5 akad yang sudah selesai/lunas. Harusnya: Card Realisasi Akad Pembiayaan menampilkan jumlah Closing Akad sesuai data realisasi akad yang sudah cair (5 Closing Akad).
+> * **Overview**: Card Realisasi Akad Pembiayaan menampilkan "0 Closing Akad", padahal di bawahnya tercatat Plafon Cair YTD Rp 9,0 Miliar serta grafik dan tabel sudah mencatat 5 akad selesai. Harusnya: Card Realisasi Akad Pembiayaan menampilkan jumlah Closing Akad sesuai data yang sudah cair (5 Closing Akad).
 > * **Expected**: Card Realisasi Akad Pembiayaan menampilkan jumlah Closing Akad sesuai data akad cair (5 Closing Akad)
 > * **Actual**: Card Realisasi Akad Pembiayaan menampilkan 0 Closing Akad meskipun Plafon Cair YTD tercatat Rp 9,0 Miliar dan terdapat 5 akad pada grafik serta tabel
 > * **Evidence Awal**:
