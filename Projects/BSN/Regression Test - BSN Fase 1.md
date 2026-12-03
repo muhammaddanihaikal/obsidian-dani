@@ -57,14 +57,14 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 6 | **Authentication (External)** | 19 | ✅ Reported (3/19) | Register Nasabah (8), Login (8), Lupa Kata Sandi (2), Logout (1) — 3 issue Register Nasabah diinput ke Huly: HULY-121, HULY-123, HULY-124 (parent HULY-35) |
 | 7 | **Beranda (External)** | 2 | ⏳ Pending (0/2) | Header (2) |
 | 8 | **User Profile (External)** | 3 | 🔄 Reported (1/3) | Profile Tabs (1), Profil dan Berkas Tersimpan (1), Daftar Peminatan (1 — HULY-151 sudah diinput ke Huly, parent HULY-41) |
-| 9 | **Stock Management** | 15 | ✅ Reported (6/15) | Aset Baru (12), Approval Aset Baru (3) — 6 issue sudah diinput ke Huly: BSN_I-169 s.d. BSN_I-174 |
+| 9 | **Stock Management** | 16 | ✅ Reported (7/16) | Aset Baru (12), Approval Aset Baru (4) — 7 issue sudah diinput ke Huly: BSN_I-169 s.d. BSN_I-174, BSN_I-212 |
 | 10 | **Aset Baru (External)** | 8 | 🔄 Reported (3/8) | Filter Pencarian (1), Card Aset (1), Detail Aset (2 — HULY-150 dihapus dari Huly 2 Des, simpan draf), Katalog (2 — HULY-109; HULY-152 dihapus dari Huly 2 Des), Form Pengajuan Peminatan (2 — HULY-110, HULY-153) |
 | 11 | **Simulasi Pembiayaan (External)** | 1 | ⏳ Pending (0/1) | Form Simulasi (1) |
 | 12 | **Daftar Developer (External)** | 1 | ⏳ Pending (0/1) | Card Developer (1) |
 | 13 | **Leads & Tiket Aset Baru** | 6 | ✅ Reported (2/6) | Tiket Aset Baru (3) — ketiganya dihapus dari Huly 25 Nov (BSN_I-182, BSN_I-183, BSN_I-184), Leads Aset Baru (3) — BSN_I-185, BSN_I-186 (BSN_I-187 dihapus dari Huly 25 Nov) |
 | 14 | **Aset Saya (Developer)** | 12 | 🔄 Reported (3/12) | Pengajuan Aset Baru (8 — HULY-144 dihapus dari Huly 2 Des), List Aset Saya (1 — HULY-146 sudah diinput ke Huly), Detail Aset (2 — HULY-147 sudah diinput ke Huly; HULY-154 dihapus dari Huly 2 Des, simpan draf), Master Hierarki Aset (1 — HULY-155 sudah diinput ke Huly) |
 | 15 | **Bandingkan (External)** | 1 | ✅ Reported (1/1) | Bandingkan Aset (1 — HULY-149 sudah diinput ke Huly, parent HULY-11) |
-| **Total** | | **93** | **22 Reported / 71 Pending** | |
+| **Total** | | **94** | **23 Reported / 71 Pending** | |
 
 ---
 
@@ -73,7 +73,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | Status | Total | Rincian Issue |
 |--------|:-----:|---------------|
 | 🟢 **Done** | 3 | • `Internal/User Management/User/01`: Dropdown Kantor pada Form Tambah User Kosong<br>• `Internal/Stock Management/Approval Aset Baru/01`: Value pada Kolom Spesifikasi Unit dan Jumlah Unit Belum Tampil (`BSN_I-171`)<br>• `Internal/Stock Management/Approval Aset Baru/03`: File Bukti pada Approval Pengurangan Unit Tidak Bisa Dibuka (`BSN_I-174`) |
-| 🔴 **Open** | 85 | 43 Issue Internal, 30 Issue External, 12 Issue Developer |
+| 🔴 **Open** | 86 | 44 Issue Internal, 30 Issue External, 12 Issue Developer |
 | 🟡 **Catatan / Klarifikasi** | 2 | • `External/Authentication/Register Nasabah/03`: Validasi Kata Sandi Breached Muncul di Akhir<br>• `External/Authentication/Login/05`: Label Banner Login External Tertulis Sistem Portal Internal |
 | 🔄 **Re-Open** | 3 | • `External/Aset Baru/Card Aset/01`: Informasi Developer & Harga Coret Belum Sesuai<br>• `External/Aset Baru/Filter Pencarian/01`: Filter Jenis Properti Belum Berfungsi<br>• `External/Daftar Developer/Card Developer/01`: Logo, Segmen, dan Jumlah Aset Belum Sesuai |
 
@@ -269,6 +269,23 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 >   * Preview File Bukti PDF (1 Des 2026): [https://files.catbox.moe/mkrmhg.png](https://files.catbox.moe/mkrmhg.png)
 > * **Catatan Retest**:
 >   * Nama file bukti pada tab `Approval Pengurangan Unit` sudah bisa diklik dan membuka modal pratinjau PDF (`Bukti Pengesahan`) beserta tombol `Buka di Tab Baru`.
+<br>
+
+### 🐞 [BUG] | Kolom Spesifikasi Unit Masih Tampilkan Strip pada Pengajuan Baru
+
+> * **Menu**: Stock Management → Approval Aset Baru
+> * **Status**: Open
+> * **Huly**: BSN_I-212 (sudah diinput ke Huly, Parent: BSN_I-19)
+> * **Overview**: Di daftar Approval Aset Baru, kolom Spesifikasi Unit untuk pengajuan baru masih tampil `LT - / LB -` dan label segmennya tidak muncul. Padahal di menu Aset Baru dan halaman detail, luas tanah, luas bangunan, serta segmennya sudah terisi lengkap.
+> * **Expected**: Kolom Spesifikasi Unit pada Approval Aset Baru menampilkan nilai LT, LB, dan label segmen sesuai data asli yang tersimpan di Aset Baru
+> * **Actual**: Pengajuan baru di Approval Aset Baru menampilkan `LT - / LB -` tanpa label segmen, meskipun di Aset Baru nilainya tampil lengkap (`LT 72 m² / LB 36 m²`, `LT 90 m² / LB 45 m²`, `LT 96 m² / LB 36 m²`)
+> * **Evidence Awal**:
+>   * Approval Aset Baru LT/LB Strip (`04`): `evidence_01_approval_lt_lb_strip_redbox.png` (file lokal di folder issue `Internal/Stock Management/Approval Aset Baru/04 - Kolom Spesifikasi Unit Masih Tampilkan Strip pada Pengajuan Baru`, diupload inline ke Huly)
+>   * Pembanding Menu Aset Baru Terisi (`04`): `evidence_02_aset_baru_lt_lb_terisi_redbox.png` (file lokal di folder issue `Internal/Stock Management/Approval Aset Baru/04 - Kolom Spesifikasi Unit Masih Tampilkan Strip pada Pengajuan Baru`, diupload inline ke Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
 <br>
 
 ### 🐞 [BUG] | Tiket Tidak Terbentuk setelah Lead Ditindaklanjuti

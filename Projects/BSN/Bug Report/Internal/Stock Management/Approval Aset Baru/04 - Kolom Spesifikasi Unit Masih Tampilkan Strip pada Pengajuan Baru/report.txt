@@ -1,0 +1,41 @@
+🐞 [BUG] | Kolom Spesifikasi Unit Masih Tampilkan Strip pada Pengajuan Baru
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Stock Management`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> Di daftar Approval Aset Baru, kolom Spesifikasi Unit untuk pengajuan baru masih tampil `LT - / LB -` dan label segmennya tidak muncul. Padahal di menu Aset Baru dan halaman detail, luas tanah, luas bangunan, serta segmennya sudah terisi lengkap.
+> Harusnya: Kolom Spesifikasi Unit di Approval Aset Baru menampilkan luas tanah, luas bangunan, dan label segmen sesuai data aset yang diajukan.
+
+* **Impact:** Reviewer tidak dapat memeriksa luas tanah, luas bangunan, dan segmen langsung dari tabel antrean sehingga harus membuka detail aset satu per satu.
+* **Frequency:** 100% of the time (untuk pengajuan aset baru terbaru)
+
+## 🛠 Steps to Reproduce
+1. Login ke Portal Internal sebagai Admin (**Superadmin**) lalu buka menu **Stock Management** → **Approval Aset Baru**.
+2. Amati kolom **SPESIFIKASI UNIT** pada baris pengajuan baru (**BSNS-10005**, **BSNS-10004**, dan **JKHS-10016**).
+3. Buka menu **Stock Management** → **Aset Baru** sebagai pembanding untuk ketiga aset yang sama.
+4. Bandingkan tampilan luas tanah (**LT**), luas bangunan (**LB**), dan segmen di kedua tabel.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Kolom **SPESIFIKASI UNIT** pada **Approval Aset Baru** menampilkan nilai **LT**, **LB**, dan label segmen sesuai data asli yang tersimpan di **Aset Baru**. |
+| **Actual** | Pengajuan baru di **Approval Aset Baru** menampilkan **LT - / LB -** tanpa label segmen, meskipun di **Aset Baru** nilainya tampil lengkap (`LT 72 m² / LB 36 m²`, `LT 90 m² / LB 45 m²`, `LT 96 m² / LB 36 m²`). |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome |
+| **User Role** | Admin Internal (Superadmin) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).
