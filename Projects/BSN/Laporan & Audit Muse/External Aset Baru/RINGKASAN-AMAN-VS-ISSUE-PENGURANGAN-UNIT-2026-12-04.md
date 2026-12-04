@@ -39,3 +39,4 @@
 | 2 | Developer | **Riwayat Pengajuan Pengurangan Unit Belum Masuk ke Riwayat Aktivitas Aset** | Draf siap naik (menunggu ACC Huly) | ✅ Approved |
 | 3 | Developer | **Pengurangan Unit Disetujui Tercatat ke Terjual Bukan Memotong Total Unit dan Sisa Stok** | Draf siap naik (menunggu ACC Huly) | ✅ Approved |
 | 4 | Developer & Internal | **Total Unit Langsung Berubah Sebelum Edit Stok Disetujui** | Draf siap naik (menunggu ACC Huly) | ✅ Approved |
+| 5 | Internal | **Stok Unit pada Edit Aset Bisa Diubah Lebih Kecil dari Jumlah Terjual** | Draf siap naik (menunggu ACC Huly) | ✅ Approved |
