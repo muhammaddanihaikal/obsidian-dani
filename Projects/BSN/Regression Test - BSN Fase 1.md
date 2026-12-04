@@ -1626,8 +1626,8 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 ### 🐞 [BUG] | Unit Stok Nol Tidak Tampilkan Penanda Habis dan Tombol Peminatan Tetap Aktif
 
 > * **Menu**: Aset Baru (External) → Detail Aset
-> * **Status**: Open
-> * **Huly**: HULY-156 (sudah diinput ke Huly — parent HULY-8)
+> * **Status**: Dihapus / Batal Input
+> * **Huly**: HULY-156 — DIHAPUS dari Huly 4 Des 2026 atas arahan Dani (digabung/disimpan sebagai draf)
 > * **Overview**: Unit aset baru yang stoknya sudah habis (`0` unit di Internal) tetap tampil normal di katalog External tanpa penanda stok habis, dan tombol Ajukan Peminatan Unit masih aktif untuk diklik. Harusnya: Unit dengan stok `0` menampilkan keterangan stok habis serta menonaktifkan tombol Ajukan Peminatan Unit (atau tidak ditayangkan di katalog publik).
 > * **Expected**: Aset dengan stok `0` menampilkan label stok habis atau tidak tayang, serta tombol Ajukan Peminatan Unit dinonaktifkan
 > * **Actual**: Tidak ada penanda stok habis pada `MKSS-10005` dan tombol Ajukan Peminatan Unit tetap aktif
@@ -1642,8 +1642,8 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 ### 🐞 [BUG] | Stok Unit Detail Aset Tampil Strip dan Ready Stock Muncul saat Stok Nol
 
 > * **Menu**: Aset Baru (External) → Detail Aset
-> * **Status**: Open
-> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 3 Des 2026 — Parent: HULY-8, Linked: HULY-156)
+> * **Status**: Hold / Draf
+> * **Huly**: Hold — tidak dinaikkan ke Huly 4 Des 2026 atas arahan Dani (simpan sebagai draf, Parent: HULY-8)
 > * **Overview**: (1) Kolom STOK UNIT di halaman Detail Aset selalu menampilkan tanda strip (-), padahal unit masih punya stok dan di katalog tampil lencana SISA 1 UNIT (BSNS-10002). (2) Pada unit berstok 0 (MKSS-10005 dan JPMS-10014), lencana READY STOCK masih tampil dengan tombol Ajukan KPR / Form Leads dan Ajukan Pembiayaan aktif, serta kartu katalog tidak menampilkan penanda stok habis. Harusnya: Kolom STOK UNIT menampilkan angka sisa stok sebenarnya, sedangkan unit berstok 0 menampilkan keterangan habis dan menonaktifkan tombol pengajuan.
 > * **Expected**: Kolom STOK UNIT menampilkan sisa stok aktual, dan unit berstok 0 menampilkan penanda habis serta menonaktifkan tombol pengajuan
 > * **Actual**: Kolom STOK UNIT selalu menampilkan tanda strip (-), unit berstok 0 tetap berlabel READY STOCK tanpa tanda habis, dan tombol Ajukan KPR / Form Leads serta Ajukan Pembiayaan masih aktif
@@ -1711,7 +1711,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 
 > * **Menu**: User Profile (External) → Daftar Peminatan
 > * **Status**: Open
-> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 4 Des 2026 — Parent: HULY-41, Linked: HULY-151)
+> * **Huly**: HULY-160 (sudah diinput ke Huly — parent HULY-41, Assignee: Aulia Ramadhan)
 > * **Overview**: (1) Transaksi nasabah (#ENT-01m8-0495) yang sudah mencapai tahap Disetujui lalu dibatalkan otomatis karena stok unit habis tampil sebagai Terminal State: Dibatalkan • Tahap 1. (2) Banner utama menampilkan Pengajuan Peminatan Pembiayaan Tidak Disetujui dengan alasan Analisis & Scoring Kelayakan (DSR threshold) dan label Keputusan Final Komite Pembiayaan. (3) Bagian bawah detail ikut menampilkan panel Keterbukaan Syariah: Dasar Keputusan Penolakan. Harusnya: Halaman detail transaksi yang dibatalkan otomatis akibat stok habis menampilkan keterangan bahwa kuota unit sudah habis tanpa narasi penolakan kelayakan kredit.
 > * **Expected**: Halaman detail transaksi yang dibatalkan otomatis akibat stok habis menampilkan alasan bahwa unit properti sudah habis terjual tanpa banner penolakan kredit
 > * **Actual**: Halaman detail #ENT-01m8-0495 menampilkan Terminal State: Dibatalkan • Tahap 1, banner Tidak Disetujui (DSR threshold), dan panel Keterbukaan Syariah: Dasar Keputusan Penolakan
