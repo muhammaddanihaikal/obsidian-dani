@@ -1,0 +1,43 @@
+🐞 [BUG] | Pembatalan Otomatis karena Stok Habis Menampilkan Alasan Penolakan Kredit
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Daftar Peminatan`
+**Linked Issue/PR:** #HULY-151
+
+## 📖 Overview
+> 1. Transaksi nasabah (**#ENT-01m8-0495**) yang sudah mencapai tahap **Disetujui** lalu dibatalkan otomatis oleh sistem karena kuota unit habis ditampilkan sebagai **Dibatalkan** pada **Tahap 1 (Leads Masuk)**.
+> 2. Banner utama di portal nasabah menampilkan keterangan **Pengajuan Peminatan Pembiayaan Tidak Disetujui** dengan alasan **Analisis & Scoring Kelayakan (DSR threshold)** dan label **Keputusan Final Komite Pembiayaan**, bukan informasi bahwa stok unit telah habis.
+> 3. Bagian bawah halaman detail ikut menampilkan panel **Keterbukaan Syariah: Dasar Keputusan Penolakan** meskipun transaksi gugur akibat stok unit habis terjual, bukan karena penilaian kredit nasabah.
+> Harusnya: Halaman detail pengajuan yang dibatalkan otomatis karena kuota habis menampilkan keterangan bahwa unit properti sudah habis terjual tanpa narasi penolakan kelayakan kredit.
+
+* **Impact:** Nasabah mengira pengajuan pembiayaan ditolak karena skor kredit tidak layak, padahal penyebab sebenarnya adalah kuota unit sudah habis.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Ajukan peminatan pada unit sisa **1 Unit** (**BSNS-10008**) menggunakan akun nasabah (**Ratna Permata**), lalu proses pengajuan tersebut di Internal hingga tahap **Disetujui**.
+2. Dari Portal Internal, ajukan dan setujui pengurangan manual **-1 Unit** pada **BSNS-10008** sehingga stok menjadi **0** dan sistem membatalkan tiket **#ENT-01m8-0495** secara otomatis.
+3. Login ke Portal External sebagai **Ratna Permata**, buka menu **Daftar Peminatan Aset**, lalu masuk ke halaman detail **#ENT-01m8-0495**.
+4. Periksa badge status, progres tahapan, banner utama, serta bagian **Keterbukaan Syariah: Dasar Keputusan Penolakan** pada halaman tersebut.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Halaman detail transaksi yang dibatalkan otomatis akibat stok habis menampilkan alasan bahwa unit properti telah habis terjual tanpa banner penolakan kredit. |
+| **Actual** | Halaman detail **#ENT-01m8-0495** menampilkan **Terminal State: Dibatalkan • Tahap 1**, banner **Pengajuan Peminatan Pembiayaan Tidak Disetujui (DSR threshold)**, serta panel **Keterbukaan Syariah: Dasar Keputusan Penolakan**. |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome (Desktop 1920x1080) |
+| **User Role** | Nasabah External (Investor Terverifikasi) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

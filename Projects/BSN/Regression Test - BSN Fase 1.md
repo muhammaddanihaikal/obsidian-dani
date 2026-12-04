@@ -43,6 +43,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 32 | User Profile (External) | Daftar Peminatan | 🐞 Bug |
 | 33 | Aset Saya (Developer) | Master Hierarki Aset | 🐞 Bug |
 | 34 | Dashboard | Dashboard Aset Baru | 🐞 Bug |
+| 35 | Leads Saya (Developer) | Input Lead Baru | 🐞 Bug |
 
 ---
 
@@ -57,16 +58,17 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 5 | **Media & Information** | 3 | ⏳ Pending (0/3) | FAQ (1), Article (1), Banner Setting (1) |
 | 6 | **Authentication (External)** | 19 | ✅ Reported (3/19) | Register Nasabah (8), Login (8), Lupa Kata Sandi (2), Logout (1) — 3 issue Register Nasabah diinput ke Huly: HULY-121, HULY-123, HULY-124 (parent HULY-35) |
 | 7 | **Beranda (External)** | 2 | ⏳ Pending (0/2) | Header (2) |
-| 8 | **User Profile (External)** | 4 | 🔄 Reported (1/4) | Profile Tabs (1), Profil dan Berkas Tersimpan (1), Daftar Peminatan (2 — HULY-151 sudah diinput ke Huly, parent HULY-41; 1 temuan baru 4 Des pending Huly 404) |
+| 8 | **User Profile (External)** | 5 | 🔄 Reported (1/5) | Profile Tabs (1), Profil dan Berkas Tersimpan (1), Daftar Peminatan (3 — HULY-151 sudah diinput ke Huly, parent HULY-41; 2 temuan baru 4 Des pending Huly 404) |
 | 9 | **Stock Management** | 21 | 🔄 Reported (9/21) | Aset Baru (16), Approval Aset Baru (5) — 9 issue sudah diinput ke Huly: BSN_I-169 s.d. BSN_I-174, BSN_I-212, BSN_I-218, BSN_I-219; 3 temuan baru 3 Des pending Huly (404) |
 | 10 | **Aset Baru (External)** | 10 | 🔄 Reported (4/10) | Filter Pencarian (1), Card Aset (1), Detail Aset (4 — HULY-156 sudah diinput ke Huly, parent HULY-8; HULY-150 dihapus dari Huly 2 Des, simpan draf; 1 temuan baru 3 Des pending Huly 404), Katalog (2 — HULY-109; HULY-152 dihapus dari Huly 2 Des), Form Pengajuan Peminatan (2 — HULY-110, HULY-153) |
 | 11 | **Simulasi Pembiayaan (External)** | 1 | ⏳ Pending (0/1) | Form Simulasi (1) |
 | 12 | **Daftar Developer (External)** | 1 | ⏳ Pending (0/1) | Card Developer (1) |
-| 13 | **Leads & Tiket Aset Baru** | 10 | 🔄 Reported (2/10) | Tiket Aset Baru (5 — BSN_I-182, BSN_I-183, BSN_I-184 dihapus 25 Nov; 2 temuan baru 4 Des pending Huly 404), Leads Aset Baru (5 — BSN_I-185, BSN_I-186; BSN_I-187 dihapus 25 Nov; 2 temuan baru 4 Des pending Huly 404) |
+| 13 | **Leads & Tiket Aset Baru** | 11 | 🔄 Reported (2/11) | Tiket Aset Baru (6 — BSN_I-182, BSN_I-183, BSN_I-184 dihapus 25 Nov; 3 temuan baru 4 Des pending Huly 404), Leads Aset Baru (5 — BSN_I-185, BSN_I-186; BSN_I-187 dihapus 25 Nov; 2 temuan baru 4 Des pending Huly 404) |
 | 14 | **Aset Saya (Developer)** | 13 | 🔄 Reported (3/13) | Pengajuan Aset Baru (8 — HULY-144 dihapus dari Huly 2 Des), List Aset Saya (2 — HULY-146 sudah diinput ke Huly; 1 temuan baru 3 Des pending Huly 404), Detail Aset (2 — HULY-147 sudah diinput ke Huly; HULY-154 dihapus dari Huly 2 Des, simpan draf), Master Hierarki Aset (1 — HULY-155 sudah diinput ke Huly) |
 | 15 | **Bandingkan (External)** | 2 | ✅ Reported (2/2) | Bandingkan Aset (2 — HULY-149, HULY-157 sudah diinput ke Huly, parent HULY-11) |
 | 16 | **Dashboard** | 5 | ✅ Reported (5/5) | Dashboard Aset Baru (5 — BSN_I-220 s.d. BSN_I-224 sudah diinput ke Huly, parent BSN_I-27) |
-| **Total** | | **113** | **32 Reported / 81 Pending** | |
+| 17 | **Leads Saya (Developer)** | 1 | ⏳ Pending (0/1) | Input Lead Baru (1 — temuan baru 4 Des pending Huly 404) |
+| **Total** | | **116** | **32 Reported / 84 Pending** | |
 
 ---
 
@@ -75,7 +77,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | Status | Total | Rincian Issue |
 |--------|:-----:|---------------|
 | 🟢 **Done** | 3 | • `Internal/User Management/User/01`: Dropdown Kantor pada Form Tambah User Kosong<br>• `Internal/Stock Management/Approval Aset Baru/01`: Value pada Kolom Spesifikasi Unit dan Jumlah Unit Belum Tampil (`BSN_I-171`)<br>• `Internal/Stock Management/Approval Aset Baru/03`: File Bukti pada Approval Pengurangan Unit Tidak Bisa Dibuka (`BSN_I-174`) |
-| 🔴 **Open** | 105 | 58 Issue Internal, 34 Issue External, 13 Issue Developer |
+| 🔴 **Open** | 108 | 59 Issue Internal, 35 Issue External, 14 Issue Developer |
 | 🟡 **Catatan / Klarifikasi** | 2 | • `External/Authentication/Register Nasabah/03`: Validasi Kata Sandi Breached Muncul di Akhir<br>• `External/Authentication/Login/05`: Label Banner Login External Tertulis Sistem Portal Internal |
 | 🔄 **Re-Open** | 3 | • `External/Aset Baru/Card Aset/01`: Informasi Developer & Harga Coret Belum Sesuai<br>• `External/Aset Baru/Filter Pencarian/01`: Filter Jenis Properti Belum Berfungsi<br>• `External/Daftar Developer/Card Developer/01`: Logo, Segmen, dan Jumlah Aset Belum Sesuai |
 
@@ -523,6 +525,23 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Actual**: Persentase VoA tampil -17,08%, tombol berlabel + Create Leads, avatar broken image, dan posisi card Board kembali ke kolom asal setelah reload
 > * **Evidence Awal**:
 >   * VoA, Create Leads & Avatar Board (`05`): `evidence_01_tiket_board_voa_create_leads_redbox.png` (file lokal di folder issue `Internal/Stock Management/Tiket Aset Baru/05 - Perpindahan Card Board Kembali Setelah Reload dan Hitungan Persentase VoA Salah`, siap upload inline Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
+### 🐞 [BUG] | Transaksi Tetap Lolos saat Stok Unit Habis dan Total Terjual Melebihi Kuota
+
+> * **Menu**: Stock Management → Tiket Aset Baru
+> * **Status**: Open
+> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 4 Des 2026)
+> * **Overview**: (1) Total penjualan unit BSNS-10009 menembus 3 Unit (1 tiket BSN + 2 penjualan manual) dari total rilis 2 Unit, dan pengajuan nasabah pada unit stok 0 (JPMS-10014) tetap lolos hingga Booked (3/2 terjual). (2) Saat sisa stok BSNS-10009 sudah 0 Unit akibat tiket #ENT-01m8-7478 dan Blok M-01, persetujuan pengurangan manual Blok M-02 tetap lolos. (3) Modal Pilih Unit Properti pada Buat Tiket Aset Baru masih menampilkan unit stok 0 (BSNS-10008, BSNS-10007, BSNS-10006, JPMS-10014), dan pengajuan pasca-stok-nol di BSNS-10006 lolos hingga Akad. Harusnya: Sistem memblokir pengajuan tiket baru maupun persetujuan pengurangan manual saat sisa stok unit sudah 0.
+> * **Expected**: Pengajuan tiket baru dan persetujuan pengurangan manual diblokir otomatis saat sisa stok unit sudah 0 sehingga total terjual tidak melebihi total rilis
+> * **Actual**: Persetujuan Blok M-02 lolos di sisa stok 0 (BSNS-10009 terjual 3 dari 2 rilis), JPMS-10014 stok 0 tembus Booked, dan modal Pilih Unit Properti tetap memuat unit stok 0
+> * **Evidence Awal**:
+>   * Oversell 3/2 BSNS-10009 (`06`): `evidence_01_bsns10009_oversold_redbox.png` (file lokal di folder issue `Internal/Stock Management/Tiket Aset Baru/06 - Transaksi Tetap Lolos saat Stok Unit Habis dan Total Terjual Melebihi Kuota`, siap upload inline Huly)
+>   * Pilih Unit Stok 0 (`06`): `evidence_02_pilih_unit_stok_nol_redbox.png` (file lokal di folder issue `Internal/Stock Management/Tiket Aset Baru/06 - Transaksi Tetap Lolos saat Stok Unit Habis dan Total Terjual Melebihi Kuota`, siap upload inline Huly)
 > * **Bukti Retest (Done)**:
 >   * -
 > * **Catatan Retest**:
@@ -1688,6 +1707,22 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 >   * -
 <br>
 
+### 🐞 [BUG] | Pembatalan Otomatis karena Stok Habis Menampilkan Alasan Penolakan Kredit
+
+> * **Menu**: User Profile (External) → Daftar Peminatan
+> * **Status**: Open
+> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 4 Des 2026 — Parent: HULY-41, Linked: HULY-151)
+> * **Overview**: (1) Transaksi nasabah (#ENT-01m8-0495) yang sudah mencapai tahap Disetujui lalu dibatalkan otomatis karena stok unit habis tampil sebagai Terminal State: Dibatalkan • Tahap 1. (2) Banner utama menampilkan Pengajuan Peminatan Pembiayaan Tidak Disetujui dengan alasan Analisis & Scoring Kelayakan (DSR threshold) dan label Keputusan Final Komite Pembiayaan. (3) Bagian bawah detail ikut menampilkan panel Keterbukaan Syariah: Dasar Keputusan Penolakan. Harusnya: Halaman detail transaksi yang dibatalkan otomatis akibat stok habis menampilkan keterangan bahwa kuota unit sudah habis tanpa narasi penolakan kelayakan kredit.
+> * **Expected**: Halaman detail transaksi yang dibatalkan otomatis akibat stok habis menampilkan alasan bahwa unit properti sudah habis terjual tanpa banner penolakan kredit
+> * **Actual**: Halaman detail #ENT-01m8-0495 menampilkan Terminal State: Dibatalkan • Tahap 1, banner Tidak Disetujui (DSR threshold), dan panel Keterbukaan Syariah: Dasar Keputusan Penolakan
+> * **Evidence Awal**:
+>   * Auto-Cancel Alasan Penolakan Kredit (`03`): `evidence_01_autocancel_alasan_kredit_redbox.png` (file lokal di folder issue `External/User Profile/Daftar Peminatan/03 - Pembatalan Otomatis karena Stok Habis Menampilkan Alasan Penolakan Kredit`, siap upload inline Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
 ### 🐞 [BUG] | Pencarian Tidak Mencocokkan Nama Developer dan Filter Harga Terbalik Direset Tanpa Validasi
 
 > * **Menu**: Aset Baru (External) → Katalog
@@ -1869,6 +1904,24 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Actual**: Nilai Akumulasi s.d. 3 Des 2026 selalu menampilkan Rp 0,00 Miliar pada ketiga pilihan periode meskipun batang grafik terisi nominal
 > * **Evidence Awal**:
 >   * Akumulasi Grafik Portofolio Rp 0,00 Miliar: `evidence_01_akumulasi_portofolio_nol_redbox.png` (inline Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+
+<br>
+
+### 🐞 [BUG] | Form Input Lead Memilih Unit Stok Nol dan Menampilkan Unit Belum Tayang
+
+> * **Menu**: Leads Saya (Developer) → Input Lead Baru
+> * **Status**: Open
+> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 4 Des 2026)
+> * **Overview**: (1) Saat membuka Input Lead Baru di Portal Developer, Unit Terpilih otomatis mengisi JPMS-10014 (Citra Residence - Harmoni - Tipe 40/50) padahal stoknya 0 tersedia dan statusnya Belum Publish. (2) Saat menekan Ubah Unit, modal Pilih & Ganti Aset Unit Properti tetap memuat unit berstatus Review (JPMS-10011, JPMS-10012) dan Draft (JPMS-10010). (3) Keterangan footer menulis Menampilkan 12 dari 12 unit portofolio tersedia sehingga menyamakan unit stok 0, Belum Publish, Review, dan Draft sebagai unit tersedia. Harusnya: Form hanya memilih otomatis dan menampilkan unit Publish yang stoknya lebih dari 0.
+> * **Expected**: Hanya unit Publish dengan stok lebih dari 0 yang terpilih otomatis dan muncul pada modal Pilih & Ganti Aset Unit Properti
+> * **Actual**: Unit Terpilih otomatis terisi JPMS-10014 (stok 0 dan Belum Publish) dan modal memuat 12 dari 12 unit termasuk status Draft dan Review
+> * **Evidence Awal**:
+>   * Input Lead Otomatis Unit Stok 0 (`01`): `evidence_01_input_lead_stok_nol_redbox.png` (file lokal di folder issue `Developer/Leads Saya/01 - Form Input Lead Memilih Unit Stok Nol dan Menampilkan Unit Belum Tayang`, siap upload inline Huly)
+>   * Modal Ganti Unit Memuat Draft & Review (`01`): `evidence_02_modal_ganti_unit_nonaktif_redbox.png` (file lokal di folder issue `Developer/Leads Saya/01 - Form Input Lead Memilih Unit Stok Nol dan Menampilkan Unit Belum Tayang`, siap upload inline Huly)
 > * **Bukti Retest (Done)**:
 >   * -
 > * **Catatan Retest**:

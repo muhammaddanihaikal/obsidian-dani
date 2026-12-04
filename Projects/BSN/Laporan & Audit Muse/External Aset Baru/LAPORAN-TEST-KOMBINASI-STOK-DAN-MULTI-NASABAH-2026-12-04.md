@@ -44,7 +44,7 @@
   - Diuji pada `BSNS-10008` (`0` stok) hingga Step 3 dan 9/11 unggahan dokumen tanpa peringatan kuota habis *(aksi kirim akhir tertahan pada toast `"Masih ada 2 berkas wajib yang belum diunggah"` karena batasan tool browser uji maksimal 10 input file per tab)*.
 - **Pengurangan Manual Stok `0` & `Input Lead Baru` Portal Developer:**
   - Di Internal Detail (`JPMS-10014`, `BSNS-10006`–`BSNS-10009`) tombol stepper `+` dan `Buka Formulir Pengesahan Pengurangan` terkunci (`disabled`) dengan pesan `"Tidak ada stok yang bisa dikurangi."`.
-  - Di Portal Developer Detail `JPMS-10014` (`01M8XVDYEWF96HKV080FJMSTQ1`), kontrol pengurangan stok juga terkunci (`disabled`). Namun header & tabel Developer masih berstatus `READY` / `Publish` dengan hitungan **`0 tersedia / 2 terjual · total 2`** (tidak menghitung `#ENT-01m8-3234` `Booked`), `Histori Mutasi & Rekonsiliasi` tetap bertuliskan `"Detail mutasi unit belum tersedia pada respons API detail aset"`, dan menu **`Input Lead Baru`** (`/dashboard-portal/leads-saya/input/`) langsung memilih `JPMS-10014` (`Unit Terpilih`) sementara tombol **`Ubah Unit`** tidak membuka pilihan unit apa pun.
+  - Di Portal Developer Detail `JPMS-10014` (`01M8XVDYEWF96HKV080FJMSTQ1`), kontrol pengurangan stok juga terkunci (`disabled`). Namun header & tabel Developer masih berstatus `READY` / `Publish` dengan hitungan **`0 tersedia / 2 terjual · total 2`** (tidak menghitung `#ENT-01m8-3234` `Booked`), `Histori Mutasi & Rekonsiliasi` tetap bertuliskan `"Detail mutasi unit belum tersedia pada respons API detail aset"`, dan menu **`Input Lead Baru`** (`/dashboard-portal/leads-saya/input/`) otomatis memilih `JPMS-10014` (`Unit Terpilih`, stok `0` & `Belum Publish`) sementara modal **`Ubah Unit`** (`Pilih & Ganti Aset Unit Properti`) menampilkan seluruh `12` unit termasuk yang masih `Draft` dan `Review` *(diverifikasi ulang 4 Des pukul 07:34 WIB)*.
 
 ### 2. Blok 2 — Balapan Multi-Nasabah (`1` Unit & `2` Unit) & Aturan Kunci Kuota
 - **Penemuan aturan bisnis (*Stock Lock*):** BSN baru mengunci & mengurangi stok saat transaksi mencapai **`Booked`** (atau saat pengurangan manual disetujui). Selama masih di `Lead`, `New`, `Melengkapi Berkas`, `Diproses`, ataupun `Disetujui`, banyak nasabah boleh memproses unit yang sama secara paralel.
@@ -83,10 +83,10 @@
 
 ## Ringkasan Bug Baru vs Re-Konfirmasi Bug Lama
 
-### Bug Baru yang Ditemukan (Menunggu ACC untuk Masuk Bug Report)
-1. **Stok Unit Jebol Melebihi Kuota Rilis (`3/2`) Karena Pengajuan Pasca-Stok-Nol & Approval Pengurangan Manual Tidak Diblokir saat Sisa Stok `0`** (`Internal` & `External`: kasus `JPMS-10014`, `BSNS-10006`, `BSNS-10008`, `BSNS-10009`).
-2. **Tiket Auto-Cancel Akibat `"Stok aset habis"` Menampilkan Alasan Penolakan Skor Kredit Palsu (`DSR threshold`, `KOL > 2`) dan Status `Refund 100%` di Akun Nasabah** (`External Nasabah`: kasus `#ENT-01m8-4808`, `#ENT-01m8-4055`, `#ENT-01m8-0495`).
-3. **Portal Developer `Input Lead Baru` Otomatis Memilih Unit Stok `0` (`Belum Publish`) dan Tombol `Ubah Unit` Tidak Berfungsi** (`Portal Developer`: `/dashboard-portal/leads-saya/input/`).
+### Bug Baru yang Ditemukan (Sudah Masuk Draf Resmi `Bug Report/` — Pending Huly 404)
+1. **Stok Unit Jebol Melebihi Kuota Rilis (`3/2`) Karena Pengajuan Pasca-Stok-Nol & Approval Pengurangan Manual Tidak Diblokir saat Sisa Stok `0`** (`Internal/Stock Management/Tiket Aset Baru/06`).
+2. **Tiket Auto-Cancel Akibat `"Stok aset habis"` Menampilkan Alasan Penolakan Skor Kredit Palsu (`DSR threshold`) di Akun Nasabah** (`External/User Profile/Daftar Peminatan/03`).
+3. **Portal Developer `Input Lead Baru` Otomatis Memilih Unit Stok `0` (`Belum Publish`) dan Modal `Ubah Unit` Menampilkan Unit `Draft` & `Review`** (`Developer/Leads Saya/01` — *catatan: tombol `Ubah Unit` terverifikasi berfungsi membuka modal pilihan saat dicek ulang 07:34 WIB, namun daftarnya tetap memuat unit non-tayang*).
 
 ### Re-Konfirmasi Bug yang Sudah Terdokumentasi Sebelumnya
 - `Approval Pengurangan Unit -> Tolak` masih gagal **HTTP 400** (`Approval Aset Baru/05`).

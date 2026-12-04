@@ -1,0 +1,43 @@
+🐞 [BUG] | Form Input Lead Memilih Unit Stok Nol dan Menampilkan Unit Belum Tayang
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Leads Saya`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> 1. Saat membuka formulir **Input Lead Baru** di Portal Developer, bagian **Unit Terpilih** otomatis memilih **JPMS-10014** (**Citra Residence - Harmoni - Tipe 40/50**) padahal sisa stok unit tersebut sudah **0 tersedia** dan statusnya **Belum Publish**.
+> 2. Saat menekan tombol **Ubah Unit**, modal **Pilih & Ganti Aset Unit Properti** tetap menampilkan unit yang belum disetujui maupun masih draf, seperti **JPMS-10011** dan **JPMS-10012** (**Review**) serta **JPMS-10010** (**Draft**).
+> 3. Keterangan di kiri bawah modal menulis **Menampilkan 12 dari 12 unit portofolio tersedia**, menyamakan seluruh unit berstok **0**, **Belum Publish**, **Review**, dan **Draft** sebagai unit tersedia untuk diajukan lead.
+> Harusnya: Formulir **Input Lead Baru** hanya memilih otomatis dan menampilkan unit aktif yang sudah tayang serta masih memiliki stok tersedia lebih dari **0**.
+
+* **Impact:** Developer dapat menginput calon pembeli baru pada unit yang stoknya sudah habis atau belum lolos verifikasi dan publikasi BSN.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Login ke Portal Developer menggunakan akun mitra pengembang (**PT Terasrumah Developer**).
+2. Buka menu **Leads Saya** → **Input Lead Baru** (atau klik tombol **Input Lead** dari **Dashboard**).
+3. Amati unit properti yang langsung terisi otomatis pada bagian **Unit Terpilih** (**JPMS-10014** dengan stok **0** dan status **Belum Publish**).
+4. Klik tombol **Ubah Unit**, lalu periksa daftar unit dan keterangan jumlah **unit portofolio tersedia** di dalam modal **Pilih & Ganti Aset Unit Properti**.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Hanya unit yang berstatus **Publish** dan masih memiliki stok tersedia lebih dari **0** yang terpilih otomatis maupun muncul di modal **Pilih & Ganti Aset Unit Properti**. |
+| **Actual** | **Unit Terpilih** otomatis terisi **JPMS-10014** (stok **0** dan **Belum Publish**), dan modal **Pilih & Ganti Aset Unit Properti** menampilkan **12 dari 12 unit portofolio tersedia** termasuk unit berstatus **Draft** dan **Review**. |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome (Desktop 1920x1080) |
+| **User Role** | Developer (PT Terasrumah Developer) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

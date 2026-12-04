@@ -1,0 +1,43 @@
+🐞 [BUG] | Transaksi Tetap Lolos saat Stok Unit Habis dan Total Terjual Melebihi Kuota
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Tiket`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> 1. Total penjualan unit **BSNS-10009** menembus **3 Unit** (**1** tiket BSN + **2** penjualan manual) dari total rilis hanya **2 Unit**, dan pada unit stok **0** (**JPMS-10014**) pengajuan nasabah masih lolos hingga **Booked** (**3/2 terjual**).
+> 2. Saat sisa stok **BSNS-10009** sudah **0 Unit** akibat tiket **#ENT-01m8-7478** (**Booked**) dan **Blok M-01**, pengajuan pengurangan manual kedua (**Blok M-02**) tetap bisa disetujui hingga lolos.
+> 3. Modal **Pilih Unit Properti** pada form **Buat Tiket Aset Baru** masih menampilkan dan mengizinkan pemilihan unit berstok **0** (**BSNS-10008**, **BSNS-10007**, **BSNS-10006**, dan **JPMS-10014**), dan pengajuan pasca-stok-nol pada **BSNS-10006** tetap lolos diproses hingga tahap **Akad**.
+> Harusnya: Sistem memblokir pengajuan tiket baru maupun persetujuan pengurangan manual ketika sisa stok unit sudah **0**, sehingga total unit terjual tidak pernah melebihi total rilis.
+
+* **Impact:** Satu unit properti dapat terjual lebih dari satu kali (oversell) melebihi kuota rilis proyek.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Sediakan unit dengan total rilis **2 Unit** (**BSNS-10009**), ajukan dua pengurangan manual paralel (**Blok M-01** dan **Blok M-02**), lalu selesaikan satu pengajuan nasabah (**#ENT-01m8-7478**) hingga status **Booked** sehingga sisa stok menjadi **1 Unit**.
+2. Buka menu **Stock Management** → **Approval Aset Baru** tab **Approval Pengurangan Stok**, lalu setujui **Blok M-01** (sisa stok menjadi **0 Unit**) dan lanjutkan klik **Setujui** pada baris **Blok M-02**.
+3. Buka halaman detail **BSNS-10009** tab **Histori Mutasi** dan periksa angka **Total Rilis Proyek** dibandingkan **Akumulasi Terjual** serta baris mutasinya.
+4. Buka juga menu **Customer Management** → **Ticket Aset Baru** → **Buat Tiket Aset Baru** dan klik **Pilih Unit** untuk melihat apakah unit berstok **0** (**JPMS-10014**, **BSNS-10006**–**10008**) masih muncul dan dapat dipilih.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Pengajuan tiket baru dan persetujuan pengurangan manual otomatis diblokir saat sisa stok unit sudah **0**, sehingga **Akumulasi Terjual** tidak melebihi **Total Rilis Proyek**. |
+| **Actual** | Persetujuan **Blok M-02** tetap lolos di sisa stok **0 Unit** hingga **BSNS-10009** mencatat **3 Unit** terjual dari **2 Unit** rilis, dan modal **Pilih Unit Properti** tetap menampilkan unit stok **0**. |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome (Desktop 1920x1080) |
+| **User Role** | Admin Internal (Superadmin) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).
