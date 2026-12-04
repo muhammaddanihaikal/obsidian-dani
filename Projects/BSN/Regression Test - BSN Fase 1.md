@@ -358,7 +358,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 >   * Retest 4 Des 2026: Done — Kolom Spesifikasi Unit di Approval Aset Baru (termasuk tab Menunggu Verifikasi) sudah menampilkan LT, LB, kamar, lantai, dan label segmen.
 <br>
 
-### 🐞 [BUG] | Aksi Tolak Pengurangan Unit Gagal Simpan dan Info Sisa Stok Berubah
+### 🐞 [BUG] | Tidak Bisa Melakukan Reject Pengajuan Pengurangan Unit
 
 > * **Menu**: Stock Management → Approval Aset Baru (Tab Approval Pengurangan Stok)
 > * **Status**: Open

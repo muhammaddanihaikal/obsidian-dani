@@ -1,4 +1,4 @@
-🐞 [BUG] | Aksi Tolak Pengurangan Unit Gagal Simpan dan Info Sisa Stok Berubah
+🐞 [BUG] | Tidak Bisa Melakukan Reject Pengajuan Pengurangan Unit
 
 **Priority:** High 🟠
 **Label:** `bug` `triage-needed` `Stock Management`
