@@ -135,7 +135,7 @@ Sebelum unit aset baru bisa dibuat, entitas wajib dibuat berurutan:
 | **Desain UI (Figma)** | — | `BSN Lelang.fig` *(baca langsung via MCP `figcraft`)* |
 | **Bug Report** | `Regression Test - BSN Fase 1.md` & folder `Bug Report\` | `Bug Report\` & `tampungan ss.an\` |
 | **SIT** | `SIT BSN - Format & Standar Penulisan Test Case.md`, `SIT Script Internal/External - BSN Lelang.md` | `SIT\Script Test BSN .xlsx` & `SIT\screenshot\` |
-| **Template Test Case** | `D:\Obsidian\dani\Test Case\TC Template\01` s.d. `05` | `Automation Test\testcase\` (`tc_template.md`, `tc_auth.md`, `tc_aset_baru.md`, `tc_user_management.md`) |
+| **Template Test Case** | `D:\Obsidian\dani\Test Case\TC Template\01` s.d. `05`, `Projects\BSN\Automation Test Cases\` (`tc_template.md`, `internal\tc_auth.md`, `tc_aset_baru.md`, `tc_user_management.md`) | `Automation Test\testcase\` (`tc_template.md`, `tc_auth.md`, `tc_aset_baru.md`, `tc_user_management.md`) |
 | **Automation** | `Automation BSN - Progress & Notes.md` | `Automation Test\` (`AGENTS.md`, `CHEATSHEET.md`, `pages\`, `tests\`) |
 
 > **Akses Desain Figma Offline (`BSN Lelang.fig`)**: AI dapat membuka file `D:\Project\BSN\Fase 1\BSN Lelang.fig` langsung lewat **MCP `figcraft`** (`open_file` → `inspect_document` / `get_node` → `screenshot`, sifatnya *read-only* tanpa menimpa file asli dan tanpa batas kuota bulanan). Halaman yang tersedia di dalamnya: `Thumbnail`, `Mobile Application Page`, `Katalog BSN`, `Asset Design System`, `Internal` (*Aset Lelang* & *Aset Baru*), `External Nasabah`, dan `External Developer`.
