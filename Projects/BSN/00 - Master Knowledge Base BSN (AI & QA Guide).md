@@ -98,6 +98,8 @@ Sebelum unit aset baru bisa dibuat, entitas wajib dibuat berurutan:
 * **Keamanan Edit Excel**: Selalu backup dulu, gunakan **Excel COM Automation** (`UnMerge()` sebelum `ClearContents()`), lakukan verifikasi XML diff, dan **dilarang mengubah baris milik tim**.
 
 > **Panduan Lengkap SIT**: [[SIT BSN - Format & Standar Penulisan Test Case]]
+> **Contoh Script SIT BSN**: [[SIT Script Internal - BSN Lelang]] (181 script) | [[SIT Script External - BSN Lelang]] (98 script)
+> **Template Dasar Test Case (Umum)**: `Test Case\TC Template\01 - Format & Styling.md`, `02 - Alur Bisnis & Judul.md`, `03 - Steps & Expected.md`, `04 - Aturan Fitur Khusus.md` *(catatan: untuk SIT BSN tetap ikuti aturan khusus 9 kolom & 1 kalimat Expected Result di `SIT BSN - Format & Standar Penulisan Test Case`)*
 
 ---
 
@@ -132,7 +134,8 @@ Sebelum unit aset baru bisa dibuat, entitas wajib dibuat berurutan:
 | **FSD** | `FSD\00 - Index & Dokumen Overview.md` (Modul 00–05) | `FSD\BSN Template - FSD.docx` + `assets\` |
 | **Desain UI (Figma)** | — | `BSN Lelang.fig` *(baca langsung via MCP `figcraft`)* |
 | **Bug Report** | `Regression Test - BSN Fase 1.md` & folder `Bug Report\` | `Bug Report\` & `tampungan ss.an\` |
-| **SIT** | `SIT BSN - Format & Standar Penulisan Test Case.md` | `SIT\Script Test BSN .xlsx` & `SIT\screenshot\` |
+| **SIT** | `SIT BSN - Format & Standar Penulisan Test Case.md`, `SIT Script Internal/External - BSN Lelang.md` | `SIT\Script Test BSN .xlsx` & `SIT\screenshot\` |
+| **Template Test Case** | `D:\Obsidian\dani\Test Case\TC Template\01` s.d. `05` | `Automation Test\testcase\` (`tc_template.md`, `tc_auth.md`, `tc_aset_baru.md`, `tc_user_management.md`) |
 | **Automation** | `Automation BSN - Progress & Notes.md` | `Automation Test\` (`AGENTS.md`, `CHEATSHEET.md`, `pages\`, `tests\`) |
 
 > **Akses Desain Figma Offline (`BSN Lelang.fig`)**: AI dapat membuka file `D:\Project\BSN\Fase 1\BSN Lelang.fig` langsung lewat **MCP `figcraft`** (`open_file` → `inspect_document` / `get_node` → `screenshot`, sifatnya *read-only* tanpa menimpa file asli dan tanpa batas kuota bulanan). Halaman yang tersedia di dalamnya: `Thumbnail`, `Mobile Application Page`, `Katalog BSN`, `Asset Design System`, `Internal` (*Aset Lelang* & *Aset Baru*), `External Nasabah`, dan `External Developer`.
