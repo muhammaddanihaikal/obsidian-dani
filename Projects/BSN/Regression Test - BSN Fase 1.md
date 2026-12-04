@@ -1657,6 +1657,22 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 >   * -
 <br>
 
+### 🐞 [BUG] | Kolom Stok Unit Belum Tampil pada Detail Aset
+
+> * **Menu**: Aset Baru (External) → Detail Aset
+> * **Status**: Open
+> * **Huly**: HULY-166 (sudah diinput ke Huly — parent HULY-8, Assignee: Aulia Ramadhan)
+> * **Overview**: Kolom STOK UNIT pada bagian Informasi Spesifikasi Aset Baru hanya menampilkan tanda strip (-), padahal unit tersebut masih memiliki sisa stok (pada card katalog BSNS-10002 tampil lencana SISA 1 UNIT). Harusnya: Kolom STOK UNIT menampilkan angka sisa stok unit yang sebenarnya.
+> * **Expected**: Kolom STOK UNIT menampilkan angka sisa stok aktual yang dimiliki unit tersebut
+> * **Actual**: Kolom STOK UNIT hanya menampilkan tanda strip (-)
+> * **Evidence Awal**:
+>   * Kolom Stok Unit Strip (`05`): `evidence_01_detail_stok_strip_redbox.png` (file lokal di folder issue `External/Aset Baru/Detail Aset/05 - Kolom Stok Unit Belum Tampil pada Detail Aset`, diupload inline ke Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
 ### 🐞 [BUG] | Harga Coret Fiktif, Info Developer Kosong, Link Simulasi Salah, dan Data Petugas Statis Masih Tampil
 
 > * **Menu**: Aset Baru (External) → Detail Aset

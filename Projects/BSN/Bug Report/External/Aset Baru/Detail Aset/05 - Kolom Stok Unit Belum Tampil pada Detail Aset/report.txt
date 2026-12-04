@@ -1,0 +1,41 @@
+🐞 [BUG] | Kolom Stok Unit Belum Tampil pada Detail Aset
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Aset Primary`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> Kolom **STOK UNIT** pada bagian **Informasi Spesifikasi Aset Baru** hanya menampilkan tanda strip (**-**), padahal unit tersebut masih memiliki sisa stok (pada card katalog **BSNS-10002** tampil lencana **SISA 1 UNIT**).
+> Harusnya: Kolom **STOK UNIT** menampilkan angka sisa stok unit yang sebenarnya.
+
+* **Impact:** Nasabah tidak bisa mengetahui jumlah sisa stok unit yang tersedia saat membuka halaman detail aset.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Buka Portal External lalu pilih menu **Aset Baru**.
+2. Temukan card aset **BSNS-10002** (**Vimala Hills - Tipe 36/70**) yang menampilkan lencana **SISA 1 UNIT**, lalu buka halaman detailnya.
+3. Gulir ke bagian **Informasi Spesifikasi Aset Baru**.
+4. Amati isi pada kotak **STOK UNIT**.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Kolom **STOK UNIT** menampilkan angka sisa stok aktual yang dimiliki unit tersebut. |
+| **Actual** | Kolom **STOK UNIT** hanya menampilkan tanda strip (**-**). |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome (Desktop 1920x1080) |
+| **User Role** | Nasabah External |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).
