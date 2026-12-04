@@ -228,8 +228,8 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 ### 🐞 [BUG] | Info Wilayah dan Segmen Developer Masih Tampil Strip pada Form Input
 
 > * **Menu**: Stock Management → Aset Baru
-> * **Status**: Open
-> * **Huly**: BSN_I-218 (sudah diinput ke Huly, Parent: BSN_I-10)
+> * **Status**: Done
+> * **Huly**: BSN_I-218 (Done 4 Des 2026 — Parent: BSN_I-10)
 > * **Overview**: Pada form Input Aset Baru langkah pertama, saat memilih mitra pengembang seperti PT Griya Nusantara Jaya, ringkasan info Wilayah dan Segmen di bawah dropdown masih menampilkan tanda strip (`-`). Padahal data wilayah dan segmen pengembang tersebut sudah terdaftar di sistem.
 > * **Expected**: Kolom Wilayah dan Segmen pada ringkasan developer tampil terisi sesuai data profil pengembang
 > * **Actual**: Kolom Wilayah dan Segmen tampil tanda strip (`Wilayah: - • Segmen: -`) meskipun Kode dan NPWP tampil normal
@@ -238,23 +238,23 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Bukti Retest (Done)**:
 >   * -
 > * **Catatan Retest**:
->   * -
+>   * Retest 4 Des 2026: Done — Saat memilih developer di form Input Aset Baru (One Prime), ringkasan Wilayah (JAWA BARAT) dan Segmen (Subsidi) sudah tampil sesuai profil developer.
 <br>
 
 ### 🐞 [BUG] | Label Segmen Tampilkan Nilai Boolean Mentah dan Beda dengan Portal External
 
 > * **Menu**: Stock Management → Aset Baru
-> * **Status**: Open
-> * **Huly**: BSN_I-219 (sudah diinput ke Huly, Parent: BSN_I-10)
+> * **Status**: Done
+> * **Huly**: BSN_I-219 (Done 4 Des 2026 — Parent: BSN_I-10)
 > * **Overview**: Pada tabel Aset Baru Internal, beberapa aset masih menampilkan teks mentah `true` atau `false` di kolom SPESIFIKASI & SEGMEN alih-alih Subsidi atau Non Subsidi. Selain itu, data aset seperti BSNS-10001 terbaca SUBSIDI di daftar External tetapi tampil Non Subsidi di halaman Bandingkan, serta alamat JKHS-10003 berbeda antara Internal dan External.
 > * **Expected**: Seluruh aset menampilkan label Subsidi atau Non Subsidi dengan rapi, serta data segmen dan alamat seragam di Internal maupun External
 > * **Actual**: Tabel Internal masih menampilkan `true` (`BSNS-10001`, `BSNS-10003`) dan `false` (`JPMS-10013` dkk.), status subsidi `BSNS-10001` berbeda antar halaman External, dan alamat `JKHS-10003` tidak sama
 > * **Evidence Awal**:
 >   * Label Segmen Boolean Mentah (`13`): `evidence_01_internal_segmen_true_redbox.png` (file lokal di folder issue `Internal/Stock Management/Aset Baru/13 - Label Segmen Tampilkan Nilai Boolean Mentah dan Beda dengan Portal External`, diupload inline ke Huly)
 > * **Bukti Retest (Done)**:
->   * -
+>   * `retest_done_2026-12-04.png` (file lokal di folder issue `13 - Label Segmen Tampilkan Nilai Boolean Mentah dan Beda dengan Portal External`)
 > * **Catatan Retest**:
->   * -
+>   * Retest 4 Des 2026: Done — Kolom SPESIFIKASI & SEGMEN di tabel Aset Baru Internal sudah menampilkan label Subsidi atau Non Subsidi (tidak ada lagi true/false).
 <br>
 
 ### 🐞 [BUG] | Stok Tabel Daftar Aset Tidak Berkurang setelah Tiket Booked dan Proyeksi Salah
@@ -344,8 +344,8 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 ### 🐞 [BUG] | Kolom Spesifikasi Unit Masih Tampilkan Strip pada Pengajuan Baru
 
 > * **Menu**: Stock Management → Approval Aset Baru
-> * **Status**: Open
-> * **Huly**: BSN_I-212 (sudah diinput ke Huly, Parent: BSN_I-19)
+> * **Status**: Done
+> * **Huly**: BSN_I-212 (Done 4 Des 2026 — Parent: BSN_I-19)
 > * **Overview**: Di daftar Approval Aset Baru, kolom Spesifikasi Unit untuk pengajuan baru masih tampil `LT - / LB -` dan label segmennya tidak muncul. Padahal di menu Aset Baru dan halaman detail, luas tanah, luas bangunan, serta segmennya sudah terisi lengkap.
 > * **Expected**: Kolom Spesifikasi Unit pada Approval Aset Baru menampilkan nilai LT, LB, dan label segmen sesuai data asli yang tersimpan di Aset Baru
 > * **Actual**: Pengajuan baru di Approval Aset Baru menampilkan `LT - / LB -` tanpa label segmen, meskipun di Aset Baru nilainya tampil lengkap (`LT 72 m² / LB 36 m²`, `LT 90 m² / LB 45 m²`, `LT 96 m² / LB 36 m²`)
@@ -355,7 +355,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 > * **Bukti Retest (Done)**:
 >   * -
 > * **Catatan Retest**:
->   * -
+>   * Retest 4 Des 2026: Done — Kolom Spesifikasi Unit di Approval Aset Baru (termasuk tab Menunggu Verifikasi) sudah menampilkan LT, LB, kamar, lantai, dan label segmen.
 <br>
 
 ### 🐞 [BUG] | Aksi Tolak Pengurangan Unit Gagal Simpan dan Info Sisa Stok Berubah
