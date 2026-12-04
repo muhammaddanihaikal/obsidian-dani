@@ -28,3 +28,13 @@
 ## Belum Dites Penuh
 * Submit akhir **Buat Tiket Aset Baru** Internal pada unit stok **0** (tertahan di 9/11 berkas karena batas teknis tool upload browser).
 * Pembatalan mandiri oleh nasabah (**Batal Peminatan**) pada unit sisa **1** sebelum **Booked**.
+
+---
+
+## Pengelompokan Issue Pengurangan Unit yang Sudah Di-Approve Dani (4 Des 2026)
+
+| No | Portal | Judul Issue | Status Huly | Status Approve |
+|---|---|---|---|---|
+| 1 | Internal | **Tidak Bisa Melakukan Reject Pengajuan Pengurangan Unit** | Dihapus sementara dari Huly (ex `BSN_I-227`) | ✅ Approved |
+| 2 | Developer | **Riwayat Pengajuan Pengurangan Unit Belum Masuk ke Riwayat Aktivitas Aset** | Draf siap naik (menunggu ACC Huly) | ✅ Approved |
+| 3 | Developer | **Pengurangan Unit Disetujui Tercatat ke Terjual Bukan Memotong Total Unit dan Sisa Stok** | Draf siap naik (menunggu ACC Huly) | ✅ Approved |

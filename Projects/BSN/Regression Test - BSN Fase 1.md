@@ -361,8 +361,8 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 ### 🐞 [BUG] | Tidak Bisa Melakukan Reject Pengajuan Pengurangan Unit
 
 > * **Menu**: Stock Management → Approval Aset Baru (Tab Approval Pengurangan Stok)
-> * **Status**: Open
-> * **Huly**: **BSN_I-227** (Parent: BSN_I-19)
+> * **Status**: Approved Dani (Hold Huly)
+> * **Huly**: BSN_I-227 — DIHAPUS sementara dari Huly 4 Des 2026 atas arahan Dani (Parent: BSN_I-19, sudah di-approve untuk kelompok Pengurangan Unit)
 > * **Overview**: (1) Menolak pengajuan pengurangan unit pada modal Tolak pengurangan unit? gagal disimpan meskipun alasan penolakan sudah diisi lengkap. (2) Keterangan Stok sisa pada baris riwayat yang sudah disetujui (BSNS-10004) ikut berubah menjadi Stok sisa: 9 Unit (dari 9), mengikuti stok terbaru bukan sisa stok saat pengajuan diproses. Harusnya: Aksi penolakan berhasil menyimpan alasan dan memindahkan status ke Butuh Revisi / Ditolak, serta riwayat menyimpan angka sisa stok tetap.
 > * **Expected**: Penolakan tersimpan dengan alasan valid dan pindah ke Butuh Revisi / Ditolak, serta Stok sisa riwayat tetap sesuai kondisi saat diproses
 > * **Actual**: Klik Tolak Permohonan gagal menyimpan meski alasan terisi, dan Stok sisa pada riwayat BSNS-10004 ikut berubah menjadi 9 Unit (dari 9)
