@@ -65,7 +65,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 | 12 | **Daftar Developer (External)** | 1 | ⏳ Pending (0/1) | Card Developer (1) |
 | 13 | **Leads & Tiket Aset Baru** | 11 | 🔄 Reported (2/11) | Tiket Aset Baru (6 — BSN_I-182, BSN_I-183, BSN_I-184 dihapus 25 Nov; 3 temuan baru 4 Des pending Huly 404), Leads Aset Baru (5 — BSN_I-185, BSN_I-186; BSN_I-187 dihapus 25 Nov; 2 temuan baru 4 Des pending Huly 404) |
 | 14 | **Aset Saya (Developer)** | 13 | 🔄 Reported (3/13) | Pengajuan Aset Baru (8 — HULY-144 dihapus dari Huly 2 Des), List Aset Saya (2 — HULY-146 sudah diinput ke Huly; 1 temuan baru 3 Des pending Huly 404), Detail Aset (2 — HULY-147 sudah diinput ke Huly; HULY-154 dihapus dari Huly 2 Des, simpan draf), Master Hierarki Aset (1 — HULY-155 sudah diinput ke Huly) |
-| 15 | **Bandingkan (External)** | 2 | ✅ Reported (2/2) | Bandingkan Aset (2 — HULY-149, HULY-157 sudah diinput ke Huly, parent HULY-11) |
+| 15 | **Bandingkan (External)** | 1 | ✅ Reported (1/1) | Bandingkan Aset (1 — HULY-149 Done; HULY-157 dihapus 4 Des 2026) |
 | 16 | **Dashboard** | 5 | ✅ Reported (5/5) | Dashboard Aset Baru (5 — BSN_I-220 s.d. BSN_I-224 sudah diinput ke Huly, parent BSN_I-27) |
 | 17 | **Leads Saya (Developer)** | 1 | ⏳ Pending (0/1) | Input Lead Baru (1 — temuan baru 4 Des pending Huly 404) |
 | **Total** | | **116** | **32 Reported / 84 Pending** | |
@@ -1605,22 +1605,6 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 >   * Tabel Bandingkan Properti (3 Des 2026): `screenshot-2026-12-03T06-45-09-408Z-fd686e4b.png` (inline komentar Huly)
 > * **Catatan Retest**:
 >   * Baris Kamar Tidur (3 KT) dan Kamar Mandi (2 KM) sudah tampil. Status Subsidi untuk `BSNS-10002` sudah tampil `Subsidi`, sedangkan `BSNS-10001` tampil `Non Subsidi` sesuai data unitnya (`subsidi=0`). Status Huly dipindahkan ke Done.
-<br>
-
-### 🐞 [BUG] | Tombol Tambah Aset Mengarah ke Katalog Campuran Aset Lelang
-
-> * **Menu**: Bandingkan (External) → Bandingkan Aset
-> * **Status**: Open
-> * **Huly**: HULY-157 (sudah diinput ke Huly — parent HULY-11)
-> * **Overview**: Saat pengguna membuka halaman Bandingkan dan menekan tombol Tambah Aset untuk menambah pembanding, sistem mengarahkan ke halaman katalog campuran yang menampilkan aset lelang (Lelang KPKNL, Cessie, dan SKM) bersama aset baru. Harusnya: Penambahan aset pembanding dari halaman Bandingkan tidak mencampur aset lelang dengan aset baru di satu alur katalog yang sama.
-> * **Expected**: Klik Tambah Aset mengarah ke daftar aset yang sesuai kategori (tidak mencampur Aset Baru dan Aset Lelang)
-> * **Actual**: Tombol mengarah ke katalog campuran (`/after-search/?compare=1`) yang menampilkan filter dan kartu Lelang KPKNL, Cessie, serta SKM bersama tombol + Bandingkan
-> * **Evidence Awal**:
->   * Tambah Aset Bandingkan ke Katalog Lelang (`02`): `evidence_01_bandingkan_tambah_aset_lelang_redbox.png` (file lokal di folder issue `External/Bandingkan/02 - Tombol Tambah Aset Mengarah ke Katalog Campuran Aset Lelang`, diupload inline ke Huly)
-> * **Bukti Retest (Done)**:
->   * -
-> * **Catatan Retest**:
->   * -
 <br>
 
 ### 🐞 [BUG] | Unit Stok Nol Tidak Tampilkan Penanda Habis dan Tombol Peminatan Tetap Aktif

@@ -23,7 +23,6 @@
 | No | ID Huly | Menu | Judul Bug | Status |
 |---|---|---|---|---|
 | 1 | [HULY-156](https://project.zegenbox.com/workbench/bsnlelang/tracker/HULY-156) | Aset Baru → Detail Aset | Unit Stok Nol Tidak Tampilkan Penanda Habis dan Tombol Peminatan Tetap Aktif | Diinput hari ini |
-| 2 | [HULY-157](https://project.zegenbox.com/workbench/bsnlelang/tracker/HULY-157) | Bandingkan → Bandingkan Aset | Tombol Tambah Aset Mengarah ke Katalog Campuran Aset Lelang | Diinput hari ini |
 | 3 | [HULY-149](https://project.zegenbox.com/workbench/bsnlelang/tracker/HULY-149) | Bandingkan → Bandingkan Aset | Tabel Perbandingan Tidak Menampilkan Jumlah Kamar dan Melabeli Unit Subsidi sebagai Non Subsidi | Retest → Done hari ini |
 | 4 | [HULY-153](https://project.zegenbox.com/workbench/bsnlelang/tracker/HULY-153) | Aset Baru → Form Pengajuan Peminatan | Data Kamar dan Nama Proyek Belum Tampil | Retest → Done hari ini |
 
@@ -147,7 +146,6 @@
 * Tampilan kamar tidur, kamar mandi, & status subsidi ✓
 
 **Belum:**
-* Tombol **Tambah Aset** mengarah ke katalog campuran Aset Lelang — [HULY-157](https://project.zegenbox.com/workbench/bsnlelang/tracker/HULY-157)
 
 #### User Profile
 **Sudah bisa:**
