@@ -1,0 +1,42 @@
+🐞 [BUG] | Akun Developer yang Disetujui Tetap Menampilkan Menu Nasabah di Dropdown Profil
+
+**Priority:** High 🟠
+**Label:** `bug` `triage-needed` `Portal Developer`
+**Linked Issue/PR:** # (If applicable)
+
+## 📖 Overview
+> 1. Setelah akun nasabah mengajukan pendaftaran sebagai mitra pengembang (**PT. Agung Jaya**, **DEV-REG-2026-000014**) dan statusnya sudah **Disetujui**, menu dropdown profil di pojok kanan atas tetap menampilkan menu nasabah (**Daftar Peminatan**, **Aset Disimpan**, **Profil & Berkas**, **Pengaturan & Keamanan**, **Keluar**).
+> 2. Opsi **Dashboard Developer** tidak muncul pada dropdown profil tersebut.
+> Harusnya: Akun nasabah yang pengajuan developer-nya sudah **Disetujui** hanya menampilkan **Dashboard Developer** dan **Keluar** pada dropdown profil.
+
+* **Impact:** Pengguna yang sudah disetujui sebagai developer tidak mendapatkan akses langsung ke **Dashboard Developer** dari dropdown profil.
+* **Frequency:** 100% of the time
+
+## 🛠 Steps to Reproduce
+1. Login ke Portal External sebagai nasabah terverifikasi dan ajukan pendaftaran mitra developer hingga selesai.
+2. Setujui pengajuan developer tersebut dari Portal Internal sehingga status di halaman **Pengajuan Developer** berubah menjadi **Disetujui**.
+3. Muat ulang atau login ulang ke Portal External menggunakan akun tersebut.
+4. Klik dropdown profil di pojok kanan atas dan periksa daftar menu yang tampil.
+
+## 🔍 Technical Context
+| Field | Detail |
+|---|---|
+| **Expected** | Dropdown profil hanya menampilkan menu **Dashboard Developer** dan **Keluar** sesuai role developer aktif. |
+| **Actual** | Status pengajuan sudah **Disetujui**, namun dropdown profil masih menampilkan menu nasabah (**Daftar Peminatan**, **Aset Disimpan**, **Profil & Berkas**, **Pengaturan & Keamanan**, **Keluar**) tanpa **Dashboard Developer**. |
+| **Environment** | Staging (terasrumah-sandbox.zegen.app) |
+| **Device/OS** | Web / Chrome (Desktop 1920x1080) |
+| **User Role** | Nasabah External / Developer (PT. Agung Jaya) |
+
+## 🪵 Logs & Media
+* **Screenshots:** (Drag and drop images here)
+* **Console Logs:**
+
+```bash
+# Paste any relevant stack traces or console errors here
+```
+
+## ✅ Checklist for Fix
+• [ ] Reproduce locally.
+• [ ] Add regression test.
+• [ ] Verify fix in Staging.
+• [ ] Update documentation (if behavior changed).

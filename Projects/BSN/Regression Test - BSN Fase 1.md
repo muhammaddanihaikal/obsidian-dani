@@ -1723,6 +1723,23 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 >   * -
 <br>
 
+### 🐞 [BUG] | Akun Developer yang Disetujui Tetap Menampilkan Menu Nasabah di Dropdown Profil
+
+> * **Menu**: User Profile (External) → Pengajuan Developer
+> * **Status**: Open
+> * **Huly**: **HULY-168** (parent `HULY-27`, Assignee: **Aulia Ramadhan**)
+> * **Overview**: Setelah akun nasabah mengajukan pendaftaran sebagai mitra pengembang (**PT. Agung Jaya**, **DEV-REG-2026-000014**) dan statusnya sudah **Disetujui**, menu dropdown profil di pojok kanan atas tetap menampilkan menu nasabah (**Daftar Peminatan**, **Aset Disimpan**, **Profil & Berkas**, **Pengaturan & Keamanan**, **Keluar**) tanpa **Dashboard Developer**. Harusnya: Akun nasabah yang pengajuan developer-nya sudah **Disetujui** hanya menampilkan **Dashboard Developer** dan **Keluar** pada dropdown profil.
+> * **Expected**: Dropdown profil hanya menampilkan menu **Dashboard Developer** dan **Keluar** sesuai role developer aktif
+> * **Actual**: Status pengajuan sudah **Disetujui**, namun dropdown profil masih menampilkan menu nasabah tanpa **Dashboard Developer**
+> * **Evidence Awal**:
+>   * Pengajuan Disetujui tapi Dropdown Menu Nasabah: `evidence_01_pengajuan_disetujui_menu_nasabah_redbox.png` (inline Huly)
+>   * Referensi Expected Dropdown Dashboard Developer: `evidence_02_expected_menu_dashboard_developer.png` (inline Huly)
+> * **Bukti Retest (Done)**:
+>   * -
+> * **Catatan Retest**:
+>   * -
+<br>
+
 ### 🐞 [BUG] | Pencarian Tidak Mencocokkan Nama Developer dan Filter Harga Terbalik Direset Tanpa Validasi
 
 > * **Menu**: Aset Baru (External) → Katalog
