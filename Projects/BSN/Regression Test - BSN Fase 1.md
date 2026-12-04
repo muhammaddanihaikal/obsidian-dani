@@ -486,7 +486,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 
 > * **Menu**: Stock Management → Leads Aset Baru
 > * **Status**: Open
-> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 3–4 Des 2026)
+> * **Huly**: **BSN_I-230** (parent `BSN_I-22`)
 > * **Overview**: (1–2) Mengisi nama peminat baru saat pengajuan pada akun nasabah yang sama menimpa seluruh nama, nomor WhatsApp, dan alamat pada riwayat Lead lama (#ENT-01m8-4967); (3) Drawer Leads tetap memakai DP contoh Rp85.000.000, serta ubah PIC ke Terasrumah Admin kembali ke User BSN setelah muat ulang; (4–5) Filter Primary Main (2 data) tetap bertuliskan Menampilkan 10 dari 2 total leads dan 4 kolom tabel belum bisa sortir. Harusnya: Data peminat tersimpan per transaksi, Ubah PIC tersimpan permanen, pagination akurat, dan seluruh kolom utama dapat disortir.
 > * **Expected**: Biodata peminat terpisah per transaksi, Ubah PIC tersimpan sebagai Terasrumah Admin, pagination tampil 2 dari 2 total leads, dan semua kolom utama bisa sortir
 > * **Actual**: Riwayat peminat lama tertimpa pengajuan baru, PIC tetap User BSN setelah muat ulang, pagination tertulis Menampilkan 10 dari 2 total leads, dan 4 kolom belum sortir
@@ -503,7 +503,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 
 > * **Menu**: Stock Management → Tiket Aset Baru
 > * **Status**: Open
-> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 3–4 Des 2026)
+> * **Huly**: **BSN_I-231** (parent `BSN_I-24`)
 > * **Overview**: (1) Setelah Lead nasabah (Rama Aditya Pratama) menjadi tiket (#ENT-01m8-4967), judul detail tiket memakai [AUTO-QA] Test Peminatan; (2) Data Pemohon KTP menampilkan Dewi Kartika Sari dari pengajuan lain; (3) Checklist Berkas Awal hanya tampil 0 dari 1 Siap (Pending) tanpa berkas nasabah dan tanpa tombol verifikasi; (4) PIC ASET BSN menampilkan sub-label PIC Tiket "-". Harusnya: Judul dan Data Pemohon sesuai pemohon asli, berkas nasabah lengkap dengan aksi verifikasi, dan PIC Tiket terisi.
 > * **Expected**: Judul tiket dan Data Pemohon cocok dengan pemohon asli, berkas nasabah tampil dengan tombol verifikasi, dan PIC Tiket terisi sesuai penanggung jawab
 > * **Actual**: Judul tiket tampil [AUTO-QA] Test Peminatan, Data Pemohon tampil Dewi Kartika Sari, Checklist hanya 1 file Pending tanpa tombol aksi, dan PIC Tiket "-"
@@ -519,7 +519,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 
 > * **Menu**: Stock Management → Tiket Aset Baru
 > * **Status**: Open
-> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 3–4 Des 2026)
+> * **Huly**: **BSN_I-232** (parent `BSN_I-24`)
 > * **Overview**: (1) Card Nilai Tiket VoA Desember 2026 (Rp.1.800.000.000 vs November Rp.8.740.000.000) menulis persentase -17,08% (seharusnya -79,41%); (2) Tombol tambah tiket berlabel + Create Leads mengarah ke Buat Tiket Aset Baru (syarat 0/11 berkas vs 0/10 di External); (3) Avatar PIC card Board rusak dan hasil pindah card via geser kembali ke kolom asal setelah dimuat ulang. Harusnya: Persentase VoA akurat, label tombol sesuai, avatar tampil normal, dan drag-and-drop Board tersimpan permanen.
 > * **Expected**: Persentase VoA -79,41%, label tombol Create Tiket, avatar PIC tampil normal, dan posisi card Board tersimpan setelah reload
 > * **Actual**: Persentase VoA tampil -17,08%, tombol berlabel + Create Leads, avatar broken image, dan posisi card Board kembali ke kolom asal setelah reload
@@ -535,7 +535,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 
 > * **Menu**: Stock Management → Tiket Aset Baru
 > * **Status**: Open
-> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 4 Des 2026)
+> * **Huly**: **BSN_I-233** (parent `BSN_I-24`)
 > * **Overview**: (1) Total penjualan unit BSNS-10009 menembus 3 Unit (1 tiket BSN + 2 penjualan manual) dari total rilis 2 Unit, dan pengajuan nasabah pada unit stok 0 (JPMS-10014) tetap lolos hingga Booked (3/2 terjual). (2) Saat sisa stok BSNS-10009 sudah 0 Unit akibat tiket #ENT-01m8-7478 dan Blok M-01, persetujuan pengurangan manual Blok M-02 tetap lolos. (3) Modal Pilih Unit Properti pada Buat Tiket Aset Baru masih menampilkan unit stok 0 (BSNS-10008, BSNS-10007, BSNS-10006, JPMS-10014), dan pengajuan pasca-stok-nol di BSNS-10006 lolos hingga Akad. Harusnya: Sistem memblokir pengajuan tiket baru maupun persetujuan pengurangan manual saat sisa stok unit sudah 0.
 > * **Expected**: Pengajuan tiket baru dan persetujuan pengurangan manual diblokir otomatis saat sisa stok unit sudah 0 sehingga total terjual tidak melebihi total rilis
 > * **Actual**: Persetujuan Blok M-02 lolos di sisa stok 0 (BSNS-10009 terjual 3 dari 2 rilis), JPMS-10014 stok 0 tembus Booked, dan modal Pilih Unit Properti tetap memuat unit stok 0
@@ -1560,7 +1560,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 
 > * **Menu**: Aset Saya (Developer) → List Aset Saya & Dashboard
 > * **Status**: Open
-> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 3 Des 2026 — Parent: HULY-28)
+> * **Huly**: **HULY-159** (parent `HULY-28`)
 > * **Overview**: (1) Tombol Buka Formulir Pengesahan Pengurangan masih aktif pada aset berstatus Draft yang belum diajukan maupun tayang (JPMS-10010). (2) Tab Publish di Aset Saya ikut memuat aset berstatus Disetujui verifikasi, belum tayang (JPMS-10014, JPMS-10013, dan JPMS-10007). (3) Di Dashboard, tombol ringkasan tertulis Lihat 0 Leads padahal tabel di bawahnya menampilkan 3 data leads nasabah. Harusnya: Form pengurangan nonaktif di Draft, tab Publish hanya memuat aset tayang, dan tombol leads sesuai jumlah data leads yang ada.
 > * **Expected**: Tombol pengurangan unit nonaktif di status Draft, tab Publish hanya memuat aset tayang, dan tombol leads Dashboard menampilkan angka sesuai jumlah leads (3)
 > * **Actual**: Tombol Buka Formulir Pengesahan Pengurangan aktif di Draft (JPMS-10010), tab Publish menampilkan 3 aset belum tayang, dan tombol Dashboard tertulis Lihat 0 Leads
@@ -1693,7 +1693,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 
 > * **Menu**: User Profile (External) → Daftar Peminatan
 > * **Status**: Open
-> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 3–4 Des 2026 — Parent: HULY-41, Linked: HULY-151)
+> * **Huly**: **HULY-162** (parent `HULY-41`, Linked: `HULY-151`)
 > * **Overview**: (1) Kelima filter status tetap (0) meski ada 11 data, dan card daftar menyatukan tahap Melengkapi Berkas, Disetujui, serta Akad sebagai Diproses; (2) Transaksi Ditolak (#ENT-01m8-8288) dan Batal (#ENT-01m8-2683) sama-sama tampil sebagai Cancel — Pembatalan Disetujui (Batal) dengan Refund 100% Selesai; (3) Saat transaksi sudah Booked (#ENT-01m8-4967), DOKUMEN RESMI masih tertulis SP3K Belum Diterbitkan dan memakai data KYC contoh; (4) Detail tiket Ditolak (#ENT-01m8-3641) memakai badge Dibatalkan, alasan template KOL > 2, Plafon Diajukan Rp 750.000.000 (bukan 675jt), dan CIF contoh. Harusnya: Tahap, SP3K, plafon, serta alasan penolakan atau pembatalan di nasabah tampil akurat sesuai status Internal.
 > * **Expected**: Tahapan card daftar, status Ditolak vs Cancel, dokumen SP3K saat Booked, plafon Rp 675.000.000, dan alasan penolakan sinkron dengan data Internal
 > * **Actual**: Empat tahap disatukan jadi Diproses, Ditolak disamakan dengan Cancel + Refund 100%, SP3K Belum Diterbitkan saat Booked, dan detail Ditolak tampilkan alasan template KOL > 2 serta plafon Rp 750.000.000
@@ -1915,7 +1915,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 
 > * **Menu**: Leads Saya (Developer) → Input Lead Baru
 > * **Status**: Open
-> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 4 Des 2026)
+> * **Huly**: **HULY-164** (parent `HULY-31`)
 > * **Overview**: (1) Saat membuka Input Lead Baru di Portal Developer, Unit Terpilih otomatis mengisi JPMS-10014 (Citra Residence - Harmoni - Tipe 40/50) padahal stoknya 0 tersedia dan statusnya Belum Publish. (2) Saat menekan Ubah Unit, modal Pilih & Ganti Aset Unit Properti tetap memuat unit berstatus Review (JPMS-10011, JPMS-10012) dan Draft (JPMS-10010). (3) Keterangan footer menulis Menampilkan 12 dari 12 unit portofolio tersedia sehingga menyamakan unit stok 0, Belum Publish, Review, dan Draft sebagai unit tersedia. Harusnya: Form hanya memilih otomatis dan menampilkan unit Publish yang stoknya lebih dari 0.
 > * **Expected**: Hanya unit Publish dengan stok lebih dari 0 yang terpilih otomatis dan muncul pada modal Pilih & Ganti Aset Unit Properti
 > * **Actual**: Unit Terpilih otomatis terisi JPMS-10014 (stok 0 dan Belum Publish) dan modal memuat 12 dari 12 unit termasuk status Draft dan Review

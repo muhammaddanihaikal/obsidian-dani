@@ -27,7 +27,7 @@ Catatan ringkas seluruh temuan dari **Test Pengurangan Unit**, **Dashboard Aset 
 ![[evidence_02_sold_out_aset_kosong_redbox.png]]
 
 ### 4) `🐞 [BUG] | Stok Unit Detail Aset Tampil Strip dan Ready Stock Muncul saat Stok Nol`
-* **Status:** Draf siap (`External Detail Aset / 04`) — Pending Huly *(server 404)*
+* **Status:** Hold / Draf (`HULY-161` sempat dibuat)
 * **Penjelasan:** Kolom **Stok Unit** di Detail Aset publik selalu tampil `-`, dan unit berstok **0** tetap tampil **READY STOCK** tanpa badge habis dengan tombol peminatan masih aktif.
 * **SS:** `Bug Report/External/Aset Baru/Detail Aset/04 - Stok Unit Detail Aset Tampil Strip dan Ready Stock Muncul saat Stok Nol/`
 ![[evidence_01_detail_stok_strip_redbox.png]]
@@ -35,7 +35,7 @@ Catatan ringkas seluruh temuan dari **Test Pengurangan Unit**, **Dashboard Aset 
 ![[evidence_03_katalog_tanpa_badge_habis_redbox.png]]
 
 ### 5) `🐞 [BUG] | Form Pengurangan Aktif di Draf, Tab Publish Keliru, dan Leads Kosong`
-* **Status:** Draf siap (`Developer List Aset Saya / 02`) — Pending Huly *(server 404)*
+* **Status:** Open di Huly (`HULY-159` — parent `HULY-28`)
 * **Penjelasan:** Di Portal Developer, tombol pengurangan unit aktif pada aset **Draft**, tab **Publish** menampilkan aset belum tayang, dan tombol Dashboard tertulis **Lihat 0 Leads** padahal ada 3 leads.
 * **SS:** `Bug Report/Developer/Aset Saya/List Aset Saya/02 - Form Pengurangan Aktif di Draf, Tab Publish Keliru, dan Leads Kosong/`
 ![[evidence_01_draft_pengurangan_aktif_redbox.png]]
@@ -89,7 +89,7 @@ Catatan ringkas seluruh temuan dari **Test Pengurangan Unit**, **Dashboard Aset 
 ![[evidence_01_leads_batal_jadi_terverifikasi_redbox.png]]
 
 ### 2) `🐞 [BUG] | Input Peminat Checkout Menimpa Data Lama dan Ubah PIC Gagal Tersimpan`
-* **Status:** Draf baru siap (`Leads Aset Baru / 05`) — Pending Huly *(server 404)*
+* **Status:** Open di Huly (`BSN_I-230` — parent `BSN_I-22`)
 * **Penjelasan:** Mengisi nama peminat baru saat pengajuan di akun yang sama otomatis menimpa semua riwayat nama Lead lama; ganti PIC ke **Terasrumah Admin** kembali ke **User BSN** setelah muat ulang; pagination filter tampil **Menampilkan 10 dari 2 total leads**.
 * **SS:** `Bug Report/Internal/Stock Management/Leads Aset Baru/05 - Input Peminat Checkout Menimpa Data Lama dan Ubah PIC Gagal Tersimpan/`
 ![[evidence_01_leads_overwrite_drawer_redbox.png]]
@@ -108,19 +108,19 @@ Catatan ringkas seluruh temuan dari **Test Pengurangan Unit**, **Dashboard Aset 
 ## 4. Tiket Aset Baru & Daftar Peminatan External
 
 ### 1) `🐞 [BUG] | Judul Transaksi Memakai AUTO-QA, Nama Pemohon Beda, dan Checklist Berkas Tanpa Aksi`
-* **Status:** Draf baru siap (`Tiket Aset Baru / 04`) — Pending Huly *(server 404)*
+* **Status:** Open di Huly (`BSN_I-231` — parent `BSN_I-24`)
 * **Penjelasan:** Judul tiket dari pengajuan nasabah memakai teks **[AUTO-QA] Test Peminatan**, nama **Data Pemohon** ikut bocor dari draf checkout lain, **Checklist Berkas Awal** cuma 1 file **Pending** tanpa tombol verifikasi, dan **PIC Tiket** tampil **`-`**.
 * **SS:** `Bug Report/Internal/Stock Management/Tiket Aset Baru/04 - Judul Transaksi Memakai AUTO-QA, Nama Pemohon Beda, dan Checklist Berkas Tanpa Aksi/evidence_01_tiket_nama_checklist_redbox.png`
 ![[evidence_01_tiket_nama_checklist_redbox.png]]
 
 ### 2) `🐞 [BUG] | Perpindahan Card Board Kembali Setelah Reload dan Hitungan Persentase VoA Salah`
-* **Status:** Draf baru siap (`Tiket Aset Baru / 05`) — Pending Huly *(server 404)*
+* **Status:** Open di Huly (`BSN_I-232` — parent `BSN_I-24`)
 * **Penjelasan:** Persentase **Nilai Tiket VoA** tampil **-17,08%** untuk **1,80M vs 8,74M** (harusnya **-79,41%**), tombol bikin tiket berlabel **+ Create Leads**, avatar PIC di card **Board** rusak (*broken image*), dan hasil geser kartu di Board kembali ke kolom asal setelah dimuat ulang.
 * **SS:** `Bug Report/Internal/Stock Management/Tiket Aset Baru/05 - Perpindahan Card Board Kembali Setelah Reload dan Hitungan Persentase VoA Salah/evidence_01_tiket_board_voa_create_leads_redbox.png`
 ![[evidence_01_tiket_board_voa_create_leads_redbox.png]]
 
 ### 3) `🐞 [BUG] | Status Card Nasabah Menggabungkan Empat Tahap dan Samakan Ditolak Jadi Cancel`
-* **Status:** Draf baru siap (`Daftar Peminatan / 02`) — Pending Huly *(server 404)*
+* **Status:** Open di Huly (`HULY-162` — parent `HULY-41`)
 * **Penjelasan:** Portal nasabah menggabungkan 4 tahap tengah jadi **Diproses**, menyamakan tiket **Ditolak** & **Batal** menjadi **Cancel (Refund 100% Selesai)** dengan alasan contoh **KOL > 2** & plafon **750jt**, serta tetap menulis **SP3K Belum Diterbitkan** meski status tiket sudah **Booked**.
 * **SS:** `Bug Report/External/User Profile/Daftar Peminatan/02 - Status Card Nasabah Menggabungkan Empat Tahap dan Samakan Ditolak Jadi Cancel/`
 ![[evidence_01_external_list_filter_cancel_redbox.png]]
