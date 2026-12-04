@@ -261,7 +261,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 
 > * **Menu**: Stock Management → Aset Baru
 > * **Status**: Open
-> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 3 Des 2026 — Parent: BSN_I-10)
+> * **Huly**: **BSN_I-225** (Parent: BSN_I-10)
 > * **Overview**: (1) Setelah tiket peminatan nasabah berstatus Booked, angka stok dan terjual pada tabel Aset Baru (BSNS-10004: 10 Stok · 2 Terjual) serta kartu STOK UNIT TERSEDIA (680 Unit Total) tidak ikut berkurang, padahal sisa stok sebenarnya sudah menjadi 9 Unit. (2) Di panel Pengurangan Unit Terjual halaman detail, Proyeksi Sisa Stok tetap menampilkan 9 Unit saat Jumlah Pengurangan diisi 1 Unit. Harusnya: Stok di tabel daftar, kartu atas, dan Proyeksi Sisa Stok langsung terpotong akurat.
 > * **Expected**: Stok pada kolom JUMLAH UNIT, kartu STOK UNIT TERSEDIA, dan Proyeksi Sisa Stok berkurang otomatis mengikuti transaksi Booked dan jumlah pengurangan
 > * **Actual**: Tabel daftar tetap menampilkan 10 Stok · 2 Terjual dan kartu 680 Unit Total, sementara Proyeksi Sisa Stok tetap 9 Unit saat Jumlah Pengurangan bernilai 1
@@ -278,7 +278,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 
 > * **Menu**: Stock Management → Aset Baru & Sold out Aset
 > * **Status**: Open
-> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 3 Des 2026 — Parent: BSN_I-10, Linked: HULY-156)
+> * **Huly**: **BSN_I-226** (Parent: BSN_I-10, Linked: HULY-156)
 > * **Overview**: (1) Saat seluruh unit habis (0 Stok · 2 Terjual, 0% Stok), sakelar STATUS PUBLISH pada daftar Aset Baru (JPMS-10014) tetap Aktif (Published) dan tidak nonaktif otomatis. (2) Aset baru yang stoknya sudah habis tidak muncul di menu Sold out Aset (masih hanya menampilkan 3 aset lelang lama). Harusnya: Saat stok menyentuh 0, status publish otomatis nonaktif dan aset berpindah ke daftar Sold out Aset.
 > * **Expected**: Status Publish otomatis nonaktif saat stok 0 dan aset tampil pada menu Sold out Aset
 > * **Actual**: JPMS-10014 tetap berstatus Aktif (Published) dengan 0 Stok dan menu Sold out Aset tidak menampilkannya
@@ -362,7 +362,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 
 > * **Menu**: Stock Management → Approval Aset Baru (Tab Approval Pengurangan Stok)
 > * **Status**: Open
-> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 3 Des 2026 — Parent: BSN_I-19)
+> * **Huly**: **BSN_I-227** (Parent: BSN_I-19)
 > * **Overview**: (1) Menolak pengajuan pengurangan unit pada modal Tolak pengurangan unit? gagal disimpan meskipun alasan penolakan sudah diisi lengkap. (2) Keterangan Stok sisa pada baris riwayat yang sudah disetujui (BSNS-10004) ikut berubah menjadi Stok sisa: 9 Unit (dari 9), mengikuti stok terbaru bukan sisa stok saat pengajuan diproses. Harusnya: Aksi penolakan berhasil menyimpan alasan dan memindahkan status ke Butuh Revisi / Ditolak, serta riwayat menyimpan angka sisa stok tetap.
 > * **Expected**: Penolakan tersimpan dengan alasan valid dan pindah ke Butuh Revisi / Ditolak, serta Stok sisa riwayat tetap sesuai kondisi saat diproses
 > * **Actual**: Klik Tolak Permohonan gagal menyimpan meski alasan terisi, dan Stok sisa pada riwayat BSNS-10004 ikut berubah menjadi 9 Unit (dari 9)
@@ -470,7 +470,7 @@ Tracking progres regression test dan bug yang ditemukan selama sesi pengetesan.
 
 > * **Menu**: Stock Management → Leads Aset Baru
 > * **Status**: Open
-> * **Huly**: ⏳ Pending input ke Huly (server project.zegenbox.com HTTP 404 pada 3–4 Des 2026)
+> * **Huly**: **BSN_I-228**
 > * **Overview**: (1) Setelah Lead (#ENT-01m8-3641) ditindaklanjuti memilih Batal / Tidak Memenuhi lalu disimpan, header drawer justru menampilkan Sudah Ditindaklanjuti dan Tervalidasi BSN beserta #TKT-2024-0891; (2) Jumlah pada tab Terverifikasi naik (2), bukan masuk ke tab Batal; (3) Data tabel ikut terverifikasi & tertimpa nama peminat baru; (4) Muncul tombol Lihat di Tiket Leads karena tiket aktif ikut terbentuk. Harusnya: Memilih Batal / Tidak Memenuhi memindahkan Lead ke Batal tanpa membuat tiket baru.
 > * **Expected**: Lead berpindah ke tab/status Batal tanpa naik ke Terverifikasi dan tanpa membentuk tiket baru di Ticket Aset Baru
 > * **Actual**: Tab Terverifikasi bertambah, header drawer bertuliskan Tervalidasi BSN, dan tiket aktif baru tetap terbentuk di Ticket Aset Baru

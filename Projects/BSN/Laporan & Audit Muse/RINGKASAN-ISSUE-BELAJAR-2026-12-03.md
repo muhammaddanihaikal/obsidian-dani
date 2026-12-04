@@ -7,20 +7,20 @@ Catatan ringkas seluruh temuan dari **Test Pengurangan Unit**, **Dashboard Aset 
 ## 1. Test Pengurangan Unit & Sinkronisasi Stok
 
 ### 1) `🐞 [BUG] | Aksi Tolak Pengurangan Unit Gagal Simpan dan Info Sisa Stok Berubah`
-* **Status:** Draf siap (`Approval Aset Baru / 05`) — Pending Huly *(server 404)*
+* **Status:** Sudah di Huly — **BSN_I-227**
 * **Penjelasan:** Menolak permohonan pengurangan unit selalu gagal karena sistem menolak pesan alasannya (`HTTP 400`), dan angka sisa stok di riwayat lama ikut berubah mengikuti stok terbaru.
 * **SS:** `Bug Report/Internal/Stock Management/Approval Aset Baru/05 - Aksi Tolak Pengurangan Unit Gagal Simpan dan Info Sisa Stok Berubah/evidence_01_tolak_pengurangan_redbox.png`
 ![[evidence_01_tolak_pengurangan_redbox.png]]
 
 ### 2) `🐞 [BUG] | Stok Tabel Daftar Aset Tidak Berkurang setelah Tiket Booked dan Proyeksi Salah`
-* **Status:** Draf siap (`Aset Baru / 14`) — Pending Huly *(server 404)*
+* **Status:** Sudah di Huly — **BSN_I-225**
 * **Penjelasan:** Setelah tiket nasabah **Booked**, stok di detail mutasi berkurang, tetapi angka stok di tabel daftar aset & card atas tetap sama; angka **Proyeksi Sisa Stok** juga tidak berkurang.
 * **SS:** `Bug Report/Internal/Stock Management/Aset Baru/14 - Stok Tabel Daftar Aset Tidak Berkurang setelah Tiket Booked dan Proyeksi Salah/`
 ![[evidence_01_tabel_stok_tetap_redbox.png]]
 ![[evidence_02_proyeksi_stok_salah_redbox.png]]
 
 ### 3) `🐞 [BUG] | Status Publish Tetap Aktif dan Aset Tidak Masuk Sold Out saat Stok Nol`
-* **Status:** Draf siap (`Aset Baru / 15`) — Pending Huly *(server 404)*
+* **Status:** Sudah di Huly — **BSN_I-226**
 * **Penjelasan:** Saat seluruh unit habis (**0 Stok**), status **Publish** tetap menyala aktif dan aset tidak muncul di menu **Sold out Aset**.
 * **SS:** `Bug Report/Internal/Stock Management/Aset Baru/15 - Status Publish Tetap Aktif dan Aset Tidak Masuk Sold Out saat Stok Nol/`
 ![[evidence_01_publish_aktif_stok_nol_redbox.png]]
@@ -83,7 +83,7 @@ Catatan ringkas seluruh temuan dari **Test Pengurangan Unit**, **Dashboard Aset 
 ## 3. Leads Aset Baru
 
 ### 1) `🐞 [BUG] | Opsi Batal atau Tidak Memenuhi di Tindak Lanjut Tetap Membentuk Tiket Baru`
-* **Status:** Draf baru siap (`Leads Aset Baru / 04`) — Pending Huly *(server 404)*
+* **Status:** Sudah di Huly — **BSN_I-228**
 * **Penjelasan:** Saat Lead ditindaklanjuti memilih opsi **Batal / Tidak Memenuhi** lalu disimpan, Lead malah naik ke **Terverifikasi BSN** (`Terverifikasi` bertambah) dan otomatis bikin Tiket baru.
 * **SS:** `Bug Report/Internal/Stock Management/Leads Aset Baru/04 - Opsi Batal atau Tidak Memenuhi Tetap Naik ke Terverifikasi dan Membentuk Tiket/evidence_01_leads_batal_jadi_terverifikasi_redbox.png`
 ![[evidence_01_leads_batal_jadi_terverifikasi_redbox.png]]
